@@ -3,7 +3,7 @@
 在技能目录内运行。使用 Python 3.11 标准库和 UTF-8 CSV，支持带 BOM 的表格。示例均为虚构资料。
 
 ```powershell
-$py = 'D:\miniforge3\envs\szlab-unilab\python.exe'
+$py = 'D:\Software\miniforge3\envs\unilab\python.exe'
 & $py -B -X utf8 scripts/audit_catalog.py references/catalog.csv
 & $py -B -X utf8 scripts/audit_catalog.py references/catalog.csv --evidence references/evidence.csv --scope HARDWARE --capability status
 ```

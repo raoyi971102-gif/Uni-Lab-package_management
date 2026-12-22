@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab · 跨层代码审查"
+  short_description: "从变更点追到调用者与用户可见结果，排除误报并给出回归断言"
+  default_prompt: "用 $unilab-code-review 检查这个补丁是否会让旧页面读错数据，给出触发条件、行号和回归断言。"

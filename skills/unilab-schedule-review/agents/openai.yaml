@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab · 排程结果审查"
+  short_description: "检查软件任务时间、前置依赖与资源重叠，生成统计和文本时间轴"
+  default_prompt: "用 $unilab-schedule-review 核对这份构建任务导出，找出依赖冲突并按执行通道统计占用时间。"

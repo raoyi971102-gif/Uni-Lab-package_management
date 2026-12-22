@@ -9,7 +9,7 @@ description: "核查设备地图、历史驱动记录、型号兼容依据、仿
 
 ## 选择任务与定位项目
 
-核实已有支持范围、设备地图统计、投标或售前承诺时使用。厂商说明书的理论可行性由 `unilab-protocol-review` 核查，某一轮工厂验收由 `unilab-fat-review` 逐条判断。
+核实已有支持范围、设备地图统计、投标或售前承诺时使用。厂商说明书的理论可行性由 `unilab-protocol-review` 核查，某一轮工厂验收由 `unilab-acceptance` 逐条判断。
 
 以 device-map 的指定快照确定登记口径。核对 device-package 或 Uni-Lab-OS 对应版本的真实注册和实现，再找同型号的仿真、实物或交付凭据。Uni-Lab-Sim 的模拟证据单独统计。
 

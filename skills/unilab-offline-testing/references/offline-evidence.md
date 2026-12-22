@@ -1,28 +1,35 @@
-# 复核离线 JUnit 证据
+# 核对同一次 JUnit 运行
 
-在目标仓库确认测试代码、离线替身、断言和适用版本后，将需求映射到**同一次运行**的 JUnit XML。工具只读取两个本地 UTF-8 文件，不运行被测项目，不提交请求。它无法凭 XML 确定运行环境、版本、断言质量或硬件状态。报告中另行注明这些依据。
+在本技能目录运行。两个入口均使用 Python 3.11+ 标准库，读取本地 UTF-8 文件。保留整个 `scripts/` 目录，两者共用 [check_junit.py](../scripts/check_junit.py) 的执行属性检查。工具不运行被测项目，不访问外部服务。用例标识与路径要先脱敏，保留本地的证据对应关系。
 
-## 运行内置样例
+核对工作树、运行编号、命令、报告时间、环境和断言。同一版本的两次运行仍需分开记录。示例均为虚构输入，仅用来核验工具行为。
 
-从本 Skill 目录执行。其他电脑可用本地 Python 3.11+ 替换解释器。
+## 逐条需求评审
 
 ```powershell
-& 'D:\miniforge3\envs\szlab-unilab\python.exe' -B -X utf8 scripts/review_junit.py references/requirements.json references/results.xml
-$LASTEXITCODE
+$py = 'D:\Software\miniforge3\envs\unilab\python.exe'
+& $py -B -X utf8 scripts/review_junit.py references/requirements.json references/results.xml
 ```
 
-[样例映射](requirements.json) 与 [虚构的报告](results.xml) 仅测试工具行为。N-01 对应“连续报警只记一次”，预期 PASS。N-02 对应“恢复后再次报警应新增记录”，用例被跳过，预期 BLOCKED，进程退出 1。不要把这些虚构数据写进项目验收记录。
+- [需求映射](requirements.json) 是需求编号到非空用例 ID 数组的 JSON 对象。保留完整的 `classname::name` 和参数化后缀，缺少 classname 时写 `::name`。同一需求下全部用例都必需。没有匹配用例的需求留在总表并注明“未覆盖”，不要借用名称相近的测试。
+- [报告样例](results.xml) 中 N-01 通过，N-02 用例被跳过而阻塞。预期退出 1，`assessment_status` 为 `BLOCKED`。结果含两份输入的 SHA-256、需求对应的每项用例、未映射用例数量及分项统计，不回显失败堆栈。
+- `requirements` 内明确失败优先判 `FAIL`。缺失、跳过、重复、未识别结果阻止通过。重复记录含失败仍判失败。若映射内全通过，但 `unmapped_outcomes` 含失败、跳过或未知用例，`assessment_status` 为 `REVIEW`，查看 `open_items`，例如 `unmapped_fail`。
+- 范围为 `MAPPED_JUNIT`。退出 0 只说明映射内全部通过。1 表示至少一项需求失败或阻塞。2 表示参数、输入或套件级证据无效，`execution_status` 为 `ERROR`，结论为 `NOT_ASSESSED`。按 `next_action` 回查原生报告。切勿仅凭退出 0 判断整轮回归通过。
 
-## 核对实际项目
+## 整轮与必测清单
 
-1. 从用户要验的需求清单出发，**测试未运行的需求也要保留**。每个需求 ID 映射到非空的测试标识数组，每个标识取 XML 的 `classname::name` 原文，包括参数化后缀。缺少 classname 时用 `::name`。一条需求的多个用例全部必需。没有合适用例时，在汇总表另列“未覆盖”，不要借用名称相近的测试。
-2. 用实际的映射路径和报告路径替换命令的两个参数。只传入脱敏的标识，避免测试名或参数化 ID 暴露账号、令牌和内网地址。程序输出映射中的标识、用例结果、未映射用例数及两份文件的 SHA-256，不回显失败堆栈或测试日志。
-3. 检查 `requirements` 各项。测试失败或报错优先判 FAIL。缺失 MISSING、跳过 SKIPPED、同名重复 DUPLICATE、未识别结果 UNKNOWN 均会阻止通过。重复记录中如有明确失败，需求仍判 FAIL。不要挑选最后一次成功记录覆盖前次失败。
-4. 退出 0 仅表示映射范围内的用例全部通过。退出 1 表示至少一条需求失败或阻塞。退出 2 表示参数或输入有误，包括映射重复、XML 无效、套件计数与明细冲突、套件级异常等，应复核源报告。工具支持常见 pytest JUnit 格式，不接受 DTD 或自定义实体。
-5. `unmapped_outcomes` 分项统计未映射用例的 PASS、FAIL、SKIPPED、UNKNOWN，零计数省略。这些用例不改变已映射需求的退出码。即使退出 0，也要结合原始测试进程退出码、未映射失败、实际运行范围及未覆盖需求再给出结论。若原测试进程异常中断，注明证据不完整。仿真记录不能证明真实送达、真机通过或现场验收完成。
+```powershell
+$py = 'D:\Software\miniforge3\envs\unilab\python.exe'
+& $py -B -X utf8 scripts/check_junit.py examples/pass.xml --required examples/required.txt --exit-code 0
+& $py -B -X utf8 scripts/check_junit.py examples/missed.xml --required examples/required.txt --exit-code 0
+```
 
-## 如何转交检查结果
+- [必测清单](../examples/required.txt) 每行一个精确的 `classname::name`，此入口缺少 classname 时只写 `name`。空行与 `#` 开头的注释跳过。清单不可为空或有重复项。`--exit-code` 填最初测试运行器的实际退出码，示例值仅对应样例。
+- [完整样例](../examples/pass.xml) 有 2 条通过，返回 0。[漏测样例](../examples/missed.xml) 有 1 条跳过和 1 条缺失，即使原测试命令退出 0，检查仍返回 1。
+- 返回 0 表示 `ok=true`。返回 1 时核对 `issues`、`counts`、`required` 和 `runner_exit`。重复 ID、未收集的必测项、整轮有非通过项、套件数量与明细矛盾、报告空跑、进程失败或未知执行标记都会阻止通过。返回 2 表示文件或参数不适用。此工具没有 `assessment_status` 字段。
 
-范围 `MAPPED_JUNIT`。映射内明确失败优先报 `FAIL`，缺失、跳过等报 `BLOCKED`。映射内全通过而映射外存在失败、跳过或未知结果时，退出码保留 0，结论为 `REVIEW`。`open_items` 中的 `unmapped_fail` 对应 `unmapped_outcomes.FAIL`。`PASS` 不替代对完整需求清单、进程状态和断言质量的核查。
+## 两个入口的差异
 
-检查报告中的 `execution_status` 为 `COMPLETED` 时，结合 `evidence_scope` 解读 `assessment_status`，按 `open_items` 回查明细并参考 `next_action`。为 `ERROR` 时本次未能评审，结论为 `NOT_ASSESSED`，先修正输入。
+仅支持 `testsuite`、`testsuites` 组织的 JUnit XML，不接受 DTD 或实体声明。遇到明确失败、跳过或未执行的标记，如 `outcome="failed"`、`executed="false"`、`disabled="true"`，两种检查都不会将该用例计为通过。映射工具会尽量分为 `FAIL`、`SKIPPED` 或 `UNKNOWN`，整轮工具遇到非标准属性可能显示 `unknown`，需要复核原生报告。套件级异常或计数矛盾可能分别表现为映射工具退出 2、整轮工具退出 1。
+
+如果需求只映射用例 A，A 通过而未映射的 B 失败，映射结果可以是 `REVIEW`、退出 0，同时整轮结果为 `ok=false`、退出 1。交付时同时报告这两条证据并保留 B 的失败记录。

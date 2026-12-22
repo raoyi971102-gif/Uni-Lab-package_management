@@ -4,8 +4,16 @@ import argparse
 from collections import Counter
 import hashlib
 import json
+import sys
 from pathlib import Path
 from xml.etree import ElementTree as ET
+
+# Isolated Python (-I) omits the script directory. Read the sibling policy only.
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+try:
+    from check_junit import attributes_ok
+finally:
+    sys.path.pop(0)
 
 
 def read_local(path):
@@ -45,14 +53,15 @@ def tag(node):
 
 def case_state(case):
     children = {tag(item) for item in case}
-    flags = {case.get(k, "").lower().strip() for k in ("status", "result")}
+    flags = {case.get(k, "").strip().lower() for k in ("status", "result", "outcome")}
     if children & {"failure", "error"} or flags & {"failed", "failure", "error"}:
         return "FAIL"
     if ("skipped" in children or flags & {"skipped", "disabled", "notrun", "ignored"}
-            or case.get("disabled", "").lower() in {"1", "true"}):
+            or case.get("executed", "").strip().lower() in {"false", "no", "0"}
+            or any(case.get(k, "").strip().lower() in {"true", "yes", "1"}
+                   for k in ("skipped", "disabled"))):
         return "SKIPPED"
-    if (children - {"system-out", "system-err", "properties"}
-            or flags - {"", "run", "pass", "passed", "success", "completed"}):
+    if children - {"system-out", "system-err", "properties"} or not attributes_ok(case):
         return "UNKNOWN"
     return "PASS"
 
@@ -63,12 +72,17 @@ def review(mapping_bytes, xml_bytes):
     if "<!DOCTYPE" in xml or "<!ENTITY" in xml or "\x00" in xml:
         raise ValueError("只支持不含 DTD 和实体声明的 UTF-8 JUnit 文件")
     root = ET.fromstring(xml)
+    for element in root.iter():
+        element.tag = tag(element)
     if tag(root) not in {"testsuite", "testsuites"}:
         raise ValueError("需要 JUnit testsuite 或 testsuites")
     cases = {}
     suites = [root]
     while suites:
         suite = suites.pop()
+        if (not attributes_ok(suite) or suite.get("disabled", "0").strip().lower()
+                not in {"0", "false", "no"}):
+            raise ValueError("报告含不受支持的套件执行状态，需先核对运行完整性")
         if any(tag(n) in {"failure", "error", "skipped"} for n in suite):
             raise ValueError("报告含套件级异常，需先核对运行完整性")
         nested = [n for n in suite if tag(n) in {"testsuite", "testsuites"}]

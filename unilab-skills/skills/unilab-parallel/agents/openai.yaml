@@ -1,3 +1,0 @@
-interface:
-  display_name: "UniLab · 并行开发分工"
-  short_description: "按前置依赖、读写范围和可用人数分批，列出受阻任务与独立复核"

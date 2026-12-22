@@ -1,3 +1,0 @@
-interface:
-  display_name: "UniLab · 跨层代码审查"
-  short_description: "从变更点追到调用者与用户可见结果，排除误报并给出回归断言"

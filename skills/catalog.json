@@ -1,0 +1,137 @@
+[
+  {
+    "name": "unilab-handoff", "category": "协作管理",
+    "samples": [
+      {"script":"build.py","format":"md","args":["examples/notes.json","--previous","examples/before.json","--current","examples/now.json","--out-dir","handoff"]}
+    ]
+  },
+  {
+    "name": "unilab-git", "category": "协作管理",
+    "samples": [
+      {"script":"snapshot.py","format":"md","args":["--repo","client=sample","--format","md"]}
+    ]
+  },
+  {
+    "name": "unilab-parallel", "category": "协作管理",
+    "samples": [
+      {"script":"plan.py","format":"md","args":["examples/plan.json","--slots","2"]}
+    ]
+  },
+  {
+    "name": "unilab-knowledge", "category": "协作管理",
+    "samples": [
+      {"script":"index.py","format":"md","args":["examples/cards","--as-of","2026-04-20","--query","刷新"]}
+    ]
+  },
+  {
+    "name": "unilab-troubleshooting", "aliases": ["unilab-debug"], "category": "工程质量",
+    "samples": [
+      {"script":"timeline.py","format":"json","args":["view=examples/view.txt","query=examples/query.jsonl"]},
+      {"script":"trace_events.py","format":"json","args":["events.jsonl"],"report":{"exit":1,"assessment":"REVIEW","scope":"EVENT_CORRELATION"}}
+    ]
+  },
+  {
+    "name": "unilab-code-review", "category": "工程质量",
+    "samples": [
+      {"script":"map_diff.py","format":"json","args":["examples/pagination.diff"]}
+    ]
+  },
+  {
+    "name": "unilab-offline-testing", "aliases": ["unilab-test"], "category": "工程质量",
+    "samples": [
+      {"script":"check_junit.py","format":"json","args":["examples/pass.xml","--required","examples/required.txt","--exit-code","0"]},
+      {"script":"review_junit.py","format":"json","args":["requirements.json","results.xml"],"report":{"exit":1,"assessment":"BLOCKED","scope":"MAPPED_JUNIT"}}
+    ]
+  },
+  {
+    "name": "unilab-deploy-check", "category": "工程质量",
+    "samples": [
+      {"script":"preflight.py","format":"json","args":["examples/check.json"]}
+    ]
+  },
+  {
+    "name": "unilab-station-design", "category": "架构与接入",
+    "samples": [
+      {"script":"check_bindings.py","format":"json","args":["station.json","consumer.py.txt"],"report":{"exit":1,"assessment":"REVIEW","scope":"SUBSCRIPTION_IDS"}}
+    ]
+  },
+  {
+    "name": "unilab-protocol-review", "category": "架构与接入",
+    "samples": [
+      {"script":"check_coverage.py","format":"json","args":["requirements.csv","review.csv"],"report":{"exit":1,"assessment":"REVIEW","scope":"REQUIREMENT_REVIEW"}}
+    ]
+  },
+  {
+    "name": "unilab-device-driver-integration", "category": "架构与接入",
+    "samples": [
+      {"script":"compare_contract.py","format":"json","args":["sensor_example.py.txt","StandardSensor","sensor_example.py.txt","CompatibleSensor"],"report":{"exit":0,"assessment":"PASS","scope":"DRIVER_DECLARATIONS"}}
+    ]
+  },
+  {
+    "name": "unilab-plc-mapping", "category": "架构与接入",
+    "samples": [
+      {"script":"inspect_points.py","format":"json","args":["current.csv","--before","previous.csv","--mapping","bindings.csv"],"report":{"exit":1,"assessment":"REVIEW","scope":"POINT_TABLE_DIFF_BINDINGS"}}
+    ]
+  },
+  {
+    "name": "unilab-business-implementation", "category": "架构与接入",
+    "samples": [
+      {"script":"check_trace.py","format":"json","args":["N-01.expected.json","N-01.actual.json"],"report":{"exit":0,"assessment":"PASS","scope":"RECORDED_STEPS"}}
+    ]
+  },
+  {
+    "name": "unilab-capability-audit", "category": "架构与接入",
+    "samples": [
+      {"script":"audit_catalog.py","format":"json","args":["catalog.csv","--evidence","evidence.csv","--scope","HARDWARE","--capability","status"],"report":{"exit":1,"assessment":"BLOCKED","scope":"EVIDENCE_LEDGER/HARDWARE"}}
+    ]
+  },
+  {
+    "name": "unilab-api-contract-review", "category": "界面与接口",
+    "samples": [
+      {"script":"compare_contract.py","format":"json","args":["assets/sender.json","assets/receiver.json"]}
+    ]
+  },
+  {
+    "name": "unilab-digital-twin", "category": "界面与接口",
+    "samples": [
+      {"script":"compare_frame.py","format":"json","args":["assets/reference.json","assets/display.json"]}
+    ]
+  },
+  {
+    "name": "unilab-fe-check", "category": "界面与接口",
+    "samples": [
+      {"script":"check_ui.py","format":"json","args":["assets/example.json"]}
+    ]
+  },
+  {
+    "name": "unilab-schedule-review", "category": "界面与接口",
+    "samples": [
+      {"script":"review_schedule.py","format":"json","args":["assets/build.json","--width","16"]}
+    ]
+  },
+  {
+    "name": "unilab-acceptance", "aliases": ["unilab-fat-review"], "category": "验收与交付",
+    "samples": [
+      {"script":"trace.py","format":"md","args":["assets/example.json","--lang","bi"]},
+      {"script":"review_fat.py","format":"json","args":["plan.csv","acceptance_matrix.csv","--mode","SIMULATION","--device","room_A"],"report":{"exit":1,"assessment":"BLOCKED","scope":"FAT_RECORDS/SIMULATION"}}
+    ]
+  },
+  {
+    "name": "unilab-delivery", "category": "验收与交付",
+    "samples": [
+      {"script":"verify_delivery.py","format":"json","args":["packet","--manifest","-"],"report":{"exit":0,"assessment":"PASS","scope":"DELIVERY_FILE_HASHES"}}
+    ]
+  },
+  {
+    "name": "unilab-issue", "category": "验收与交付",
+    "samples": [
+      {"script":"redact.py","format":"txt","args":["assets/example.txt","--terms","assets/terms.txt"]}
+    ]
+  },
+  {
+    "name": "unilab-demo", "category": "验收与交付",
+    "samples": [
+      {"script":"storyboard.py","format":"md","args":["assets/example.json"]}
+    ]
+  }
+]

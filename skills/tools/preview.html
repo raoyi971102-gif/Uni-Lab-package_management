@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>UniLab Skills · 离线索引</title>
+<style>
+:root{color-scheme:light;--ink:#192941;--mute:#526879;--line:#dce5ea;--accent:#056b60;--soft:#def3ed}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);font:15px/1.6 "Segoe UI","Microsoft YaHei",sans-serif;background:#f6f8fa}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,a{cursor:pointer}
+button,a{transition:background .12s}
+:focus-visible{outline:3px solid #e59525;outline-offset:3px}
+a{color:var(--accent);text-underline-offset:4px}
+button{background:none;border:0;border-radius:7px}
+header{height:68px;display:flex;align-items:center;justify-content:space-between;padding:0 32px;gap:12px;background:#13283a;color:#f6fffe}
+.brand,.controls,.line,.tabs,.sidehead,.datahead{display:flex;align-items:center;gap:12px}
+.brand{font-size:20px;letter-spacing:.02em;font-weight:650}
+.brand svg{width:30px;height:32px}
+#version{color:#b5e5d9;font:13px Consolas,monospace;border:1px solid #51707b;padding:3px 8px;border-radius:6px}
+.info{font-size:13px;color:#d6e4ec}
+.workspace{max-width:1570px;margin:auto;display:grid;grid-template-columns:295px minmax(0,1fr);height:calc(100vh - 68px)}
+aside{min-width:0;display:flex;flex-direction:column;background:white;border:1px solid var(--line);border-top:0;padding:24px 16px 12px}
+.sidehead{justify-content:space-between;padding:0 6px 14px;font-weight:650}
+#count{font:13px Consolas,monospace;color:var(--mute)}
+#search,select,textarea{width:100%;border:1px solid #c8d4dc;border-radius:7px;background:white;padding:8px 11px}
+#search{font-size:14px;margin-bottom:6px}
+nav{overflow:auto;min-height:0;padding:2px 4px 22px}
+nav h2{margin:15px 9px 5px;color:var(--mute);font-size:12px;font-weight:600;letter-spacing:.09em}
+nav button{width:100%;display:flex;align-items:center;text-align:left;gap:12px;padding:7px 9px;margin:2px 0;font-size:14px}
+nav button::before{content:attr(data-order);font:12px Consolas,monospace;color:#6a8392}
+button:hover{background:#f0f5f6}
+nav button[aria-current=true]{background:var(--soft);color:#035b51;font-weight:650}
+nav button[aria-current=true]::before{color:#056b60}
+main{min-width:0;overflow:auto;padding:34px clamp(24px,3.5vw,66px) 44px}
+#group{color:var(--accent);font-weight:600;font-size:14px}
+#name{font:14px Consolas,monospace;color:var(--mute);overflow-wrap:anywhere}
+.line,.datahead{flex-wrap:wrap}
+h1{margin:9px 0 5px;font-size:clamp(25px,2.45vw,38px);line-height:1.32;letter-spacing:-.02em}
+p{margin:6px 0}
+#summary{font-size:16px;color:var(--mute)}
+.prompt{background:white;padding:18px 20px;margin:24px 0;border:1px solid var(--line);border-radius:12px}
+.controls{justify-content:space-between;margin-bottom:9px;flex-wrap:wrap}
+label{font-weight:650}
+#copy{color:white;background:var(--accent);font-weight:600;font-size:14px;padding:7px 16px}
+#copy:hover{background:#004f48}
+textarea{display:block;resize:vertical;line-height:1.7;font-size:14px;min-height:84px;color:#243d4c;background:#f8fbfc;overflow-wrap:anywhere}
+.hint,#notice{font-size:13px;color:var(--mute);margin-top:8px}
+.tabs{gap:18px;border-bottom:1px solid #cddade}
+.tabs button{padding:9px 2px;border-bottom:3px solid transparent;font-weight:600;color:var(--mute);border-radius:0}
+.tabs button[aria-pressed=true]{border-bottom-color:var(--accent);color:var(--accent)}
+.datahead{justify-content:space-between;margin:15px 0;font-size:14px}
+select{width:min(100%,480px);font:14px Consolas,"Microsoft YaHei",monospace}
+#text{margin:0;padding:20px;white-space:pre-wrap;overflow-wrap:anywhere;tab-size:2;background:white;color:#24384a;border:1px solid var(--line);border-radius:11px;font:14px/1.78 Consolas,"Microsoft YaHei",monospace}
+#empty{color:var(--mute);padding:24px 4px}
+[hidden]{display:none!important}
+@media(max-width:800px){
+header{height:58px;padding:0 16px}.brand{font-size:17px}.info{display:none}
+.workspace{display:block;height:auto}aside{border-width:0 0 1px;padding:14px 16px 6px}
+.sidehead{padding:0 2px 7px}nav{display:flex;flex-wrap:wrap;gap:6px;max-height:142px;padding:5px 2px 7px}
+nav h2,nav button::before{display:none}nav button{width:auto;background:#f4f6f9;padding:5px 9px;font-size:13px}
+main{padding:22px 16px 36px}.prompt{padding:14px;margin:16px 0}textarea{min-height:150px}
+#text{font-size:13px;padding:13px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="brand">
+    <svg viewBox="0 0 32 34" aria-hidden="true" fill="none" stroke="#80e3cb" stroke-width="2.2" stroke-linejoin="round">
+      <path d="M16 2 30 10 16 18 2 10Z" fill="#28565e"/><path d="m2 10 0 14 14 8 14-8V10M16 18v14"/>
+      <path d="m9 6 14 8v8" stroke="#e0fffa"/>
+    </svg>
+    UniLab Skills <span id="version"></span>
+  </div>
+  <div class="info">本地只读预览　·　无需安装</div>
+</header>
+<noscript>请打开同目录的 README.md 浏览演练结果。</noscript>
+<div class="workspace">
+  <aside>
+    <div class="sidehead"><label for="search">技能目录</label><span id="count" aria-live="polite"></span></div>
+    <input type="search" id="search" placeholder="搜名称、旧名、脚本或用途" autocomplete="off">
+    <nav aria-label="技能列表" id="menu"></nav>
+  </aside>
+  <main id="content">
+    <div id="empty" hidden>未找到匹配的技能。请修改关键词或清空搜索框。</div>
+    <section id="detail">
+      <div class="line"><span id="group"></span><code id="name"></code></div>
+      <h1 id="title"></h1>
+      <p id="summary"></p>
+      <div class="prompt">
+        <div class="controls"><label for="prompt">本次对话提示词</label><button id="copy">复制提示词</button></div>
+        <textarea id="prompt" rows="3" readonly></textarea>
+        <div id="notice" role="status">复制到目标对话，补充项目名、范围和材料位置。页面不会自动执行脚本。</div>
+      </div>
+      <div class="tabs">
+        <button id="sample" aria-pressed="true">演练输出</button>
+        <button id="source" aria-pressed="false">Skill 原文</button>
+      </div>
+      <div class="datahead">
+        <select id="files" aria-label="演练文件"></select>
+        <a id="open" target="_blank" rel="noopener">打开本地文件 ↗</a>
+      </div>
+      <pre id="text" tabindex="0"></pre>
+      <div class="hint" id="hint">虚构样例仅用于核对格式和行为。项目实测需要独立证据。</div>
+    </section>
+  </main>
+</div>
+<script id="data" type="application/json">@@LIBRARY@@</script>
+<script>
+"use strict";
+const el = id => document.getElementById(id);
+const {version, items} = JSON.parse(el("data").textContent);
+const startNotice = el("notice").textContent;
+let current = items[0], sourceView = false;
+el("version").textContent = "v" + version;
+function showText(){
+  const sample = current.examples[Number(el("files").value) || 0];
+  el("source").setAttribute("aria-pressed", String(sourceView));
+  el("sample").setAttribute("aria-pressed", String(!sourceView));
+  el("files").hidden = sourceView;
+  el("hint").hidden = sourceView;
+  el("open").href = sourceView ? current.source : sample.path;
+  el("text").textContent = sourceView ? current.body : sample.body;
+}
+function choose(row){
+  current = row;
+  for (const node of el("menu").querySelectorAll("button")){
+    node.setAttribute("aria-current",String(row.name === node.dataset.key));
+  }
+  for (const field of ["title","summary","name"]) el(field).textContent = row[field];
+  el("group").textContent = row.category;
+  if(row.aliases.length) el("name").textContent += "  ·  旧名 " + row.aliases.join(" / ");
+  el("prompt").value = row.prompt;
+  el("notice").textContent = startNotice;
+  el("files").replaceChildren(...row.examples.map((sample, i) => new Option(sample.path, String(i))));
+  el("files").selectedIndex = 0;
+  el("content").scrollTop = 0;
+  showText();
+}
+function filter(){
+  const q = el("search").value.trim().toLowerCase().split(/\s+/);
+  const filtered = items.filter(row => {
+    const line = [row.name,row.title,row.summary,row.category,...row.keywords].join(" ").toLowerCase();
+    return q.every(word => line.includes(word));
+  });
+  el("count").textContent = filtered.length + " / " + items.length;
+  el("detail").hidden = !filtered.length;
+  el("empty").hidden = Boolean(filtered.length);
+  el("menu").replaceChildren();
+  let group = "";
+  for(const row of filtered){
+    if(group !== row.category){
+      group = row.category;
+      const heading = document.createElement("h2");
+      heading.textContent = group;
+      el("menu").append(heading);
+    }
+    const node = document.createElement("button");
+    node.dataset.order = String(items.indexOf(row)+1).padStart(2,"0");
+    node.dataset.key = row.name;
+    node.textContent = row.title;
+    node.addEventListener("click", () => choose(row));
+    el("menu").append(node);
+  }
+  if(filtered.length) choose(filtered.includes(current) ? current : filtered[0]);
+}
+el("files").addEventListener("change",showText);
+el("search").addEventListener("input", filter);
+el("sample").addEventListener("click", () => {sourceView = false; showText()});
+el("source").addEventListener("click", () => {sourceView = true; showText()});
+el("copy").addEventListener("click", async () => {
+  const chosen = current;
+  try{
+    await navigator.clipboard.writeText(chosen.prompt);
+    if(chosen === current) el("notice").textContent = "已复制。请补充本次任务的项目名、范围和材料位置。";
+  }catch{
+    if(chosen !== current) return;
+    el("prompt").focus();
+    el("prompt").select();
+    el("notice").textContent = "浏览器未允许直接复制，已选中文本。请按 Ctrl + C 复制。";
+  }
+});
+filter();
+</script>
+</body>
+</html>

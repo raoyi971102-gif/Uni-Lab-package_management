@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab · 问题单与需求整理"
+  short_description: "整理缺陷复现、影响和验收条件，检查敏感字段并生成可复核草稿"
+  default_prompt: "用 $unilab-issue 把这些截图和反馈整理成脱敏缺陷单，写明复现步骤与关闭条件，先留作本地草稿。"

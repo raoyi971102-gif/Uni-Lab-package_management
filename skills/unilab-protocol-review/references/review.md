@@ -13,7 +13,7 @@
 在当前技能目录运行，使用 Python 3.11 标准库。本机默认解释器路径可按实际环境替换。
 
 ```powershell
-& 'D:\miniforge3\envs\szlab-unilab\python.exe' -B -X utf8 scripts/check_coverage.py references/requirements.csv references/review.csv
+& 'D:\Software\miniforge3\envs\unilab\python.exe' -B -X utf8 scripts/check_coverage.py references/requirements.csv references/review.csv
 ```
 
 [需求表](requirements.csv) 必须有唯一的 `id` 和 `title`。从原需求取完整范围，不能由评审结果反推。一个子项一行，保留前导零。[评审表](review.csv) 每个 ID 一行，允许其他列。使用逗号分隔 UTF-8 CSV。

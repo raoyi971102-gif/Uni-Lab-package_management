@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab · 并行开发分工"
+  short_description: "按前置依赖、读写范围和可用人数分批，列出受阻任务与独立复核"
+  default_prompt: "用 $unilab-parallel 把这次界面改动、测试和复核分给三个对话，标出共享文件和等待关系。"

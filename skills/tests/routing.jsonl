@@ -1,6 +1,6 @@
 {"id":"T01","request":"没有真机，帮我跑一下这个设备包的离线回归，看看 JUnit 里还有哪些需求没覆盖。","expected":[["unilab-offline-testing"]]}
-{"id":"T02","request":"帮我审一下供应商交来的 FAT 报告，附件是仿真日志和 JUnit，哪些合同项还不能签？","expected":[["unilab-fat-review"]]}
-{"id":"T03","request":"工厂验收的接口场景怎么写才好？哪些可以合并见证？","expected":[["unilab-fat-review"]]}
+{"id":"T02","request":"帮我审一下供应商交来的 FAT 报告，附件是仿真日志和 JUnit，哪些合同项还不能签？","expected":[["unilab-acceptance"]]}
+{"id":"T03","request":"工厂验收的接口场景怎么写才好？哪些可以合并见证？","expected":[["unilab-acceptance"]]}
 {"id":"T04","request":"这份报告能验收吗？","expected":[["CLARIFY"]]}
 {"id":"T05","request":"拿这两版 PLC 点表和现有驱动对照，只列类型和地址变化及影响，先别改代码。","expected":[["unilab-plc-mapping"]]}
 {"id":"T06","request":"按这张 OPC UA 点表给新设备写包，接好注册和标准状态，补离线用例。","expected":[["unilab-device-driver-integration","unilab-offline-testing"],["unilab-device-driver-integration","unilab-plc-mapping","unilab-offline-testing"]]}
@@ -16,9 +16,9 @@
 {"id":"T16","request":"给接手的同事整理接口、联调说明和测试报告，附上还没验收的事项。","expected":[["unilab-delivery"]]}
 {"id":"T17","request":"帮我核查这次交付还有哪些问题。","expected":[["CLARIFY"]]}
 {"id":"T18","request":"这次只对比两份 Python 驱动和标准模板的签名，标出不兼容项。","expected":[["unilab-device-driver-integration"]]}
-{"id":"T19","request":"按技术协议把供应商答疑里有争议的项变成 FAT 复验条目。","expected":[["unilab-fat-review"],["unilab-fat-review","unilab-protocol-review"]]}
+{"id":"T19","request":"按技术协议把供应商答疑里有争议的项变成 FAT 复验条目。","expected":[["unilab-acceptance"],["unilab-acceptance","unilab-protocol-review"]]}
 {"id":"T20","request":"帮我改一下设备状态映射，旧接口返回码 0 现在显示成未知了。","expected":[["unilab-device-driver-integration"],["unilab-device-driver-integration","unilab-troubleshooting"]]}
-{"id":"T21","request":"JUnit 通过了，但验收矩阵里还有延期项。整理整改清单，再给前端一份交接说明。","expected":[["unilab-fat-review","unilab-delivery"]]}
+{"id":"T21","request":"JUnit 通过了，但验收矩阵里还有延期项。整理整改清单，再给前端一份交接说明。","expected":[["unilab-acceptance","unilab-delivery"]]}
 {"id":"T22","request":"帮我把这张值班名单排成 Excel，和设备无关。","expected":[["NONE"]]}
 {"id":"T23","request":"做一份设备地图覆盖率统计，别把仿真算作已交付。","expected":[["unilab-capability-audit"]]}
 {"id":"T24","request":"看看现有设备包的轮询超时日志，是测试桩慢还是驱动没收到回执？","expected":[["unilab-troubleshooting"]]}
@@ -33,4 +33,28 @@
 {"id":"T33","request":"用已经审过的供应商答疑写一份本地项目交接摘要，照录结论。","expected":[["unilab-delivery"]]}
 {"id":"T34","request":"先根据现有故障日志定位错误，再按确认的业务规则修复告警去重，最后跑离线回归。","expected":[["unilab-troubleshooting","unilab-business-implementation","unilab-offline-testing"]]}
 {"id":"T35","request":"按现有标准模板补驱动，运行软件回归，再把接口变化和结果给接手人整理成文档。","expected":[["unilab-device-driver-integration","unilab-offline-testing","unilab-delivery"]]}
-{"id":"T36","request":"先设计供应商工厂验收条目，再整理成一份交给接手工程师的材料。","expected":[["unilab-fat-review","unilab-delivery"]]}
+{"id":"T36","request":"先设计供应商工厂验收条目，再整理成一份交给接手工程师的材料。","expected":[["unilab-acceptance","unilab-delivery"]]}
+{"id":"T37","request":"服务新版本有时会省掉日期字段。按这两份文档，旧客户端还能读这种响应吗？","expected":[["unilab-api-contract-review"]]}
+{"id":"T38","request":"这个补丁改了默认页码，帮我查会不会把有效的 0 吞掉。指出具体改动行和能复现的输入，先别改代码。","expected":[["unilab-code-review"]]}
+{"id":"T39","request":"三个人要同时改列表、补用例和做复核。哪几项会碰同一份文件，谁要等谁先完成？","expected":[["unilab-parallel"]]}
+{"id":"T40","request":"回放到第 42 帧时，有个对象的名字对，位置却偏了。用导出数据和同帧观察记录核对一下。","expected":[["unilab-digital-twin"]]}
+{"id":"T41","request":"我准备另开两个窗口接着做。把我点名的三个会话里相互矛盾的结论挑出来，分别给新窗口写第一条消息。","expected":[["unilab-handoff"]]}
+{"id":"T42","request":"主目录和仿真目录看起来都检出了同一版。先看分支、暂存区和没提交的改动，告诉我哪些文件要保留。","expected":[["unilab-git"]]}
+{"id":"T43","request":"用户说清空筛选后总数和列表行数不一致。把截图说明整理成可复现的缺陷单，隐去内部网址，先别发出去。","expected":[["unilab-issue"]]}
+{"id":"T44","request":"翻一下项目里以前留下的浏览器内存增长复盘。哪些结论还适用于现在这版，哪些到了复核日期？","expected":[["unilab-knowledge"]]}
+{"id":"T45","request":"构建面板把两段编译画成了重叠。只根据导出的起止时间核算它们有没有争用同一通道，并统计空闲时长。","expected":[["unilab-schedule-review"]]}
+{"id":"T46","request":"发布清单要求的 Python 版本和几个静态文件，这台机器都有吗？只核一下，别装软件或启动服务。","expected":[["unilab-deploy-check"]]}
+{"id":"T47","request":"我有一段页面录屏，给产品评审讲筛选和复位。帮我剪裁讲解内容到 30 秒，列出画面安排并给字幕文件。","expected":[["unilab-demo"]]}
+{"id":"T48","request":"在 Edge 里把列表横向滚到一半再刷新，位置会不会丢？英文版同一列有没有被截断？分别列出观察依据。","expected":[["unilab-fe-check"]]}
+{"id":"T49","request":"按这批软件需求和已有截图做一份中英双语 SAT 草稿。没在现场测过的要保留空缺，别把出厂结果直接带过去。","expected":[["unilab-acceptance"]]}
+{"id":"T50","request":"同一次查询，后端报校验失败，浏览器报超时。把已有记录按请求号和时区对齐，找出最早可见异常。","expected":[["unilab-troubleshooting"]]}
+{"id":"T51","request":"这份报告退出码是零，计划里的清空筛选用例会不会其实被跳过了？请对照必测清单逐条核实。","expected":[["unilab-offline-testing"]]}
+{"id":"T52","request":"新版客户端可能发出更多状态值，老服务对未识别的值会拒绝。先按这两份请求约定列出不兼容的取值。","expected":[["unilab-api-contract-review"]]}
+{"id":"T53","request":"先对齐这几个工作树的提交号和未提交改动，再按指定的补丁逐行检查会不会破坏旧调用方。","expected":[["unilab-git","unilab-code-review"]]}
+{"id":"T54","request":"先查之前记录的分页约定和替代它的决定，再把这些结论与本轮两个会话的进度合在一起，写好新会话开场白。","expected":[["unilab-knowledge","unilab-handoff"]]}
+{"id":"T55","request":"先按构建导出核算每条通道的实际占用区间，再核对浏览器缩放后时间轴标签有没有遮挡。","expected":[["unilab-schedule-review","unilab-fe-check"]]}
+{"id":"T56","request":"先按浏览器观察记录核对英文表头有没有溢出，再把有证据的异常整理成一张可复现的缺陷单。","expected":[["unilab-fe-check","unilab-issue"]]}
+{"id":"T57","request":"先把这次报错的三份已有日志串起来确认首个异常，再据此整理一份脱敏工单草稿。","expected":[["unilab-troubleshooting","unilab-issue"]]}
+{"id":"T58","request":"先从两端的接口说明确认响应字段能不能缺省，再审查这版补丁的默认值分支有没有让旧页面读错数据。","expected":[["unilab-api-contract-review","unilab-code-review"]]}
+{"id":"T59","request":"我手上有一份厂家答疑和一套前后端报文说明。帮我看看接口的事。","expected":[["CLARIFY"]]}
+{"id":"T60","request":"把这张培训签到表按姓氏排序，另存一份便于打印的表格。","expected":[["NONE"]]}

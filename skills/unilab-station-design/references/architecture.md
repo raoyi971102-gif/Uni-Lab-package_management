@@ -25,7 +25,7 @@
 从本技能目录运行以下命令。[虚构部署图](station.json) 与 [只读源码样例](consumer.py.txt) 只用于离线示范。
 
 ```powershell
-& 'D:\miniforge3\envs\szlab-unilab\python.exe' -B -X utf8 scripts/check_bindings.py references/station.json references/consumer.py.txt
+& 'D:\Software\miniforge3\envs\unilab\python.exe' -B -X utf8 scripts/check_bindings.py references/station.json references/consumer.py.txt
 ```
 
 脚本读取一份 UTF-8 JSON 顶层 `nodes` 数组及一份或多份订阅方 Python 源码，不导入项目。每个节点需要非空的字符串 `id`。只分析明写的 `@subscribe(device_id="…")` 或限定形式。按来源参数顺序（从 1 起）、代码行及节点下标（从 0 起）定位，不输出节点配置或原始值。

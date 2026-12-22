@@ -3,7 +3,7 @@
 在本技能目录运行，仅需 Python 3.11 标准库。工具读取本地 CSV 或 TSV，向标准输出写 JSON，不连接设备。对外转发前检查输出中的变量名和逻辑 ID。
 
 ```powershell
-$py = 'D:\miniforge3\envs\szlab-unilab\python.exe'
+$py = 'D:\Software\miniforge3\envs\unilab\python.exe'
 & $py -B -X utf8 scripts/inspect_points.py references/previous.csv --mapping references/bindings.csv
 & $py -B -X utf8 scripts/inspect_points.py references/current.csv --before references/previous.csv --mapping references/bindings.csv
 ```

@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab · 项目知识库"
+  short_description: "检索历史故障和技术决策，检查证据、适用版本、替代关系与复核日期"
+  default_prompt: "用 $unilab-knowledge 查找以前关于页面内存增长的复盘，核对适用版本和待复核的结论。"

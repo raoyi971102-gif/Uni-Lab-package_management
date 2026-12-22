@@ -7,7 +7,7 @@
 从技能目录运行 PowerShell，使用 Python 3.11 标准库。下面的命令只在内存中传递摘要，验证示例可复跑。
 
 ```powershell
-$py = 'D:\miniforge3\envs\szlab-unilab\python.exe'
+$py = 'D:\Software\miniforge3\envs\unilab\python.exe'
 $manifest = & $py -B -X utf8 scripts/verify_delivery.py references/packet --prepare references/allowlist.json
 if ($LASTEXITCODE -ne 0) { throw ($manifest -join [Environment]::NewLine) }
 $manifest | & $py -B -X utf8 scripts/verify_delivery.py references/packet --manifest -

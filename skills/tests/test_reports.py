@@ -20,7 +20,7 @@ EXAMPLES = [
      1, "REVIEW", "POINT_TABLE_DIFF_BINDINGS"),
     ("offline-testing", "review_junit", ["requirements.json", "results.xml"],
      1, "BLOCKED", "MAPPED_JUNIT"),
-    ("fat-review", "review_fat", ["plan.csv", "acceptance_matrix.csv", "--mode", "SIMULATION", "--device", "room_A"],
+    ("acceptance", "review_fat", ["plan.csv", "acceptance_matrix.csv", "--mode", "SIMULATION", "--device", "room_A"],
      1, "BLOCKED", "FAT_RECORDS/SIMULATION"),
     ("station-design", "check_bindings", ["station.json", "consumer.py.txt"],
      1, "REVIEW", "SUBSCRIPTION_IDS"),
@@ -61,8 +61,13 @@ class ReportContract(unittest.TestCase):
         return obj
 
     def test_scoped_examples(self):
-        self.assertEqual({skill(i) for i in range(1, len(EXAMPLES) + 1)},
-                         {p.parent for p in ROOT.glob("*/SKILL.md")})
+        catalog = json.loads((ROOT / "catalog.json").read_text(encoding="utf-8"))
+        recorded = {(item["name"], case["script"]): (case["args"], case["report"]["exit"],
+                    case["report"]["assessment"], case["report"]["scope"])
+                    for item in catalog for case in item["samples"] if "report" in case}
+        expected = {("unilab-" + name, script + ".py"): (args, code, decision, scope)
+                    for name, script, args, code, decision, scope in EXAMPLES}
+        self.assertEqual(recorded, expected)
         for i, (name, _, argv, code, decision, scope) in enumerate(EXAMPLES, 1):
             with self.subTest(name=name):
                 data = None

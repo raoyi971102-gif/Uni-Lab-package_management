@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab · 前端回归验收"
+  short_description: "核对页面布局、刷新保留、语言切换、兼容性和性能的观测记录"
+  default_prompt: "用 $unilab-fe-check 核查 Edge 中列表刷新后的滚动位置和中英文标签，列出未验证项。"

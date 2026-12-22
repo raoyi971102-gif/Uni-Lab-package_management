@@ -7,7 +7,7 @@
 在本 Skill 根目录下使用 Python 3.11 及以上版本，仅需标准库。
 
 ```powershell
-& 'D:\miniforge3\envs\szlab-unilab\python.exe' -B -X utf8 .\scripts\check_trace.py .\references\N-01.expected.json .\references\N-01.actual.json
+& 'D:\Software\miniforge3\envs\unilab\python.exe' -B -X utf8 .\scripts\check_trace.py .\references\N-01.expected.json .\references\N-01.actual.json
 ```
 
 [N-01 预期](N-01.expected.json)与[示例观测](N-01.actual.json)均为虚构数据。单个虚拟传感器对应一个记录接收方，冷却为零，只在进入告警时通知。五步按正常、初次告警、持续告警、恢复、再次告警排列，通知次数依次为 0、1、0、0、1。样例应返回 `MATCH`，只能自检工具，不能作为项目测试证据。

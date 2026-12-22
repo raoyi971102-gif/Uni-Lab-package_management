@@ -1,3 +1,0 @@
-interface:
-  display_name: "UniLab · 排程结果审查"
-  short_description: "检查软件任务时间、前置依赖与资源重叠，生成统计和文本时间轴"

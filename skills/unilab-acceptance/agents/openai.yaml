@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab · 验收评审与软件追溯"
+  short_description: "核对合同必测项、FAT 见证证据与整改条件，生成软件 FAT 或 SAT 双语追溯草稿"
+  default_prompt: "用 $unilab-acceptance 核对本轮 FAT 的合同必测项和证据缺口，列明复验条件并整理软件验收草稿。"

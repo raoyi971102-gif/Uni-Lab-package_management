@@ -1,3 +1,0 @@
-interface:
-  display_name: "UniLab · 接口契约审查"
-  short_description: "对照发送方与接收方的字段、类型、必填项和取值范围，指出兼容风险"

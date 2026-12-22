@@ -1,3 +1,0 @@
-interface:
-  display_name: "UniLab · 回归测试核验"
-  short_description: "设计软件回归矩阵，结合运行结果和必测清单核对缺测与失败"

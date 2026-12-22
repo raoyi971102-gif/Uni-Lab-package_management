@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab · 数字孪生一致性"
+  short_description: "对照离线同帧数据，检查对象标识、坐标轴、单位和显示状态差异"
+  default_prompt: "用 $unilab-digital-twin 对照同一回放帧的导出数据和画面，找出对象标签、位置与显隐差异。"

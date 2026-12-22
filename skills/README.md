@@ -1,71 +1,89 @@
-# UniLab 工程 Skills
+# UniLab 技能目录
 
-本目录集中维护 10 个可跨项目使用的 Skill 和配套回归测试。各 Skill 可以单独阅读或使用。将源码放入 `skills/` 不会自动安装这些技能，下面的离线示例也无需安装 Skill。
+本目录统一维护 **22 个技能、25 个 Python 工具**。按交付目标选一个入口，需要多步成果时再组合。离线回归、故障诊断和验收各有两种工具。放入本目录不会自动安装。
 
-另有一套独立维护的 [UniLab 软件开发与协作技能库](../unilab-skills/README.md)，含 15 个技能，涵盖多对话交接、Git、页面回归和验收文档。演练和测试请从 `unilab-skills/` 目录运行。两套库都含 `unilab-protocol-review`。本目录的 [厂商协议评审](unilab-protocol-review/SKILL.md) 用于核实厂商能力，另一套的 [软件接口契约审查](../unilab-skills/skills/unilab-protocol-review/SKILL.md) 用于比对发送方和接收方的字段约定。使用时请按路径区分。
+使用下方的 `list` 命令或演练首页时，也能按 `unilab-debug`、`unilab-test`、`unilab-fat-review` 这三个旧名或脚本文件名搜索。旧名只用于检索，实际调用请用当前名称。
 
-**修改本仓库的设备标准时**，先查[仓库专用的设备接入规范](../.agents/skills/unilab-device-integration/SKILL.md)及 [device_templates_actions.csv](../device_templates_actions.csv)。要把某个型号接到现有标准、比较不同仓库的驱动或检查外部设备包时，再参考下表的第 3 项。
+[25 个原入口的去向和对比](docs/MIGRATION.md) · [工作流程示例](docs/WORKFLOWS.md) · [维护与验证](docs/MAINTENANCE.md) · [脚本与演练清单](catalog.json)
 
-## 按要交付的结果选择
+## 容易混淆的选择
 
-| 编号 | Skill | 适用任务 |
-| --- | --- | --- |
-| 01 | [厂商协议评审](unilab-protocol-review/SKILL.md) | 对照需求查 API、SDK 和厂商答疑，列明接口缺口及补证条件。 |
-| 02 | [业务逻辑实现](unilab-business-implementation/SKILL.md) | 基于已有设备能力实现告警去重、任务状态或前后端展示规则。 |
-| 03 | [设备驱动接入](unilab-device-driver-integration/SKILL.md) | 新增或修复驱动，核对模板签名、厂商返回码映射、注册与配置。 |
-| 04 | [PLC 点表映射](unilab-plc-mapping/SKILL.md) | 比较两版点表，定位地址、类型、单位和逻辑字段的变化。 |
-| 05 | [软件离线测试与回归](unilab-offline-testing/SKILL.md) | 设计隔离用例，复核 JUnit 的覆盖、失败、跳过和未映射结果。 |
-| 06 | [FAT 验收评审](unilab-fat-review/SKILL.md) | 按合同核对工厂验收范围、见证记录、遗留问题和复验条件。 |
-| 07 | [工站架构设计](unilab-station-design/SKILL.md) | 评估技术方案、划分系统职责、审查上线前的部署图和订阅关系。 |
-| 08 | [异常诊断](unilab-troubleshooting/SKILL.md) | 追查已发生的故障，用日志、配置和版本变化定位异常环节。 |
-| 09 | [设备能力审查](unilab-capability-audit/SKILL.md) | 核对具体型号、版本和历史证据，区分仿真、真机验证和交付记录。 |
-| 10 | [工程交付与交接](unilab-delivery/SKILL.md) | 按接手角色整理材料，核对文件清单、内容差异和已知限制。 |
+| 你要回答的问题 | 入口 |
+|---|---|
+| 厂家的 SDK 能否满足需求？ | [厂商协议评审](unilab-protocol-review/SKILL.md) |
+| 新服务的响应能否被旧版客户端读取？ | [软件接口契约审查](unilab-api-contract-review/SKILL.md) |
+| 测试有没有漏跑？哪些需求有证据？ | [离线回归](unilab-offline-testing/SKILL.md) |
+| 合同见证项是否齐备？能否整理中英验收草稿？ | [验收评审与软件追溯](unilab-acceptance/SKILL.md) |
+| 要在新对话里接着开发，哪些信息已过期？ | [多对话交接](unilab-handoff/SKILL.md) |
+| 同事收到的交付包是否有缺件、旧件或内容变化？ | [工程交付](unilab-delivery/SKILL.md) |
 
-### 一项任务涉及多个 Skill 时
+## 全部技能
 
-- **按新点表更新驱动并回归**。先用 04 标出变化及待确认项，再用 03 修改已确认的映射，最后用 05 验证兼容性。仅要求比较点表时，到 04 即可。
-- **告警突然收不到**。先用 08 查明异常出在哪一层。需要修复时，厂商返回码转换归 03，通知规则归 02。已经明确要求修改驱动映射时，可以直接从 03 开始。
-- **供应商交了 JUnit，要求整理合同整改项和交接说明**。用 06 确定合同必测项，按需用 05 查软件证据，再由 10 整理结论。保留需求编号、实例、版本、运行批次及未决项，不把不同批次的记录拼成一次通过。
+### 协作管理
 
-## 不安装即可试跑
+| 入口 | 适用任务 | 离线工具 |
+|---|---|---|
+| [多对话交接](unilab-handoff/SKILL.md) | 合并项目对话与版本快照，保留分歧、证据缺口和角色启动提示词 | [build.py](unilab-handoff/scripts/build.py) |
+| [多仓 Git 核对](unilab-git/SKILL.md) | 盘点多个工作树的版本和本地改动，核对范围、同步条件与回退点 | [snapshot.py](unilab-git/scripts/snapshot.py) |
+| [并行开发分工](unilab-parallel/SKILL.md) | 按前置依赖、读写范围和可用人数分批，列出受阻任务与独立复核 | [plan.py](unilab-parallel/scripts/plan.py) |
+| [项目知识库](unilab-knowledge/SKILL.md) | 检索历史故障和技术决策，检查证据、适用版本、替代关系与复核日期 | [index.py](unilab-knowledge/scripts/index.py) |
 
-每个技能的 `SKILL.md` 是入口，`references/` 提供样例和用法，`scripts/` 放离线检查工具，`agents/openai.yaml` 保存界面名称和示例提示。单项文档里的相对路径通常以对应技能目录为起点。
+### 工程质量
 
-以下 PowerShell 示例从**仓库根目录**运行。请让 `python` 指向 Python 3.11 环境。10 个辅助工具只用标准库。选型检查另需 PyYAML。
+| 入口 | 适用任务 | 离线工具 |
+|---|---|---|
+| [跨模块故障诊断](unilab-troubleshooting/SKILL.md) | 复核单文件事件归属或多来源日志时间线，定位异常范围与待补证据 | [timeline.py](unilab-troubleshooting/scripts/timeline.py) · [trace_events.py](unilab-troubleshooting/scripts/trace_events.py) |
+| [跨层代码审查](unilab-code-review/SKILL.md) | 从变更点追到调用者与用户可见结果，排除误报并给出回归断言 | [map_diff.py](unilab-code-review/scripts/map_diff.py) |
+| [软件离线测试与回归](unilab-offline-testing/SKILL.md) | 设计隔离回归，按需核对 JUnit 需求映射或整轮必测项、漏测与进程状态 | [check_junit.py](unilab-offline-testing/scripts/check_junit.py) · [review_junit.py](unilab-offline-testing/scripts/review_junit.py) |
+| [部署条件核查](unilab-deploy-check/SKILL.md) | 离线核对解释器、依赖版本、环境变量与文件条件，列出部署缺口 | [preflight.py](unilab-deploy-check/scripts/preflight.py) |
+
+### 架构与接入
+
+| 入口 | 适用任务 | 离线工具 |
+|---|---|---|
+| [工站架构设计](unilab-station-design/SKILL.md) | 划分工站软件职责，比较技术方案并检查上线前的跨模块实例依赖 | [check_bindings.py](unilab-station-design/scripts/check_bindings.py) |
+| [厂商协议评审](unilab-protocol-review/SKILL.md) | 对照需求和供应商资料，评估接口可行性、证据缺口与补证条件 | [check_coverage.py](unilab-protocol-review/scripts/check_coverage.py) |
+| [设备驱动接入](unilab-device-driver-integration/SKILL.md) | 编写与迁移设备驱动，核对模板签名、注册配置和包内接口兼容性 | [compare_contract.py](unilab-device-driver-integration/scripts/compare_contract.py) |
+| [PLC 点表映射](unilab-plc-mapping/SKILL.md) | 核查点表的类型、地址、单位与逻辑字段，标注变更和待确认映射 | [inspect_points.py](unilab-plc-mapping/scripts/inspect_points.py) |
+| [业务逻辑实现](unilab-business-implementation/SKILL.md) | 在已接入设备和平台事件上实现业务规则，核对状态变化与界面表现 | [check_trace.py](unilab-business-implementation/scripts/check_trace.py) |
+| [设备能力审查](unilab-capability-audit/SKILL.md) | 核对型号、版本和历史验证范围，统计设备覆盖并约束售前承诺 | [audit_catalog.py](unilab-capability-audit/scripts/audit_catalog.py) |
+
+### 界面与接口
+
+| 入口 | 适用任务 | 离线工具 |
+|---|---|---|
+| [软件接口契约审查](unilab-api-contract-review/SKILL.md) | 对照发送方与接收方的字段、类型、必填项和取值范围，指出兼容风险 | [compare_contract.py](unilab-api-contract-review/scripts/compare_contract.py) |
+| [数字孪生一致性](unilab-digital-twin/SKILL.md) | 对照离线同帧数据，检查对象标识、坐标轴、单位和显示状态差异 | [compare_frame.py](unilab-digital-twin/scripts/compare_frame.py) |
+| [前端回归验收](unilab-fe-check/SKILL.md) | 核对页面布局、刷新保留、语言切换、兼容性和性能的观测记录 | [check_ui.py](unilab-fe-check/scripts/check_ui.py) |
+| [排程结果审查](unilab-schedule-review/SKILL.md) | 检查软件任务时间、前置依赖与资源重叠，生成统计和文本时间轴 | [review_schedule.py](unilab-schedule-review/scripts/review_schedule.py) |
+
+### 验收与交付
+
+| 入口 | 适用任务 | 离线工具 |
+|---|---|---|
+| [验收评审与软件追溯](unilab-acceptance/SKILL.md) | 核对合同必测项、FAT 见证与整改条件，生成软件 FAT 或 SAT 双语追溯草稿 | [trace.py](unilab-acceptance/scripts/trace.py) · [review_fat.py](unilab-acceptance/scripts/review_fat.py) |
+| [工程交付与交接](unilab-delivery/SKILL.md) | 按接手角色整理交付内容和限制，核查文件缺漏、多余与内容变更 | [verify_delivery.py](unilab-delivery/scripts/verify_delivery.py) |
+| [问题单与需求整理](unilab-issue/SKILL.md) | 整理缺陷复现、影响和验收条件，检查敏感字段并生成可复核草稿 | [redact.py](unilab-issue/scripts/redact.py) |
+| [软件演示编排](unilab-demo/SKILL.md) | 按素材和帧数编排软件演示，输出分镜、讲解稿、字幕和汇报提纲 | [storyboard.py](unilab-demo/scripts/storyboard.py) |
+
+涉及本仓库的设备标准时，沿用项目专用的 `.agents/skills/unilab-device-integration/SKILL.md` 和 `device_templates_actions.csv`。它们单独维护，不计入这里的 22 个通用技能。涉及官方 OS 或 FE 改动时，先说明设备包方案的限制、拟改范围和影响并取得明确确认。
+
+## 直接使用
+
+未安装时，把目标 `SKILL.md` 的完整路径和本次范围交给助手。例如在本机向新对话发送下面的请求。
+
+> 读取 `D:\Uni-Lab\Uni-Lab-package_management\skills\unilab-handoff\SKILL.md`。只合并我指定的对话，核实版本漂移、冲突和证据缺口，生成新对话的启动提示词。不要安装或改动业务代码。
+
+以下 PowerShell 命令从项目根目录执行。使用 Python 3.11 及以上版本。完整回归需要 Git 和 PyYAML。基础清单与示例使用标准库，Git 示例另调用本地 Git。
 
 ```powershell
-Set-Location -LiteralPath .\skills
-$demo = '.\unilab-business-implementation'
-python -B -X utf8 "$demo\scripts\check_trace.py" "$demo\references\N-01.expected.json" "$demo\references\N-01.actual.json"
+$py = 'D:\Software\miniforge3\envs\unilab\python.exe'
+& $py -X utf8 -B skills/tools/library.py list
+& $py -X utf8 -B skills/tools/library.py list 回归
+& $py -X utf8 -B skills/tools/library.py check --tests
+& $py -X utf8 -B skills/tools/library.py examples --out skills/out/first-run
 ```
 
-正常情况下，[示例中的五步告警记录](unilab-business-implementation/references/trace-check.md)会得到 `MATCH`，评审范围为 `RECORDED_STEPS`。这只说明两份虚构记录相符，不能据此认定真实通知已送达。
+演练使用临时独立副本和虚构材料。查看输出目录里的 `index.html` 或 `README.md`。重复演练要换新目录。页面包含本机源码路径，移动后请重新生成。已有技能内文档的相对路径以各自技能目录为起点。
 
-### 读懂工具输出
-
-先看 `execution_status` 判断工具是否执行完成，再结合 `evidence_scope` 解读 `assessment_status`。`PASS` 仅在指定范围内成立。`FAIL` 表示检查发现不符，`BLOCKED` 表示缺少必要证据或条件，`REVIEW` 表示需要复核，`NOT_ASSESSED` 表示尚未作出评审。根据 `open_items` 回查明细，参考 `next_action` 决定下一步。
-
-退出码 0 仍可能有未决项，部分反例预期退出 1。退出 2 时先检查参数和输入。交付工具 `--prepare` 成功时只输出 SHA-256 清单，使用 `--manifest` 核对副本后再读检查报告。
-
-## 维护与回归
-
-继续在 `skills/` 目录运行以下命令。
-
-```powershell
-python -B -X utf8 tests/test_reports.py
-python -B -X utf8 tests/check_routing.py
-```
-
-[报告测试](tests/test_reports.py)用内置样例检查 10 个脚本的结果和异常处理。[选型检查](tests/check_routing.py)默认核对目录、名称、界面提示和[题库](tests/routing.jsonl)。`catalog: OK`、`selection: NOT_RUN` 表示静态检查完成，尚未评估模型选择。
-
-修改名称或触发描述后，可以做一次盲测。将 `--prompts` 输出单独交给评估者，不提供答案。只看名称时另加 `--names-only`。将返回的 JSON 对象保存到仓库外，再按实际路径评分。
-
-```powershell
-python -B -X utf8 tests/check_routing.py --prompts
-python -B -X utf8 tests/check_routing.py --prompts --names-only
-python -B -X utf8 tests/check_routing.py --grade "$env:TEMP\unilab-responses.json"
-```
-
-评分分别统计首选命中和完整协作顺序命中。盲测用于发现描述歧义，实际自动触发仍取决于使用环境。
-
-新增或改名时，同步检查目录名、`SKILL.md` 的 `name`、`agents/openai.yaml` 的 `default_prompt`、跨技能引用、本表及两项测试。保留 `tests/` 与 10 个技能目录的同级关系。只提交合成或脱敏样例，生产日志、凭据和客户原始材料留在仓库外。
+**结果怎么读**　原有工程报告先看 `execution_status`，再结合 `assessment_status`、`evidence_scope`、`open_items` 与 `next_action`。有的示例会故意得到 `REVIEW` 或 `BLOCKED`。其余工具以各自入口说明为准。脚本顺利运行只说明完成了对应检查，不能据此认定实际页面、合同或现场验收通过。

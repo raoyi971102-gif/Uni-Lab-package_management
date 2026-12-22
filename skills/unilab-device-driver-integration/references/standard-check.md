@@ -4,7 +4,7 @@
 
 在用户指定的工作树查找同时有 `device_templates_actions.csv`、`packages/` 的标准仓库。本机候选为 `D:\DPLC\Uni-Lab\Uni-Lab-package_management`，以项目实际版本为准。若仓库带有 `.agents/skills/unilab-device-integration`，请将其作为项目专用的标准校验工具。按路径读取仓库规则，保留仓库原名。本通用技能 `unilab-device-driver-integration` 不替代项目规则。
 
-在标准仓库根目录检查工具来源和参数后，可用以下只读命令。`python` 表示用户指定的解释器，PowerShell 中可用 `& 'D:\miniforge3\envs\szlab-unilab\python.exe'`。将 `$category` 设为已确认的标准 ID。
+在标准仓库根目录检查工具来源和参数后，可用以下只读命令。`python` 表示用户指定的解释器，PowerShell 中可用 `& 'D:\Software\miniforge3\envs\unilab\python.exe'`。将 `$category` 设为已确认的标准 ID。
 
 ```powershell
 $tool = '.\.agents\skills\unilab-device-integration\scripts\device_standard.py'

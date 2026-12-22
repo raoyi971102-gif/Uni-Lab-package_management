@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab · 软件演示编排"
+  short_description: "按素材和帧数编排软件演示，输出分镜、讲解稿、字幕和汇报提纲"
+  default_prompt: "用 $unilab-demo 把这段列表筛选录屏整理成 30 秒演示稿，附带逐镜头说明和 SRT 字幕。"

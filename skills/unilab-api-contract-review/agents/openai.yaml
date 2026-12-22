@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab · 软件接口契约审查"
+  short_description: "对照发送方与接收方的字段、类型、必填项和取值范围，指出兼容风险"
+  default_prompt: "用 $unilab-api-contract-review 对照新服务的响应和旧客户端的接收约定，标出可能读不下去的字段及依据。"

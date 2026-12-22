@@ -1,6 +1,6 @@
 ---
 name: unilab-protocol-review
-description: "依据厂商协议、SDK 文档和答疑判断需求是否有接口支持，列出接入前缺口及厂商补证条件。只核实以往型号验证记录时用能力审查，合同见证或复验计划归 FAT。"
+description: "依据厂商协议、SDK 文档和答疑判断需求是否有接口支持，列出接入前缺口及厂商补证条件。只核实以往型号验证记录时用能力审查，合同见证或复验计划归 FAT。比对既定软件消息的字段、类型和值域归 unilab-api-contract-review。"
 ---
 
 # UniLab 厂商协议评审
@@ -40,6 +40,6 @@ description: "依据厂商协议、SDK 文档和答疑判断需求是否有接�
 
 ## 协作与交接
 
-把已确认的厂商接口、版本、选件、未决条件和出处交给 `unilab-device-driver-integration`。要求形成工厂复验条款时，交给 `unilab-fat-review`，保留原需求编号。评审表填全后仍要检查 `open_ids`。
+把已确认的厂商接口、版本、选件、未决条件和出处交给 `unilab-device-driver-integration`。要求形成工厂复验条款时，交给 `unilab-acceptance`，保留原需求编号。评审表填全后仍要检查 `open_ids`。
 
 仅在任务需要时衔接可用的专项。缺少配套技能时按上述边界完成可做的部分。交接时保留版本、原编号和证据位置，分别说明执行状态 `execution_status`、评审结论 `assessment_status`、适用范围 `evidence_scope`、未决项 `open_items` 和下一步 `next_action`。不要从退出码推断业务结论。

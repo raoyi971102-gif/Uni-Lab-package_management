@@ -1,4 +1,4 @@
 interface:
-  display_name: "UniLab 异常诊断"
-  short_description: "按现有日志和配置还原故障时间线，定位异常层次及最小补证范围"
-  default_prompt: "用 $unilab-troubleshooting 根据部署变更和日志判断告警从哪一环开始丢失，只给判断和复核办法。"
+  display_name: "UniLab 跨模块故障诊断"
+  short_description: "复核单文件事件归属或多来源日志时间线，定位异常范围与待补证据"
+  default_prompt: "用 $unilab-troubleshooting 对照界面和服务日志，定位同一请求首次异常及需要核实的环节。"
