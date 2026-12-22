@@ -1,0 +1,4 @@
+{
+  "N-01": ["tests.test_notify::test_one_record_per_alarm"],
+  "N-02": ["tests.test_notify::test_recovery_then_alarm"]
+}

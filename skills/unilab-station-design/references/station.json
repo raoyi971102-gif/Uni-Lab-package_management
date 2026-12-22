@@ -1,0 +1,7 @@
+{
+  "nodes": [
+    {"id": "room_A", "class": "demo.environment_monitor", "config": {}},
+    {"id": "log_only", "class": "demo.recording_sink", "config": {}}
+  ],
+  "links": []
+}

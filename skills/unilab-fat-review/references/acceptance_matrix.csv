@@ -1,0 +1,5 @@
+mode,device,case_id,site_outcome,interface_outcome,overall_outcome,site_evidence,interface_evidence,remaining,deferred_scope
+SIMULATION,room_A,N-01,NOT_APPLICABLE,PASS,PASS,,trace-01,,
+SIMULATION,room_A,N-02,NOT_APPLICABLE,PASS,PASS,,trace-02,缺少冷却窗口内的场景,冷却策略
+SIMULATION,room_A,N-03,NOT_APPLICABLE,BLOCKED,BLOCKED,,,缺少第二个来源,
+SIMULATION,room_B,N-04,NOT_APPLICABLE,PASS,PASS,,trace-04,,

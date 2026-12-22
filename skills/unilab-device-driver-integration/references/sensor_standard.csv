@@ -1,0 +1,4 @@
+设备大类,device_id,类型,英文名,中文描述,参数(名:类型),PLC节点,交互模式
+虚拟监控器,demo_monitor,property,status,当前状态,str,,读状态
+虚拟监控器,demo_monitor,action,read_history,读历史记录,limit:int,,
+虚拟监控器,demo_monitor,property,last_seen,最近有效记录时间,str,,读状态

@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab 软件离线测试与回归"
+  short_description: "设计并执行离线回归，从 JUnit 和仿真记录核对覆盖及失败项"
+  default_prompt: "用 $unilab-offline-testing 复核这次离线回归的 JUnit 报告，列出未覆盖、跳过及映射外的失败。"

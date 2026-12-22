@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab 设备能力审查"
+  short_description: "核对型号、版本和历史验证范围，统计设备覆盖并约束售前承诺"
+  default_prompt: "用 $unilab-capability-audit 核对这份设备地图，按型号区分代码、仿真、真机和交付证据，列出不能承诺的部分。"

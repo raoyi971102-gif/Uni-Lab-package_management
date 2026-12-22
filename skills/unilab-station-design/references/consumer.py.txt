@@ -1,0 +1,9 @@
+# 虚构声明，仅供静态检查。第一条来自当前图，第二条仍指向旧演示实例。
+class RecordingSink:
+    @subscribe(device_id="room_A", status_name="status")
+    def record(self, event):
+        ...
+
+    @subscribe(device_id="old_demo", status_name="status")
+    def mirror(self, event):
+        ...

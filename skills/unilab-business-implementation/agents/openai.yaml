@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab 业务逻辑实现"
+  short_description: "在已接入设备和平台事件上实现业务规则，核对状态变化与界面表现"
+  default_prompt: "用 $unilab-business-implementation 实现按设备去重的离线提醒，覆盖持续离线及恢复后再次离线两种情况。"

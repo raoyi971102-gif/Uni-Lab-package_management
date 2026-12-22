@@ -1,0 +1,4 @@
+case_id,online,value,unit,expected_display
+V-01,true,25,°C,25 °C
+V-02,true,0,°C,0 °C
+V-03,false,,°C,离线

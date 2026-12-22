@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab 厂商协议评审"
+  short_description: "对照需求和供应商资料，评估接口可行性、证据缺口与补证条件"
+  default_prompt: "用 $unilab-protocol-review 逐条评审这份厂商 SDK 说明，给出满足的需求、依据和还要厂商确认的内容。"
