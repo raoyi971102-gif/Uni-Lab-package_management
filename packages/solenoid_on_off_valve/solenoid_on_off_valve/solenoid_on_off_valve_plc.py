@@ -55,10 +55,14 @@ class SolenoidOnOffValvePLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,10 +83,14 @@ class SolenoidOnOffValvePLC(OpcUaClientWithSubscription):
     def open(self) -> Dict[str, Any]:
         """打开：写 Open_Trigger 触发，等待 Open_Complete 完成后复位。"""
         logger.info("打开...")
-        self.set_node_value("Open_Trigger", True)
-        if not self._wait_until_true("Open_Complete", description="打开完成"):
-            raise ValueError("打开失败：动作未完成")
-        self.set_node_value("Open_Trigger", False)
+        try:
+            if not self.set_node_value("Open_Trigger", True):
+                raise ConnectionError("打开失败：写入触发位失败")
+            if not self._wait_until_true("Open_Complete", description="打开完成"):
+                raise ValueError("打开失败：动作未完成")
+        finally:
+            if not self.set_node_value("Open_Trigger", False):
+                raise ConnectionError("打开失败：触发位复位失败")
         if not self._wait_until_false("Open_Complete", description="打开完成复位"):
             raise ValueError("打开失败：完成状态复位超时")
         return {"success": True, "message": "打开完成"}
@@ -91,10 +99,14 @@ class SolenoidOnOffValvePLC(OpcUaClientWithSubscription):
     def close(self) -> Dict[str, Any]:
         """关闭：写 Close_Trigger 触发，等待 Close_Complete 完成后复位。"""
         logger.info("关闭...")
-        self.set_node_value("Close_Trigger", True)
-        if not self._wait_until_true("Close_Complete", description="关闭完成"):
-            raise ValueError("关闭失败：动作未完成")
-        self.set_node_value("Close_Trigger", False)
+        try:
+            if not self.set_node_value("Close_Trigger", True):
+                raise ConnectionError("关闭失败：写入触发位失败")
+            if not self._wait_until_true("Close_Complete", description="关闭完成"):
+                raise ValueError("关闭失败：动作未完成")
+        finally:
+            if not self.set_node_value("Close_Trigger", False):
+                raise ConnectionError("关闭失败：触发位复位失败")
         if not self._wait_until_false("Close_Complete", description="关闭完成复位"):
             raise ValueError("关闭失败：完成状态复位超时")
         return {"success": True, "message": "关闭完成"}

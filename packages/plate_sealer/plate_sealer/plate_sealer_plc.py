@@ -55,10 +55,14 @@ class PlateSealerPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -97,10 +101,14 @@ class PlateSealerPLC(OpcUaClientWithSubscription):
     def start_sealing(self) -> Dict[str, Any]:
         """封膜启动：写 Start_Sealing_Trigger 触发，等待 Start_Sealing_Complete 完成后复位。"""
         logger.info("封膜启动...")
-        self.set_node_value("Start_Sealing_Trigger", True)
-        if not self._wait_until_true("Start_Sealing_Complete", description="封膜启动完成"):
-            raise ValueError("封膜启动失败：动作未完成")
-        self.set_node_value("Start_Sealing_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Sealing_Trigger", True):
+                raise ConnectionError("封膜启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Sealing_Complete", description="封膜启动完成"):
+                raise ValueError("封膜启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Sealing_Trigger", False):
+                raise ConnectionError("封膜启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Sealing_Complete", description="封膜启动完成复位"):
             raise ValueError("封膜启动失败：完成状态复位超时")
         return {"success": True, "message": "封膜启动完成"}
@@ -109,10 +117,14 @@ class PlateSealerPLC(OpcUaClientWithSubscription):
     def feed_film(self) -> Dict[str, Any]:
         """送膜：写 Feed_Film_Trigger 触发，等待 Feed_Film_Complete 完成后复位。"""
         logger.info("送膜...")
-        self.set_node_value("Feed_Film_Trigger", True)
-        if not self._wait_until_true("Feed_Film_Complete", description="送膜完成"):
-            raise ValueError("送膜失败：动作未完成")
-        self.set_node_value("Feed_Film_Trigger", False)
+        try:
+            if not self.set_node_value("Feed_Film_Trigger", True):
+                raise ConnectionError("送膜失败：写入触发位失败")
+            if not self._wait_until_true("Feed_Film_Complete", description="送膜完成"):
+                raise ValueError("送膜失败：动作未完成")
+        finally:
+            if not self.set_node_value("Feed_Film_Trigger", False):
+                raise ConnectionError("送膜失败：触发位复位失败")
         if not self._wait_until_false("Feed_Film_Complete", description="送膜完成复位"):
             raise ValueError("送膜失败：完成状态复位超时")
         return {"success": True, "message": "送膜完成"}
@@ -121,10 +133,14 @@ class PlateSealerPLC(OpcUaClientWithSubscription):
     def start_heating(self) -> Dict[str, Any]:
         """加热启动：写 Start_Heating_Trigger 触发，等待 Start_Heating_Complete 完成后复位。"""
         logger.info("加热启动...")
-        self.set_node_value("Start_Heating_Trigger", True)
-        if not self._wait_until_true("Start_Heating_Complete", description="加热启动完成"):
-            raise ValueError("加热启动失败：动作未完成")
-        self.set_node_value("Start_Heating_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Heating_Trigger", True):
+                raise ConnectionError("加热启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Heating_Complete", description="加热启动完成"):
+                raise ValueError("加热启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Heating_Trigger", False):
+                raise ConnectionError("加热启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Heating_Complete", description="加热启动完成复位"):
             raise ValueError("加热启动失败：完成状态复位超时")
         return {"success": True, "message": "加热启动完成"}
@@ -133,10 +149,14 @@ class PlateSealerPLC(OpcUaClientWithSubscription):
     def cut(self) -> Dict[str, Any]:
         """切割：写 Cut_Trigger 触发，等待 Cut_Complete 完成后复位。"""
         logger.info("切割...")
-        self.set_node_value("Cut_Trigger", True)
-        if not self._wait_until_true("Cut_Complete", description="切割完成"):
-            raise ValueError("切割失败：动作未完成")
-        self.set_node_value("Cut_Trigger", False)
+        try:
+            if not self.set_node_value("Cut_Trigger", True):
+                raise ConnectionError("切割失败：写入触发位失败")
+            if not self._wait_until_true("Cut_Complete", description="切割完成"):
+                raise ValueError("切割失败：动作未完成")
+        finally:
+            if not self.set_node_value("Cut_Trigger", False):
+                raise ConnectionError("切割失败：触发位复位失败")
         if not self._wait_until_false("Cut_Complete", description="切割完成复位"):
             raise ValueError("切割失败：完成状态复位超时")
         return {"success": True, "message": "切割完成"}

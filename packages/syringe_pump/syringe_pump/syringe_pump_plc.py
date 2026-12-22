@@ -55,10 +55,14 @@ class SyringePumpPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -85,10 +89,14 @@ class SyringePumpPLC(OpcUaClientWithSubscription):
     def move_absolute(self) -> Dict[str, Any]:
         """绝对控制：写 Move_Absolute_Trigger 触发，等待 Move_Absolute_Complete 完成后复位。"""
         logger.info("绝对控制...")
-        self.set_node_value("Move_Absolute_Trigger", True)
-        if not self._wait_until_true("Move_Absolute_Complete", description="绝对控制完成"):
-            raise ValueError("绝对控制失败：动作未完成")
-        self.set_node_value("Move_Absolute_Trigger", False)
+        try:
+            if not self.set_node_value("Move_Absolute_Trigger", True):
+                raise ConnectionError("绝对控制失败：写入触发位失败")
+            if not self._wait_until_true("Move_Absolute_Complete", description="绝对控制完成"):
+                raise ValueError("绝对控制失败：动作未完成")
+        finally:
+            if not self.set_node_value("Move_Absolute_Trigger", False):
+                raise ConnectionError("绝对控制失败：触发位复位失败")
         if not self._wait_until_false("Move_Absolute_Complete", description="绝对控制完成复位"):
             raise ValueError("绝对控制失败：完成状态复位超时")
         return {"success": True, "message": "绝对控制完成"}
@@ -97,10 +105,14 @@ class SyringePumpPLC(OpcUaClientWithSubscription):
     def aspirate(self) -> Dict[str, Any]:
         """抽液：写 Aspirate_Trigger 触发，等待 Aspirate_Complete 完成后复位。"""
         logger.info("抽液...")
-        self.set_node_value("Aspirate_Trigger", True)
-        if not self._wait_until_true("Aspirate_Complete", description="抽液完成"):
-            raise ValueError("抽液失败：动作未完成")
-        self.set_node_value("Aspirate_Trigger", False)
+        try:
+            if not self.set_node_value("Aspirate_Trigger", True):
+                raise ConnectionError("抽液失败：写入触发位失败")
+            if not self._wait_until_true("Aspirate_Complete", description="抽液完成"):
+                raise ValueError("抽液失败：动作未完成")
+        finally:
+            if not self.set_node_value("Aspirate_Trigger", False):
+                raise ConnectionError("抽液失败：触发位复位失败")
         if not self._wait_until_false("Aspirate_Complete", description="抽液完成复位"):
             raise ValueError("抽液失败：完成状态复位超时")
         return {"success": True, "message": "抽液完成"}
@@ -109,10 +121,14 @@ class SyringePumpPLC(OpcUaClientWithSubscription):
     def dispense(self) -> Dict[str, Any]:
         """排液：写 Dispense_Trigger 触发，等待 Dispense_Complete 完成后复位。"""
         logger.info("排液...")
-        self.set_node_value("Dispense_Trigger", True)
-        if not self._wait_until_true("Dispense_Complete", description="排液完成"):
-            raise ValueError("排液失败：动作未完成")
-        self.set_node_value("Dispense_Trigger", False)
+        try:
+            if not self.set_node_value("Dispense_Trigger", True):
+                raise ConnectionError("排液失败：写入触发位失败")
+            if not self._wait_until_true("Dispense_Complete", description="排液完成"):
+                raise ValueError("排液失败：动作未完成")
+        finally:
+            if not self.set_node_value("Dispense_Trigger", False):
+                raise ConnectionError("排液失败：触发位复位失败")
         if not self._wait_until_false("Dispense_Complete", description="排液完成复位"):
             raise ValueError("排液失败：完成状态复位超时")
         return {"success": True, "message": "排液完成"}

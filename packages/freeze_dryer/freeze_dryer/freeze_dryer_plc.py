@@ -55,10 +55,14 @@ class FreezeDryerPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -85,10 +89,14 @@ class FreezeDryerPLC(OpcUaClientWithSubscription):
     def freeze_dry(self) -> Dict[str, Any]:
         """冻干：写 Freeze_Dry_Trigger 触发，等待 Freeze_Dry_Complete 完成后复位。"""
         logger.info("冻干...")
-        self.set_node_value("Freeze_Dry_Trigger", True)
-        if not self._wait_until_true("Freeze_Dry_Complete", description="冻干完成"):
-            raise ValueError("冻干失败：动作未完成")
-        self.set_node_value("Freeze_Dry_Trigger", False)
+        try:
+            if not self.set_node_value("Freeze_Dry_Trigger", True):
+                raise ConnectionError("冻干失败：写入触发位失败")
+            if not self._wait_until_true("Freeze_Dry_Complete", description="冻干完成"):
+                raise ValueError("冻干失败：动作未完成")
+        finally:
+            if not self.set_node_value("Freeze_Dry_Trigger", False):
+                raise ConnectionError("冻干失败：触发位复位失败")
         if not self._wait_until_false("Freeze_Dry_Complete", description="冻干完成复位"):
             raise ValueError("冻干失败：完成状态复位超时")
         return {"success": True, "message": "冻干完成"}
@@ -97,10 +105,14 @@ class FreezeDryerPLC(OpcUaClientWithSubscription):
     def cool(self) -> Dict[str, Any]:
         """制冷：写 Cool_Trigger 触发，等待 Cool_Complete 完成后复位。"""
         logger.info("制冷...")
-        self.set_node_value("Cool_Trigger", True)
-        if not self._wait_until_true("Cool_Complete", description="制冷完成"):
-            raise ValueError("制冷失败：动作未完成")
-        self.set_node_value("Cool_Trigger", False)
+        try:
+            if not self.set_node_value("Cool_Trigger", True):
+                raise ConnectionError("制冷失败：写入触发位失败")
+            if not self._wait_until_true("Cool_Complete", description="制冷完成"):
+                raise ValueError("制冷失败：动作未完成")
+        finally:
+            if not self.set_node_value("Cool_Trigger", False):
+                raise ConnectionError("制冷失败：触发位复位失败")
         if not self._wait_until_false("Cool_Complete", description="制冷完成复位"):
             raise ValueError("制冷失败：完成状态复位超时")
         return {"success": True, "message": "制冷完成"}

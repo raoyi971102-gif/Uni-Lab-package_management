@@ -55,10 +55,14 @@ class PureWaterSystemPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -85,10 +89,14 @@ class PureWaterSystemPLC(OpcUaClientWithSubscription):
     def produce_water(self) -> Dict[str, Any]:
         """制水：写 Produce_Water_Trigger 触发，等待 Produce_Water_Complete 完成后复位。"""
         logger.info("制水...")
-        self.set_node_value("Produce_Water_Trigger", True)
-        if not self._wait_until_true("Produce_Water_Complete", description="制水完成"):
-            raise ValueError("制水失败：动作未完成")
-        self.set_node_value("Produce_Water_Trigger", False)
+        try:
+            if not self.set_node_value("Produce_Water_Trigger", True):
+                raise ConnectionError("制水失败：写入触发位失败")
+            if not self._wait_until_true("Produce_Water_Complete", description="制水完成"):
+                raise ValueError("制水失败：动作未完成")
+        finally:
+            if not self.set_node_value("Produce_Water_Trigger", False):
+                raise ConnectionError("制水失败：触发位复位失败")
         if not self._wait_until_false("Produce_Water_Complete", description="制水完成复位"):
             raise ValueError("制水失败：完成状态复位超时")
         return {"success": True, "message": "制水完成"}
@@ -97,10 +105,14 @@ class PureWaterSystemPLC(OpcUaClientWithSubscription):
     def rinse(self) -> Dict[str, Any]:
         """冲洗：写 Rinse_Trigger 触发，等待 Rinse_Complete 完成后复位。"""
         logger.info("冲洗...")
-        self.set_node_value("Rinse_Trigger", True)
-        if not self._wait_until_true("Rinse_Complete", description="冲洗完成"):
-            raise ValueError("冲洗失败：动作未完成")
-        self.set_node_value("Rinse_Trigger", False)
+        try:
+            if not self.set_node_value("Rinse_Trigger", True):
+                raise ConnectionError("冲洗失败：写入触发位失败")
+            if not self._wait_until_true("Rinse_Complete", description="冲洗完成"):
+                raise ValueError("冲洗失败：动作未完成")
+        finally:
+            if not self.set_node_value("Rinse_Trigger", False):
+                raise ConnectionError("冲洗失败：触发位复位失败")
         if not self._wait_until_false("Rinse_Complete", description="冲洗完成复位"):
             raise ValueError("冲洗失败：完成状态复位超时")
         return {"success": True, "message": "冲洗完成"}

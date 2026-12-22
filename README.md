@@ -4,8 +4,6 @@
 每个包都可单独 fork / `pip install -e .` / 上报，预先定义好该大类统一的动作(`@action`)与状态属性(`@property`)，
 未实现的方法体会抛出 `NotImplementedError`，避免占位动作误报成功。同一大类下不同品牌的设备继承对应包即可让**一套工作流跨品牌控制整类设备**。
 
-设备接入、业务开发、离线测试与工程交付的操作指南和检查工具见 [UniLab 工程 Skills](skills/README.md)。
-
 ## 包列表 (139)
 
 | 设备大类 | 设备包 |
@@ -179,6 +177,15 @@ python -m unilab_package_builder ui
 相邻的
 `生成并下载自动验收包` 会生成遵循 PLC-Sim `automation-acceptance` 目录规范的 L0 合同模板。
 完整配置、生成工程结构和 PLC-Sim 自动验收接缝见 [`PACKAGE_BUILDER.md`](PACKAGE_BUILDER.md)。
+
+## 离线回归测试
+
+在仓库根目录使用 Python 3.11 安装开发依赖并运行测试。测试使用临时目录和模拟节点，无需连接 PLC。
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest -q tests
+```
 
 ## License
 

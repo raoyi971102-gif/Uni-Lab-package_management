@@ -37,8 +37,8 @@ def generate_project(
         output_root / "pyproject.toml": _render_pyproject(config),
         output_root / "package.yaml": _render_package_manifest(config),
         output_root / "README.md": _render_readme(config, selected),
-        package_root / "__init__.py": _render_package_init(selected),
-        devices_root / "__init__.py": _render_devices_init(selected),
+        package_root / "__init__.py": '"""生成的 Uni-Lab-OS 设备包。"""\n',
+        devices_root / "__init__.py": '"""由 Registry 按需加载设备模块。"""\n',
         output_root / "device_selection.json": _render_selection(config, selected),
     }
     if config.driver_mode == "opcua":
@@ -174,18 +174,6 @@ def _render_device_source(source_path: Path) -> str:
     )
 
 
-def _render_package_init(selected: tuple[ModuleSpec, ...]) -> str:
-    del selected
-    return '"""生成的 Uni-Lab-OS 设备包。"""\nfrom . import devices as _devices\n'
-
-
-def _render_devices_init(selected: tuple[ModuleSpec, ...]) -> str:
-    imports = "\n".join(
-        f"from . import {module.device_id} as _{module.device_id}" for module in selected
-    )
-    return f'"""设备模块目录。"""\n{imports}\n'
-
-
 def _literal(value: str) -> str:
     return json.dumps(value, ensure_ascii=False)
 
@@ -208,9 +196,14 @@ def _protocol_type(parameter_spec: str, *, property_type: bool = False) -> str:
 
 
 def _split_trigger_node(node: str, fallback: str) -> tuple[str, str]:
-    parts = [part.strip() for part in node.split("/", 1)] if "/" in node else []
-    if len(parts) == 2 and all(parts):
-        return parts[0], parts[1]
+    # 名称本身可以含斜杠，例如“加热/制冷启动触发”。
+    if "/" in node:
+        parts = re.split(r"\s+/\s+|(?<=触发)/|(?<=_Trigger)/", node)
+        if len(parts) == 1 and node.count("/") == 1:
+            parts = node.split("/")
+        if len(parts) != 2 or not all(part.strip() for part in parts):
+            raise ScaffoldError(f"触发和完成节点格式无效: {node}")
+        return parts[0].strip(), parts[1].strip()
     core = node.strip() or fallback.strip()
     for suffix in ("触发", "完成", "_Trigger", "_Complete"):
         if core.endswith(suffix):
@@ -293,10 +286,12 @@ def _render_opcua_device_source(config: ProjectConfig, module: ModuleSpec) -> st
                     f"    @action(description={_literal(contract.description)})",
                     f"    def {contract.name}(self) -> Dict[str, Any]:",
                     f'        """{contract.description}：触发 {trigger}，等待 {complete} 完成并复位。"""',
-                    f"        self.set_node_value({_literal(trigger)}, True)",
-                    f"        if not self.wait_until_true({_literal(complete)}):",
-                    f"            raise TimeoutError({_literal(f'{contract.description}完成等待超时')})",
-                    f"        self.set_node_value({_literal(trigger)}, False)",
+                    "        try:",
+                    f"            self.set_node_value({_literal(trigger)}, True)",
+                    f"            if not self.wait_until_true({_literal(complete)}):",
+                    f"                raise TimeoutError({_literal(f'{contract.description}完成等待超时')})",
+                    "        finally:",
+                    f"            self.set_node_value({_literal(trigger)}, False)",
                     f"        if not self.wait_until_false({_literal(complete)}):",
                     f"            raise TimeoutError({_literal(f'{contract.description}复位等待超时')})",
                     f"        return {{\"success\": True, \"message\": {_literal(f'{contract.description}完成')}}}",
@@ -328,23 +323,15 @@ def _render_protocol_csv(module: ModuleSpec) -> str:
     output = io.StringIO(newline="")
     writer = csv.writer(output, lineterminator="\n")
     writer.writerow(["name", "node_type", "data_type", "source_kind", "source_name", "description", "node_id"])
-    entries: list[tuple[str, str, str, str, str, str, str]] = []
+    sources: dict[str, str] = {}
 
     def add(name: str, data_type: str, kind: str, source_name: str, description: str) -> None:
-        for index, entry in enumerate(entries):
-            if entry[0] == name:
-                if entry[2] != data_type:
-                    entries[index] = (
-                        entry[0],
-                        entry[1],
-                        entry[2],
-                        entry[3],
-                        f"{entry[4]};{source_name}",
-                        f"{entry[5]}；{description}",
-                        entry[6],
-                    )
-                return
-        entries.append((name, "VARIABLE", data_type, kind, source_name, description, ""))
+        if name in sources:
+            raise ScaffoldError(
+                f"{module.device_id} 的 OPC UA 节点 {name} 重复: {sources[name]}, {source_name}"
+            )
+        sources[name] = source_name
+        writer.writerow([name, "VARIABLE", data_type, kind, source_name, description, ""])
 
     for contract in module.actions:
         if contract.parameter_spec:
@@ -367,6 +354,4 @@ def _render_protocol_csv(module: ModuleSpec) -> str:
             contract.name,
             contract.description,
         )
-    for entry in entries:
-        writer.writerow(entry)
     return output.getvalue()

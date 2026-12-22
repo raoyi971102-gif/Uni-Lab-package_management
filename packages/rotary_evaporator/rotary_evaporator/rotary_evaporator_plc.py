@@ -55,10 +55,14 @@ class RotaryEvaporatorPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,10 +83,14 @@ class RotaryEvaporatorPLC(OpcUaClientWithSubscription):
     def evaporate(self) -> Dict[str, Any]:
         """蒸发：写 Evaporate_Trigger 触发，等待 Evaporate_Complete 完成后复位。"""
         logger.info("蒸发...")
-        self.set_node_value("Evaporate_Trigger", True)
-        if not self._wait_until_true("Evaporate_Complete", description="蒸发完成"):
-            raise ValueError("蒸发失败：动作未完成")
-        self.set_node_value("Evaporate_Trigger", False)
+        try:
+            if not self.set_node_value("Evaporate_Trigger", True):
+                raise ConnectionError("蒸发失败：写入触发位失败")
+            if not self._wait_until_true("Evaporate_Complete", description="蒸发完成"):
+                raise ValueError("蒸发失败：动作未完成")
+        finally:
+            if not self.set_node_value("Evaporate_Trigger", False):
+                raise ConnectionError("蒸发失败：触发位复位失败")
         if not self._wait_until_false("Evaporate_Complete", description="蒸发完成复位"):
             raise ValueError("蒸发失败：完成状态复位超时")
         return {"success": True, "message": "蒸发完成"}
@@ -91,10 +99,14 @@ class RotaryEvaporatorPLC(OpcUaClientWithSubscription):
     def rotate(self) -> Dict[str, Any]:
         """旋转：写 Rotate_Trigger 触发，等待 Rotate_Complete 完成后复位。"""
         logger.info("旋转...")
-        self.set_node_value("Rotate_Trigger", True)
-        if not self._wait_until_true("Rotate_Complete", description="旋转完成"):
-            raise ValueError("旋转失败：动作未完成")
-        self.set_node_value("Rotate_Trigger", False)
+        try:
+            if not self.set_node_value("Rotate_Trigger", True):
+                raise ConnectionError("旋转失败：写入触发位失败")
+            if not self._wait_until_true("Rotate_Complete", description="旋转完成"):
+                raise ValueError("旋转失败：动作未完成")
+        finally:
+            if not self.set_node_value("Rotate_Trigger", False):
+                raise ConnectionError("旋转失败：触发位复位失败")
         if not self._wait_until_false("Rotate_Complete", description="旋转完成复位"):
             raise ValueError("旋转失败：完成状态复位超时")
         return {"success": True, "message": "旋转完成"}

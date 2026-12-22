@@ -55,10 +55,14 @@ class MicrochannelReactorPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,10 +83,14 @@ class MicrochannelReactorPLC(OpcUaClientWithSubscription):
     def start_pump_a(self) -> Dict[str, Any]:
         """泵A启动：写 Start_Pump_A_Trigger 触发，等待 Start_Pump_A_Complete 完成后复位。"""
         logger.info("泵A启动...")
-        self.set_node_value("Start_Pump_A_Trigger", True)
-        if not self._wait_until_true("Start_Pump_A_Complete", description="泵A启动完成"):
-            raise ValueError("泵A启动失败：动作未完成")
-        self.set_node_value("Start_Pump_A_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Pump_A_Trigger", True):
+                raise ConnectionError("泵A启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Pump_A_Complete", description="泵A启动完成"):
+                raise ValueError("泵A启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Pump_A_Trigger", False):
+                raise ConnectionError("泵A启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Pump_A_Complete", description="泵A启动完成复位"):
             raise ValueError("泵A启动失败：完成状态复位超时")
         return {"success": True, "message": "泵A启动完成"}
@@ -91,10 +99,14 @@ class MicrochannelReactorPLC(OpcUaClientWithSubscription):
     def start_pump_b(self) -> Dict[str, Any]:
         """泵B启动：写 Start_Pump_B_Trigger 触发，等待 Start_Pump_B_Complete 完成后复位。"""
         logger.info("泵B启动...")
-        self.set_node_value("Start_Pump_B_Trigger", True)
-        if not self._wait_until_true("Start_Pump_B_Complete", description="泵B启动完成"):
-            raise ValueError("泵B启动失败：动作未完成")
-        self.set_node_value("Start_Pump_B_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Pump_B_Trigger", True):
+                raise ConnectionError("泵B启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Pump_B_Complete", description="泵B启动完成"):
+                raise ValueError("泵B启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Pump_B_Trigger", False):
+                raise ConnectionError("泵B启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Pump_B_Complete", description="泵B启动完成复位"):
             raise ValueError("泵B启动失败：完成状态复位超时")
         return {"success": True, "message": "泵B启动完成"}

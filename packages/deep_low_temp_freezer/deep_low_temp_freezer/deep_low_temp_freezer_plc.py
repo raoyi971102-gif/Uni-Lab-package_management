@@ -55,10 +55,14 @@ class DeepLowTempFreezerPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -97,10 +101,14 @@ class DeepLowTempFreezerPLC(OpcUaClientWithSubscription):
     def defrost(self) -> Dict[str, Any]:
         """除霜：写 Defrost_Trigger 触发，等待 Defrost_Complete 完成后复位。"""
         logger.info("除霜...")
-        self.set_node_value("Defrost_Trigger", True)
-        if not self._wait_until_true("Defrost_Complete", description="除霜完成"):
-            raise ValueError("除霜失败：动作未完成")
-        self.set_node_value("Defrost_Trigger", False)
+        try:
+            if not self.set_node_value("Defrost_Trigger", True):
+                raise ConnectionError("除霜失败：写入触发位失败")
+            if not self._wait_until_true("Defrost_Complete", description="除霜完成"):
+                raise ValueError("除霜失败：动作未完成")
+        finally:
+            if not self.set_node_value("Defrost_Trigger", False):
+                raise ConnectionError("除霜失败：触发位复位失败")
         if not self._wait_until_false("Defrost_Complete", description="除霜完成复位"):
             raise ValueError("除霜失败：完成状态复位超时")
         return {"success": True, "message": "除霜完成"}
@@ -109,10 +117,14 @@ class DeepLowTempFreezerPLC(OpcUaClientWithSubscription):
     def run(self) -> Dict[str, Any]:
         """运行：写 Run_Trigger 触发，等待 Run_Complete 完成后复位。"""
         logger.info("运行...")
-        self.set_node_value("Run_Trigger", True)
-        if not self._wait_until_true("Run_Complete", description="运行完成"):
-            raise ValueError("运行失败：动作未完成")
-        self.set_node_value("Run_Trigger", False)
+        try:
+            if not self.set_node_value("Run_Trigger", True):
+                raise ConnectionError("运行失败：写入触发位失败")
+            if not self._wait_until_true("Run_Complete", description="运行完成"):
+                raise ValueError("运行失败：动作未完成")
+        finally:
+            if not self.set_node_value("Run_Trigger", False):
+                raise ConnectionError("运行失败：触发位复位失败")
         if not self._wait_until_false("Run_Complete", description="运行完成复位"):
             raise ValueError("运行失败：完成状态复位超时")
         return {"success": True, "message": "运行完成"}

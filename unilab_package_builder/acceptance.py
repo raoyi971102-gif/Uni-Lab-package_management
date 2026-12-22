@@ -286,8 +286,11 @@ def main(argv: list[str] | None = None) -> int:
         findings = validate_bundle(root)
         for finding in findings:
             print(f"[BLOCKED] {finding}")
-        print(f"L0 BLOCKED: {len(findings)} 项待补齐")
-        return 1 if findings else 0
+        if findings:
+            print(f"L0 BLOCKED: {len(findings)} 项待补齐")
+            return 1
+        print("L0 文件与映射字段检查通过，尚未执行设备验收。")
+        return 0
     result = run_acceptance(root)
     report_path = write_report(result, args.output)
     print(f"BLOCKED: {result['reason']}")
@@ -332,16 +335,27 @@ def validate_bundle(root: str | Path) -> list[str]:
     ]
     mapping_path = bundle_root / "mappings" / "__BUNDLE_NAME__.yaml"
     if mapping_path.is_file():
-        mapping = yaml.safe_load(mapping_path.read_text(encoding="utf-8")) or {}
-        if str(mapping.get("csv_path", "")).startswith("REPLACE_WITH_"):
-            findings.append("供应商点表尚未绑定: mappings/__BUNDLE_NAME__.yaml")
-        if str(mapping.get("namespace_uri", "")).startswith("REPLACE_WITH_"):
-            findings.append("OPC UA Namespace 尚未绑定: mappings/__BUNDLE_NAME__.yaml")
+        try:
+            mapping = yaml.safe_load(mapping_path.read_text(encoding="utf-8"))
+        except yaml.YAMLError as exc:
+            findings.append(f"映射 YAML 无效: {exc}")
+            mapping = None
+        if not isinstance(mapping, dict):
+            findings.append("点表映射必须为 YAML 对象")
+        else:
+            for key, label in (("csv_path", "供应商点表"), ("namespace_uri", "OPC UA Namespace")):
+                value = mapping.get(key)
+                if not isinstance(value, str) or not value.strip() or value.strip().startswith("REPLACE_WITH_"):
+                    findings.append(f"{label}尚未绑定: {key}")
+            if str(mapping.get("mapping_status", "")).lower().startswith("blocked"):
+                findings.append("映射状态仍为 blocked")
     for path in bundle_root.rglob("*"):
         if not path.is_file() or path.suffix not in {".yaml", ".yml", ".json"}:
             continue
+        if path.is_relative_to(bundle_root / "mappings"):
+            continue
         text = path.read_text(encoding="utf-8")
-        if re.search(r"ns=\\d+;s=", text):
+        if re.search(r"ns=\\d+;[isgb]=", text):
             findings.append(f"发现不应出现在合同包中的物理 NodeId: {path.name}")
     return findings
 '''.replace("__BUNDLE_NAME__", bundle_name)
@@ -427,8 +441,10 @@ def test_selected_devices_have_acceptance_case_files() -> None:
 
 
 def test_contract_templates_do_not_guess_physical_node_ids() -> None:
-    physical_node_id = re.compile(r"ns=\\d+;s=")
+    physical_node_id = re.compile(r"ns=\\d+;[isgb]=")
     for path in BUNDLE_ROOT.rglob("*.yaml"):
+        if path.is_relative_to(BUNDLE_ROOT / "mappings"):
+            continue
         assert physical_node_id.search(path.read_text(encoding="utf-8")) is None
 '''.replace("__BUNDLE_NAME__", bundle_name)
 

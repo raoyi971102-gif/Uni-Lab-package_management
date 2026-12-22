@@ -77,6 +77,13 @@ python -m unilab_package_builder init \
 标准模板模式下，未实现的动作会抛出 `NotImplementedError`。真实驱动模式下，动作会通过协议表
 写入 OPC UA 节点并等待完成位；具体设备仍需在仿真、软 PLC 或真机环境分别验收。
 
+配置中的 `package_name` 必须是合法的 Python 导入名，不能使用 `class` 等关键字。
+设备模块由 Registry 按需导入。单独使用时请显式导入设备子模块。
+
+OPC UA 连接优先使用点表 `node_id`，再查 `node_id_map`、`node_id_prefix` 和 BrowseName。
+同一模块内的重名状态节点已使用英文接口名作为后缀。升级旧点表时请核对重名项和高低温金属浴启停节点。
+等待完成超时或读取失败时，驱动仍会尝试复位触发位。通信失败时需要现场确认最终状态。
+
 ## 两个工程的接缝
 
 1. **设备包工程**：从本工具选择模块，完成 OS 设备类、动作、状态、资源和工作流开发；
@@ -94,3 +101,7 @@ UI 下载的自动验收包同样遵守这个边界：它会为每个所选设�
 故障、超时、重启和非法参数用例模板，并在 `requirements-coverage.yaml` 中标记待补齐项为
 `blocked`。供应商点表、Namespace、NodeId、真实完成条件和 L1-L4 证据必须在验收工程中补齐，
 不能因为点击下载就被误认为已经通过自动验收。
+
+验收包的 `validate` 检查必需文件和映射字段。缺失、空白或未替换的 `csv_path` 和 `namespace_uri`、
+无效 YAML、仍标为 blocked 的映射均返回非零退出码。物理 NodeId 可写入 `mappings/`，用例和合同只使用逻辑 ID。
+字段检查通过只说明 L0 文件和字段满足检查条件，`run` 在模板阶段仍返回阻塞。

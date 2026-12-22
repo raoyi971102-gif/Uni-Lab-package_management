@@ -55,10 +55,14 @@ class GpcCleanupSystemPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -85,10 +89,14 @@ class GpcCleanupSystemPLC(OpcUaClientWithSubscription):
     def purify(self) -> Dict[str, Any]:
         """净化：写 Purify_Trigger 触发，等待 Purify_Complete 完成后复位。"""
         logger.info("净化...")
-        self.set_node_value("Purify_Trigger", True)
-        if not self._wait_until_true("Purify_Complete", description="净化完成"):
-            raise ValueError("净化失败：动作未完成")
-        self.set_node_value("Purify_Trigger", False)
+        try:
+            if not self.set_node_value("Purify_Trigger", True):
+                raise ConnectionError("净化失败：写入触发位失败")
+            if not self._wait_until_true("Purify_Complete", description="净化完成"):
+                raise ValueError("净化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Purify_Trigger", False):
+                raise ConnectionError("净化失败：触发位复位失败")
         if not self._wait_until_false("Purify_Complete", description="净化完成复位"):
             raise ValueError("净化失败：完成状态复位超时")
         return {"success": True, "message": "净化完成"}
@@ -97,10 +105,14 @@ class GpcCleanupSystemPLC(OpcUaClientWithSubscription):
     def rinse(self) -> Dict[str, Any]:
         """冲洗：写 Rinse_Trigger 触发，等待 Rinse_Complete 完成后复位。"""
         logger.info("冲洗...")
-        self.set_node_value("Rinse_Trigger", True)
-        if not self._wait_until_true("Rinse_Complete", description="冲洗完成"):
-            raise ValueError("冲洗失败：动作未完成")
-        self.set_node_value("Rinse_Trigger", False)
+        try:
+            if not self.set_node_value("Rinse_Trigger", True):
+                raise ConnectionError("冲洗失败：写入触发位失败")
+            if not self._wait_until_true("Rinse_Complete", description="冲洗完成"):
+                raise ValueError("冲洗失败：动作未完成")
+        finally:
+            if not self.set_node_value("Rinse_Trigger", False):
+                raise ConnectionError("冲洗失败：触发位复位失败")
         if not self._wait_until_false("Rinse_Complete", description="冲洗完成复位"):
             raise ValueError("冲洗失败：完成状态复位超时")
         return {"success": True, "message": "冲洗完成"}

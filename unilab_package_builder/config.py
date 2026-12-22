@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import keyword
 import re
 from dataclasses import dataclass
 from pathlib import Path
@@ -33,7 +34,9 @@ class ProjectConfig:
             raise ConfigError("distribution_name 不能为空")
         if not re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]*", self.distribution_name):
             raise ConfigError(f"distribution_name 非法: {self.distribution_name}")
-        if not re.fullmatch(r"[a-zA-Z_][a-zA-Z0-9_]*", self.package_name):
+        if keyword.iskeyword(self.package_name) or not re.fullmatch(
+            r"[a-zA-Z_][a-zA-Z0-9_]*", self.package_name
+        ):
             raise ConfigError(f"package_name 非法: {self.package_name}")
         if not self.modules:
             raise ConfigError("modules 至少包含一个设备模块")

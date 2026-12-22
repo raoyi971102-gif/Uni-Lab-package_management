@@ -1,2 +1,1 @@
 """电磁开关阀 标准设备类模板。"""
-from . import solenoid_on_off_valve  # noqa: F401

@@ -55,10 +55,14 @@ class PlungerPumpPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -85,10 +89,14 @@ class PlungerPumpPLC(OpcUaClientWithSubscription):
     def pump(self) -> Dict[str, Any]:
         """泵送：写 Pump_Trigger 触发，等待 Pump_Complete 完成后复位。"""
         logger.info("泵送...")
-        self.set_node_value("Pump_Trigger", True)
-        if not self._wait_until_true("Pump_Complete", description="泵送完成"):
-            raise ValueError("泵送失败：动作未完成")
-        self.set_node_value("Pump_Trigger", False)
+        try:
+            if not self.set_node_value("Pump_Trigger", True):
+                raise ConnectionError("泵送失败：写入触发位失败")
+            if not self._wait_until_true("Pump_Complete", description="泵送完成"):
+                raise ValueError("泵送失败：动作未完成")
+        finally:
+            if not self.set_node_value("Pump_Trigger", False):
+                raise ConnectionError("泵送失败：触发位复位失败")
         if not self._wait_until_false("Pump_Complete", description="泵送完成复位"):
             raise ValueError("泵送失败：完成状态复位超时")
         return {"success": True, "message": "泵送完成"}

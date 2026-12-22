@@ -55,10 +55,14 @@ class EvaporationCoaterPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -97,10 +101,14 @@ class EvaporationCoaterPLC(OpcUaClientWithSubscription):
     def evacuate(self) -> Dict[str, Any]:
         """抽真空：写 Evacuate_Trigger 触发，等待 Evacuate_Complete 完成后复位。"""
         logger.info("抽真空...")
-        self.set_node_value("Evacuate_Trigger", True)
-        if not self._wait_until_true("Evacuate_Complete", description="抽真空完成"):
-            raise ValueError("抽真空失败：动作未完成")
-        self.set_node_value("Evacuate_Trigger", False)
+        try:
+            if not self.set_node_value("Evacuate_Trigger", True):
+                raise ConnectionError("抽真空失败：写入触发位失败")
+            if not self._wait_until_true("Evacuate_Complete", description="抽真空完成"):
+                raise ValueError("抽真空失败：动作未完成")
+        finally:
+            if not self.set_node_value("Evacuate_Trigger", False):
+                raise ConnectionError("抽真空失败：触发位复位失败")
         if not self._wait_until_false("Evacuate_Complete", description="抽真空完成复位"):
             raise ValueError("抽真空失败：完成状态复位超时")
         return {"success": True, "message": "抽真空完成"}
@@ -109,10 +117,14 @@ class EvaporationCoaterPLC(OpcUaClientWithSubscription):
     def start_evaporation_coating(self) -> Dict[str, Any]:
         """蒸镀启动：写 Start_Evaporation_Coating_Trigger 触发，等待 Start_Evaporation_Coating_Complete 完成后复位。"""
         logger.info("蒸镀启动...")
-        self.set_node_value("Start_Evaporation_Coating_Trigger", True)
-        if not self._wait_until_true("Start_Evaporation_Coating_Complete", description="蒸镀启动完成"):
-            raise ValueError("蒸镀启动失败：动作未完成")
-        self.set_node_value("Start_Evaporation_Coating_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Evaporation_Coating_Trigger", True):
+                raise ConnectionError("蒸镀启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Evaporation_Coating_Complete", description="蒸镀启动完成"):
+                raise ValueError("蒸镀启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Evaporation_Coating_Trigger", False):
+                raise ConnectionError("蒸镀启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Evaporation_Coating_Complete", description="蒸镀启动完成复位"):
             raise ValueError("蒸镀启动失败：完成状态复位超时")
         return {"success": True, "message": "蒸镀启动完成"}
@@ -121,10 +133,14 @@ class EvaporationCoaterPLC(OpcUaClientWithSubscription):
     def stop_evaporation_source(self) -> Dict[str, Any]:
         """蒸发源停止：写 Stop_Evaporation_Source_Trigger 触发，等待 Stop_Evaporation_Source_Complete 完成后复位。"""
         logger.info("蒸发源停止...")
-        self.set_node_value("Stop_Evaporation_Source_Trigger", True)
-        if not self._wait_until_true("Stop_Evaporation_Source_Complete", description="蒸发源停止完成"):
-            raise ValueError("蒸发源停止失败：动作未完成")
-        self.set_node_value("Stop_Evaporation_Source_Trigger", False)
+        try:
+            if not self.set_node_value("Stop_Evaporation_Source_Trigger", True):
+                raise ConnectionError("蒸发源停止失败：写入触发位失败")
+            if not self._wait_until_true("Stop_Evaporation_Source_Complete", description="蒸发源停止完成"):
+                raise ValueError("蒸发源停止失败：动作未完成")
+        finally:
+            if not self.set_node_value("Stop_Evaporation_Source_Trigger", False):
+                raise ConnectionError("蒸发源停止失败：触发位复位失败")
         if not self._wait_until_false("Stop_Evaporation_Source_Complete", description="蒸发源停止完成复位"):
             raise ValueError("蒸发源停止失败：完成状态复位超时")
         return {"success": True, "message": "蒸发源停止完成"}
@@ -133,10 +149,14 @@ class EvaporationCoaterPLC(OpcUaClientWithSubscription):
     def inflate_chamber(self) -> Dict[str, Any]:
         """腔室充气：写 Inflate_Chamber_Trigger 触发，等待 Inflate_Chamber_Complete 完成后复位。"""
         logger.info("腔室充气...")
-        self.set_node_value("Inflate_Chamber_Trigger", True)
-        if not self._wait_until_true("Inflate_Chamber_Complete", description="腔室充气完成"):
-            raise ValueError("腔室充气失败：动作未完成")
-        self.set_node_value("Inflate_Chamber_Trigger", False)
+        try:
+            if not self.set_node_value("Inflate_Chamber_Trigger", True):
+                raise ConnectionError("腔室充气失败：写入触发位失败")
+            if not self._wait_until_true("Inflate_Chamber_Complete", description="腔室充气完成"):
+                raise ValueError("腔室充气失败：动作未完成")
+        finally:
+            if not self.set_node_value("Inflate_Chamber_Trigger", False):
+                raise ConnectionError("腔室充气失败：触发位复位失败")
         if not self._wait_until_false("Inflate_Chamber_Complete", description="腔室充气完成复位"):
             raise ValueError("腔室充气失败：完成状态复位超时")
         return {"success": True, "message": "腔室充气完成"}

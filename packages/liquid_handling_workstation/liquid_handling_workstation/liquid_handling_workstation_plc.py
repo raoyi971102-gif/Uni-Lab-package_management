@@ -55,10 +55,14 @@ class LiquidHandlingWorkstationPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -97,10 +101,14 @@ class LiquidHandlingWorkstationPLC(OpcUaClientWithSubscription):
     def draw_liquid(self) -> Dict[str, Any]:
         """吸液：写 Draw_Liquid_Trigger 触发，等待 Draw_Liquid_Complete 完成后复位。"""
         logger.info("吸液...")
-        self.set_node_value("Draw_Liquid_Trigger", True)
-        if not self._wait_until_true("Draw_Liquid_Complete", description="吸液完成"):
-            raise ValueError("吸液失败：动作未完成")
-        self.set_node_value("Draw_Liquid_Trigger", False)
+        try:
+            if not self.set_node_value("Draw_Liquid_Trigger", True):
+                raise ConnectionError("吸液失败：写入触发位失败")
+            if not self._wait_until_true("Draw_Liquid_Complete", description="吸液完成"):
+                raise ValueError("吸液失败：动作未完成")
+        finally:
+            if not self.set_node_value("Draw_Liquid_Trigger", False):
+                raise ConnectionError("吸液失败：触发位复位失败")
         if not self._wait_until_false("Draw_Liquid_Complete", description="吸液完成复位"):
             raise ValueError("吸液失败：完成状态复位超时")
         return {"success": True, "message": "吸液完成"}
@@ -109,10 +117,14 @@ class LiquidHandlingWorkstationPLC(OpcUaClientWithSubscription):
     def dispense(self) -> Dict[str, Any]:
         """排液：写 Dispense_Trigger 触发，等待 Dispense_Complete 完成后复位。"""
         logger.info("排液...")
-        self.set_node_value("Dispense_Trigger", True)
-        if not self._wait_until_true("Dispense_Complete", description="排液完成"):
-            raise ValueError("排液失败：动作未完成")
-        self.set_node_value("Dispense_Trigger", False)
+        try:
+            if not self.set_node_value("Dispense_Trigger", True):
+                raise ConnectionError("排液失败：写入触发位失败")
+            if not self._wait_until_true("Dispense_Complete", description="排液完成"):
+                raise ValueError("排液失败：动作未完成")
+        finally:
+            if not self.set_node_value("Dispense_Trigger", False):
+                raise ConnectionError("排液失败：触发位复位失败")
         if not self._wait_until_false("Dispense_Complete", description="排液完成复位"):
             raise ValueError("排液失败：完成状态复位超时")
         return {"success": True, "message": "排液完成"}
@@ -121,10 +133,14 @@ class LiquidHandlingWorkstationPLC(OpcUaClientWithSubscription):
     def pipette_path(self) -> Dict[str, Any]:
         """移液路径：写 Pipette_Path_Trigger 触发，等待 Pipette_Path_Complete 完成后复位。"""
         logger.info("移液路径...")
-        self.set_node_value("Pipette_Path_Trigger", True)
-        if not self._wait_until_true("Pipette_Path_Complete", description="移液路径完成"):
-            raise ValueError("移液路径失败：动作未完成")
-        self.set_node_value("Pipette_Path_Trigger", False)
+        try:
+            if not self.set_node_value("Pipette_Path_Trigger", True):
+                raise ConnectionError("移液路径失败：写入触发位失败")
+            if not self._wait_until_true("Pipette_Path_Complete", description="移液路径完成"):
+                raise ValueError("移液路径失败：动作未完成")
+        finally:
+            if not self.set_node_value("Pipette_Path_Trigger", False):
+                raise ConnectionError("移液路径失败：触发位复位失败")
         if not self._wait_until_false("Pipette_Path_Complete", description="移液路径完成复位"):
             raise ValueError("移液路径失败：完成状态复位超时")
         return {"success": True, "message": "移液路径完成"}
@@ -133,10 +149,14 @@ class LiquidHandlingWorkstationPLC(OpcUaClientWithSubscription):
     def change_tip(self) -> Dict[str, Any]:
         """枪头更换：写 Change_Tip_Trigger 触发，等待 Change_Tip_Complete 完成后复位。"""
         logger.info("枪头更换...")
-        self.set_node_value("Change_Tip_Trigger", True)
-        if not self._wait_until_true("Change_Tip_Complete", description="枪头更换完成"):
-            raise ValueError("枪头更换失败：动作未完成")
-        self.set_node_value("Change_Tip_Trigger", False)
+        try:
+            if not self.set_node_value("Change_Tip_Trigger", True):
+                raise ConnectionError("枪头更换失败：写入触发位失败")
+            if not self._wait_until_true("Change_Tip_Complete", description="枪头更换完成"):
+                raise ValueError("枪头更换失败：动作未完成")
+        finally:
+            if not self.set_node_value("Change_Tip_Trigger", False):
+                raise ConnectionError("枪头更换失败：触发位复位失败")
         if not self._wait_until_false("Change_Tip_Complete", description="枪头更换完成复位"):
             raise ValueError("枪头更换失败：完成状态复位超时")
         return {"success": True, "message": "枪头更换完成"}

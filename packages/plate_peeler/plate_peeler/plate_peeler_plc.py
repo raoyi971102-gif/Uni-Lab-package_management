@@ -55,10 +55,14 @@ class PlatePeelerPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -97,10 +101,14 @@ class PlatePeelerPLC(OpcUaClientWithSubscription):
     def start_peeling(self) -> Dict[str, Any]:
         """撕膜启动：写 Start_Peeling_Trigger 触发，等待 Start_Peeling_Complete 完成后复位。"""
         logger.info("撕膜启动...")
-        self.set_node_value("Start_Peeling_Trigger", True)
-        if not self._wait_until_true("Start_Peeling_Complete", description="撕膜启动完成"):
-            raise ValueError("撕膜启动失败：动作未完成")
-        self.set_node_value("Start_Peeling_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Peeling_Trigger", True):
+                raise ConnectionError("撕膜启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Peeling_Complete", description="撕膜启动完成"):
+                raise ValueError("撕膜启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Peeling_Trigger", False):
+                raise ConnectionError("撕膜启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Peeling_Complete", description="撕膜启动完成复位"):
             raise ValueError("撕膜启动失败：完成状态复位超时")
         return {"success": True, "message": "撕膜启动完成"}
@@ -109,10 +117,14 @@ class PlatePeelerPLC(OpcUaClientWithSubscription):
     def position(self) -> Dict[str, Any]:
         """定位：写 Position_Trigger 触发，等待 Position_Complete 完成后复位。"""
         logger.info("定位...")
-        self.set_node_value("Position_Trigger", True)
-        if not self._wait_until_true("Position_Complete", description="定位完成"):
-            raise ValueError("定位失败：动作未完成")
-        self.set_node_value("Position_Trigger", False)
+        try:
+            if not self.set_node_value("Position_Trigger", True):
+                raise ConnectionError("定位失败：写入触发位失败")
+            if not self._wait_until_true("Position_Complete", description="定位完成"):
+                raise ValueError("定位失败：动作未完成")
+        finally:
+            if not self.set_node_value("Position_Trigger", False):
+                raise ConnectionError("定位失败：触发位复位失败")
         if not self._wait_until_false("Position_Complete", description="定位完成复位"):
             raise ValueError("定位失败：完成状态复位超时")
         return {"success": True, "message": "定位完成"}
@@ -121,10 +133,14 @@ class PlatePeelerPLC(OpcUaClientWithSubscription):
     def grip(self) -> Dict[str, Any]:
         """抓取：写 Grip_Trigger 触发，等待 Grip_Complete 完成后复位。"""
         logger.info("抓取...")
-        self.set_node_value("Grip_Trigger", True)
-        if not self._wait_until_true("Grip_Complete", description="抓取完成"):
-            raise ValueError("抓取失败：动作未完成")
-        self.set_node_value("Grip_Trigger", False)
+        try:
+            if not self.set_node_value("Grip_Trigger", True):
+                raise ConnectionError("抓取失败：写入触发位失败")
+            if not self._wait_until_true("Grip_Complete", description="抓取完成"):
+                raise ValueError("抓取失败：动作未完成")
+        finally:
+            if not self.set_node_value("Grip_Trigger", False):
+                raise ConnectionError("抓取失败：触发位复位失败")
         if not self._wait_until_false("Grip_Complete", description="抓取完成复位"):
             raise ValueError("抓取失败：完成状态复位超时")
         return {"success": True, "message": "抓取完成"}
@@ -133,10 +149,14 @@ class PlatePeelerPLC(OpcUaClientWithSubscription):
     def discard(self) -> Dict[str, Any]:
         """丢弃：写 Discard_Trigger 触发，等待 Discard_Complete 完成后复位。"""
         logger.info("丢弃...")
-        self.set_node_value("Discard_Trigger", True)
-        if not self._wait_until_true("Discard_Complete", description="丢弃完成"):
-            raise ValueError("丢弃失败：动作未完成")
-        self.set_node_value("Discard_Trigger", False)
+        try:
+            if not self.set_node_value("Discard_Trigger", True):
+                raise ConnectionError("丢弃失败：写入触发位失败")
+            if not self._wait_until_true("Discard_Complete", description="丢弃完成"):
+                raise ValueError("丢弃失败：动作未完成")
+        finally:
+            if not self.set_node_value("Discard_Trigger", False):
+                raise ConnectionError("丢弃失败：触发位复位失败")
         if not self._wait_until_false("Discard_Complete", description="丢弃完成复位"):
             raise ValueError("丢弃失败：完成状态复位超时")
         return {"success": True, "message": "丢弃完成"}

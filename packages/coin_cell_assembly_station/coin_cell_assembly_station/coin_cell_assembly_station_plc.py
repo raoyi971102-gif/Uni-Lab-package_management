@@ -55,10 +55,14 @@ class CoinCellAssemblyStationPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -193,10 +197,14 @@ class CoinCellAssemblyStationPLC(OpcUaClientWithSubscription):
     def start(self) -> Dict[str, Any]:
         """启动：写 Start_Trigger 触发，等待 Start_Complete 完成后复位。"""
         logger.info("启动...")
-        self.set_node_value("Start_Trigger", True)
-        if not self._wait_until_true("Start_Complete", description="启动完成"):
-            raise ValueError("启动失败：动作未完成")
-        self.set_node_value("Start_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Trigger", True):
+                raise ConnectionError("启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Complete", description="启动完成"):
+                raise ValueError("启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Trigger", False):
+                raise ConnectionError("启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Complete", description="启动完成复位"):
             raise ValueError("启动失败：完成状态复位超时")
         return {"success": True, "message": "启动完成"}
@@ -205,10 +213,14 @@ class CoinCellAssemblyStationPLC(OpcUaClientWithSubscription):
     def stop(self) -> Dict[str, Any]:
         """停止：写 Stop_Trigger 触发，等待 Stop_Complete 完成后复位。"""
         logger.info("停止...")
-        self.set_node_value("Stop_Trigger", True)
-        if not self._wait_until_true("Stop_Complete", description="停止完成"):
-            raise ValueError("停止失败：动作未完成")
-        self.set_node_value("Stop_Trigger", False)
+        try:
+            if not self.set_node_value("Stop_Trigger", True):
+                raise ConnectionError("停止失败：写入触发位失败")
+            if not self._wait_until_true("Stop_Complete", description="停止完成"):
+                raise ValueError("停止失败：动作未完成")
+        finally:
+            if not self.set_node_value("Stop_Trigger", False):
+                raise ConnectionError("停止失败：触发位复位失败")
         if not self._wait_until_false("Stop_Complete", description="停止完成复位"):
             raise ValueError("停止失败：完成状态复位超时")
         return {"success": True, "message": "停止完成"}
@@ -217,10 +229,14 @@ class CoinCellAssemblyStationPLC(OpcUaClientWithSubscription):
     def reset(self) -> Dict[str, Any]:
         """复位：写 Reset_Trigger 触发，等待 Reset_Complete 完成后复位。"""
         logger.info("复位...")
-        self.set_node_value("Reset_Trigger", True)
-        if not self._wait_until_true("Reset_Complete", description="复位完成"):
-            raise ValueError("复位失败：动作未完成")
-        self.set_node_value("Reset_Trigger", False)
+        try:
+            if not self.set_node_value("Reset_Trigger", True):
+                raise ConnectionError("复位失败：写入触发位失败")
+            if not self._wait_until_true("Reset_Complete", description="复位完成"):
+                raise ValueError("复位失败：动作未完成")
+        finally:
+            if not self.set_node_value("Reset_Trigger", False):
+                raise ConnectionError("复位失败：触发位复位失败")
         if not self._wait_until_false("Reset_Complete", description="复位完成复位"):
             raise ValueError("复位失败：完成状态复位超时")
         return {"success": True, "message": "复位完成"}
@@ -229,10 +245,14 @@ class CoinCellAssemblyStationPLC(OpcUaClientWithSubscription):
     def set_manual_mode(self) -> Dict[str, Any]:
         """切换手动模式：写 Set_Manual_Mode_Trigger 触发，等待 Set_Manual_Mode_Complete 完成后复位。"""
         logger.info("切换手动模式...")
-        self.set_node_value("Set_Manual_Mode_Trigger", True)
-        if not self._wait_until_true("Set_Manual_Mode_Complete", description="切换手动模式完成"):
-            raise ValueError("切换手动模式失败：动作未完成")
-        self.set_node_value("Set_Manual_Mode_Trigger", False)
+        try:
+            if not self.set_node_value("Set_Manual_Mode_Trigger", True):
+                raise ConnectionError("切换手动模式失败：写入触发位失败")
+            if not self._wait_until_true("Set_Manual_Mode_Complete", description="切换手动模式完成"):
+                raise ValueError("切换手动模式失败：动作未完成")
+        finally:
+            if not self.set_node_value("Set_Manual_Mode_Trigger", False):
+                raise ConnectionError("切换手动模式失败：触发位复位失败")
         if not self._wait_until_false("Set_Manual_Mode_Complete", description="切换手动模式完成复位"):
             raise ValueError("切换手动模式失败：完成状态复位超时")
         return {"success": True, "message": "切换手动模式完成"}
@@ -241,10 +261,14 @@ class CoinCellAssemblyStationPLC(OpcUaClientWithSubscription):
     def set_auto_mode(self) -> Dict[str, Any]:
         """切换自动模式：写 Set_Auto_Mode_Trigger 触发，等待 Set_Auto_Mode_Complete 完成后复位。"""
         logger.info("切换自动模式...")
-        self.set_node_value("Set_Auto_Mode_Trigger", True)
-        if not self._wait_until_true("Set_Auto_Mode_Complete", description="切换自动模式完成"):
-            raise ValueError("切换自动模式失败：动作未完成")
-        self.set_node_value("Set_Auto_Mode_Trigger", False)
+        try:
+            if not self.set_node_value("Set_Auto_Mode_Trigger", True):
+                raise ConnectionError("切换自动模式失败：写入触发位失败")
+            if not self._wait_until_true("Set_Auto_Mode_Complete", description="切换自动模式完成"):
+                raise ValueError("切换自动模式失败：动作未完成")
+        finally:
+            if not self.set_node_value("Set_Auto_Mode_Trigger", False):
+                raise ConnectionError("切换自动模式失败：触发位复位失败")
         if not self._wait_until_false("Set_Auto_Mode_Complete", description="切换自动模式完成复位"):
             raise ValueError("切换自动模式失败：完成状态复位超时")
         return {"success": True, "message": "切换自动模式完成"}
@@ -253,10 +277,14 @@ class CoinCellAssemblyStationPLC(OpcUaClientWithSubscription):
     def load_recipe(self) -> Dict[str, Any]:
         """配方下发：写 Load_Recipe_Trigger 触发，等待 Load_Recipe_Complete 完成后复位。"""
         logger.info("配方下发...")
-        self.set_node_value("Load_Recipe_Trigger", True)
-        if not self._wait_until_true("Load_Recipe_Complete", description="配方下发完成"):
-            raise ValueError("配方下发失败：动作未完成")
-        self.set_node_value("Load_Recipe_Trigger", False)
+        try:
+            if not self.set_node_value("Load_Recipe_Trigger", True):
+                raise ConnectionError("配方下发失败：写入触发位失败")
+            if not self._wait_until_true("Load_Recipe_Complete", description="配方下发完成"):
+                raise ValueError("配方下发失败：动作未完成")
+        finally:
+            if not self.set_node_value("Load_Recipe_Trigger", False):
+                raise ConnectionError("配方下发失败：触发位复位失败")
         if not self._wait_until_false("Load_Recipe_Complete", description="配方下发完成复位"):
             raise ValueError("配方下发失败：完成状态复位超时")
         return {"success": True, "message": "配方下发完成"}

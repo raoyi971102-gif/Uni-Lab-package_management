@@ -55,10 +55,14 @@ class IntegratedPowderLiquidStationPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -91,10 +95,14 @@ class IntegratedPowderLiquidStationPLC(OpcUaClientWithSubscription):
     def start_powder_prep(self) -> Dict[str, Any]:
         """配粉启动：写 Start_Powder_Prep_Trigger 触发，等待 Start_Powder_Prep_Complete 完成后复位。"""
         logger.info("配粉启动...")
-        self.set_node_value("Start_Powder_Prep_Trigger", True)
-        if not self._wait_until_true("Start_Powder_Prep_Complete", description="配粉启动完成"):
-            raise ValueError("配粉启动失败：动作未完成")
-        self.set_node_value("Start_Powder_Prep_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Powder_Prep_Trigger", True):
+                raise ConnectionError("配粉启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Powder_Prep_Complete", description="配粉启动完成"):
+                raise ValueError("配粉启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Powder_Prep_Trigger", False):
+                raise ConnectionError("配粉启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Powder_Prep_Complete", description="配粉启动完成复位"):
             raise ValueError("配粉启动失败：完成状态复位超时")
         return {"success": True, "message": "配粉启动完成"}
@@ -103,10 +111,14 @@ class IntegratedPowderLiquidStationPLC(OpcUaClientWithSubscription):
     def start_liquid_prep(self) -> Dict[str, Any]:
         """配液启动：写 Start_Liquid_Prep_Trigger 触发，等待 Start_Liquid_Prep_Complete 完成后复位。"""
         logger.info("配液启动...")
-        self.set_node_value("Start_Liquid_Prep_Trigger", True)
-        if not self._wait_until_true("Start_Liquid_Prep_Complete", description="配液启动完成"):
-            raise ValueError("配液启动失败：动作未完成")
-        self.set_node_value("Start_Liquid_Prep_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Liquid_Prep_Trigger", True):
+                raise ConnectionError("配液启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Liquid_Prep_Complete", description="配液启动完成"):
+                raise ValueError("配液启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Liquid_Prep_Trigger", False):
+                raise ConnectionError("配液启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Liquid_Prep_Complete", description="配液启动完成复位"):
             raise ValueError("配液启动失败：完成状态复位超时")
         return {"success": True, "message": "配液启动完成"}
@@ -115,10 +127,14 @@ class IntegratedPowderLiquidStationPLC(OpcUaClientWithSubscription):
     def start_stirring(self) -> Dict[str, Any]:
         """搅拌启动：写 Start_Stirring_Trigger 触发，等待 Start_Stirring_Complete 完成后复位。"""
         logger.info("搅拌启动...")
-        self.set_node_value("Start_Stirring_Trigger", True)
-        if not self._wait_until_true("Start_Stirring_Complete", description="搅拌启动完成"):
-            raise ValueError("搅拌启动失败：动作未完成")
-        self.set_node_value("Start_Stirring_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Stirring_Trigger", True):
+                raise ConnectionError("搅拌启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Stirring_Complete", description="搅拌启动完成"):
+                raise ValueError("搅拌启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Stirring_Trigger", False):
+                raise ConnectionError("搅拌启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Stirring_Complete", description="搅拌启动完成复位"):
             raise ValueError("搅拌启动失败：完成状态复位超时")
         return {"success": True, "message": "搅拌启动完成"}
@@ -127,10 +143,14 @@ class IntegratedPowderLiquidStationPLC(OpcUaClientWithSubscription):
     def drain(self) -> Dict[str, Any]:
         """排空：写 Drain_Trigger 触发，等待 Drain_Complete 完成后复位。"""
         logger.info("排空...")
-        self.set_node_value("Drain_Trigger", True)
-        if not self._wait_until_true("Drain_Complete", description="排空完成"):
-            raise ValueError("排空失败：动作未完成")
-        self.set_node_value("Drain_Trigger", False)
+        try:
+            if not self.set_node_value("Drain_Trigger", True):
+                raise ConnectionError("排空失败：写入触发位失败")
+            if not self._wait_until_true("Drain_Complete", description="排空完成"):
+                raise ValueError("排空失败：动作未完成")
+        finally:
+            if not self.set_node_value("Drain_Trigger", False):
+                raise ConnectionError("排空失败：触发位复位失败")
         if not self._wait_until_false("Drain_Complete", description="排空完成复位"):
             raise ValueError("排空失败：完成状态复位超时")
         return {"success": True, "message": "排空完成"}

@@ -55,10 +55,14 @@ class PipettePLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -103,10 +107,14 @@ class PipettePLC(OpcUaClientWithSubscription):
     def draw_liquid(self) -> Dict[str, Any]:
         """吸液：写 Draw_Liquid_Trigger 触发，等待 Draw_Liquid_Complete 完成后复位。"""
         logger.info("吸液...")
-        self.set_node_value("Draw_Liquid_Trigger", True)
-        if not self._wait_until_true("Draw_Liquid_Complete", description="吸液完成"):
-            raise ValueError("吸液失败：动作未完成")
-        self.set_node_value("Draw_Liquid_Trigger", False)
+        try:
+            if not self.set_node_value("Draw_Liquid_Trigger", True):
+                raise ConnectionError("吸液失败：写入触发位失败")
+            if not self._wait_until_true("Draw_Liquid_Complete", description="吸液完成"):
+                raise ValueError("吸液失败：动作未完成")
+        finally:
+            if not self.set_node_value("Draw_Liquid_Trigger", False):
+                raise ConnectionError("吸液失败：触发位复位失败")
         if not self._wait_until_false("Draw_Liquid_Complete", description="吸液完成复位"):
             raise ValueError("吸液失败：完成状态复位超时")
         return {"success": True, "message": "吸液完成"}
@@ -115,10 +123,14 @@ class PipettePLC(OpcUaClientWithSubscription):
     def dispense(self) -> Dict[str, Any]:
         """排液：写 Dispense_Trigger 触发，等待 Dispense_Complete 完成后复位。"""
         logger.info("排液...")
-        self.set_node_value("Dispense_Trigger", True)
-        if not self._wait_until_true("Dispense_Complete", description="排液完成"):
-            raise ValueError("排液失败：动作未完成")
-        self.set_node_value("Dispense_Trigger", False)
+        try:
+            if not self.set_node_value("Dispense_Trigger", True):
+                raise ConnectionError("排液失败：写入触发位失败")
+            if not self._wait_until_true("Dispense_Complete", description="排液完成"):
+                raise ValueError("排液失败：动作未完成")
+        finally:
+            if not self.set_node_value("Dispense_Trigger", False):
+                raise ConnectionError("排液失败：触发位复位失败")
         if not self._wait_until_false("Dispense_Complete", description="排液完成复位"):
             raise ValueError("排液失败：完成状态复位超时")
         return {"success": True, "message": "排液完成"}
@@ -127,10 +139,14 @@ class PipettePLC(OpcUaClientWithSubscription):
     def attach_tip(self) -> Dict[str, Any]:
         """枪头安装：写 Attach_Tip_Trigger 触发，等待 Attach_Tip_Complete 完成后复位。"""
         logger.info("枪头安装...")
-        self.set_node_value("Attach_Tip_Trigger", True)
-        if not self._wait_until_true("Attach_Tip_Complete", description="枪头安装完成"):
-            raise ValueError("枪头安装失败：动作未完成")
-        self.set_node_value("Attach_Tip_Trigger", False)
+        try:
+            if not self.set_node_value("Attach_Tip_Trigger", True):
+                raise ConnectionError("枪头安装失败：写入触发位失败")
+            if not self._wait_until_true("Attach_Tip_Complete", description="枪头安装完成"):
+                raise ValueError("枪头安装失败：动作未完成")
+        finally:
+            if not self.set_node_value("Attach_Tip_Trigger", False):
+                raise ConnectionError("枪头安装失败：触发位复位失败")
         if not self._wait_until_false("Attach_Tip_Complete", description="枪头安装完成复位"):
             raise ValueError("枪头安装失败：完成状态复位超时")
         return {"success": True, "message": "枪头安装完成"}
@@ -139,10 +155,14 @@ class PipettePLC(OpcUaClientWithSubscription):
     def discard_tip(self) -> Dict[str, Any]:
         """枪头丢弃：写 Discard_Tip_Trigger 触发，等待 Discard_Tip_Complete 完成后复位。"""
         logger.info("枪头丢弃...")
-        self.set_node_value("Discard_Tip_Trigger", True)
-        if not self._wait_until_true("Discard_Tip_Complete", description="枪头丢弃完成"):
-            raise ValueError("枪头丢弃失败：动作未完成")
-        self.set_node_value("Discard_Tip_Trigger", False)
+        try:
+            if not self.set_node_value("Discard_Tip_Trigger", True):
+                raise ConnectionError("枪头丢弃失败：写入触发位失败")
+            if not self._wait_until_true("Discard_Tip_Complete", description="枪头丢弃完成"):
+                raise ValueError("枪头丢弃失败：动作未完成")
+        finally:
+            if not self.set_node_value("Discard_Tip_Trigger", False):
+                raise ConnectionError("枪头丢弃失败：触发位复位失败")
         if not self._wait_until_false("Discard_Tip_Complete", description="枪头丢弃完成复位"):
             raise ValueError("枪头丢弃失败：完成状态复位超时")
         return {"success": True, "message": "枪头丢弃完成"}

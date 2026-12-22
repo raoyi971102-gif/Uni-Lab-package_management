@@ -55,10 +55,14 @@ class HighTempMetalBathPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -73,10 +77,14 @@ class HighTempMetalBathPLC(OpcUaClientWithSubscription):
     def start_heating(self) -> Dict[str, Any]:
         """加热启动：写 Start_Heating_Trigger 触发，等待 Start_Heating_Complete 完成后复位。"""
         logger.info("加热启动...")
-        self.set_node_value("Start_Heating_Trigger", True)
-        if not self._wait_until_true("Start_Heating_Complete", description="加热启动完成"):
-            raise ValueError("加热启动失败：动作未完成")
-        self.set_node_value("Start_Heating_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Heating_Trigger", True):
+                raise ConnectionError("加热启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Heating_Complete", description="加热启动完成"):
+                raise ValueError("加热启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Heating_Trigger", False):
+                raise ConnectionError("加热启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Heating_Complete", description="加热启动完成复位"):
             raise ValueError("加热启动失败：完成状态复位超时")
         return {"success": True, "message": "加热启动完成"}
@@ -85,10 +93,14 @@ class HighTempMetalBathPLC(OpcUaClientWithSubscription):
     def run_countdown(self) -> Dict[str, Any]:
         """运行倒计时：写 Run_Countdown_Trigger 触发，等待 Run_Countdown_Complete 完成后复位。"""
         logger.info("运行倒计时...")
-        self.set_node_value("Run_Countdown_Trigger", True)
-        if not self._wait_until_true("Run_Countdown_Complete", description="运行倒计时完成"):
-            raise ValueError("运行倒计时失败：动作未完成")
-        self.set_node_value("Run_Countdown_Trigger", False)
+        try:
+            if not self.set_node_value("Run_Countdown_Trigger", True):
+                raise ConnectionError("运行倒计时失败：写入触发位失败")
+            if not self._wait_until_true("Run_Countdown_Complete", description="运行倒计时完成"):
+                raise ValueError("运行倒计时失败：动作未完成")
+        finally:
+            if not self.set_node_value("Run_Countdown_Trigger", False):
+                raise ConnectionError("运行倒计时失败：触发位复位失败")
         if not self._wait_until_false("Run_Countdown_Complete", description="运行倒计时完成复位"):
             raise ValueError("运行倒计时失败：完成状态复位超时")
         return {"success": True, "message": "运行倒计时完成"}

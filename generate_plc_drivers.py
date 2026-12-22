@@ -4,7 +4,7 @@ PLC(OPC UA) 交互驱动生成器
 读取 device_templates_actions.csv 与 instrument_category_paths.csv，为每个设备大类在其包目录下生成
     packages/<id>/<id>/<id>_plc.py
 生成的类继承 OpcUaClientWithSubscription，把标准动作/属性映射为 PLC 节点读写，
-交互范式与 OPCUA 通信协议一致，节点使用中文命名：
+保留已发布 PLC 驱动的英文节点名。设备包导出工具读取 CSV 中的中文节点：
     - 触发类动作(无参数)：写 <X>触发=True → 等 <X>完成=True → 复位 → 等 <X>完成=False
     - 设定类动作(set_*，单参数)：写 <X>设置 = 值
     - 状态属性：读对应中文命名的状态节点（如 故障 / 设备就绪 / 温度超限报警）
@@ -12,10 +12,14 @@ PLC(OPC UA) 交互驱动生成器
 同时把 PLC 方案(节点、交互模式)回写到 device_templates_actions.csv。
 """
 
+import ast
 import csv
 import json
 import os
 from collections import OrderedDict
+from pathlib import Path
+
+from unilab_package_builder.scaffold import _split_trigger_node
 
 ROOT = os.path.dirname(os.path.abspath(__file__))
 CSV_PATH = os.path.join(ROOT, "device_templates_actions.csv")
@@ -26,7 +30,7 @@ PY_DEFAULT = {"float": "0.0", "int": "0", "str": '""', "bool": "False"}
 
 
 def pascal(name: str) -> str:
-    """snake_case → Pascal_Case（仅用于 Python 类名等英文场景）。"""
+    """snake_case → Pascal_Case（用于已有 PLC 设备包的英文节点映射）。"""
     return "_".join(seg.capitalize() for seg in name.split("_"))
 
 
@@ -83,7 +87,7 @@ def load_category_paths():
         for row in csv.DictReader(f):
             device_id = row["device_id"].strip()
             path = [part.strip() for part in row["仪器分类路径"].split(" > ") if part.strip()]
-            if not device_id or not path:
+            if not device_id or not row["设备大类"].strip() or not path:
                 raise ValueError(f"分类路径记录不完整: {row}")
             if device_id in paths:
                 raise ValueError(f"分类路径重复: {device_id}")
@@ -128,54 +132,32 @@ def group_by_device(rows, category_paths):
     return devices
 
 
-def _split_trigger_complete(node: str):
-    """把 "X触发 / X完成" 拆成 (trigger_node, complete_node)。回退兼容英文旧格式。"""
-    if node and "/" in node:
-        parts = [p.strip() for p in node.split("/", 1)]
-        if len(parts) == 2 and parts[0] and parts[1]:
-            return parts[0], parts[1]
-    # 回退：按中文 "X触发"/"X完成" 或英文 "X_Trigger"/"X_Complete" 派生
-    core = node
-    for suf in ("触发", "完成", "_Trigger", "_Complete"):
-        if core.endswith(suf):
-            core = core[: -len(suf)]
-            break
-    if core:
-        return f"{core}触发", f"{core}完成"
-    return "触发", "完成"
-
-
 def render_action(a):
     en, desc, param = a["en"], a["desc"], a["param"]
-    csv_node = a.get("node", "")
-    csv_mode = a.get("mode", "")
-    if param:  # 设定类：写设定值
+    if param:
         pname, ptype = param.split(":")
         default = PY_DEFAULT.get(ptype, "None")
-        node, _ = plc_node("action", en, param, zh=desc, mode=csv_mode)
-        # 若 CSV 明确给出中文节点，则优先采用
-        if csv_node and "/" not in csv_node:
-            node = csv_node
+        node = f"{pascal(pname)}_Setpoint"
         return f'''    @action(description="{desc}")
     def {en}(self, {pname}: {ptype} = {default}) -> Dict[str, Any]:
         """{desc}：写入设定值节点 {node}。"""
         self.set_node_value("{node}", {pname})
         return {{"success": True, "message": "{desc}已下发", "{pname}": {pname}}}
 '''
-    # 触发类：写触发→等完成→复位
-    if csv_node and "/" in csv_node:
-        trig_node, done_node = _split_trigger_complete(csv_node)
-    else:
-        derived, _ = plc_node("action", en, "", zh=desc, mode=csv_mode)
-        trig_node, done_node = _split_trigger_complete(derived)
+    trig_node = f"{pascal(en)}_Trigger"
+    done_node = f"{pascal(en)}_Complete"
     return f'''    @action(description="{desc}")
     def {en}(self) -> Dict[str, Any]:
         """{desc}：写 {trig_node} 触发，等待 {done_node} 完成后复位。"""
         logger.info("{desc}...")
-        self.set_node_value("{trig_node}", True)
-        if not self._wait_until_true("{done_node}", description="{desc}完成"):
-            raise ValueError("{desc}失败：动作未完成")
-        self.set_node_value("{trig_node}", False)
+        try:
+            if not self.set_node_value("{trig_node}", True):
+                raise ConnectionError("{desc}失败：写入触发位失败")
+            if not self._wait_until_true("{done_node}", description="{desc}完成"):
+                raise ValueError("{desc}失败：动作未完成")
+        finally:
+            if not self.set_node_value("{trig_node}", False):
+                raise ConnectionError("{desc}失败：触发位复位失败")
         if not self._wait_until_false("{done_node}", description="{desc}完成复位"):
             raise ValueError("{desc}失败：完成状态复位超时")
         return {{"success": True, "message": "{desc}完成"}}
@@ -185,7 +167,7 @@ def render_action(a):
 def render_property(p):
     en, desc, ptype = p["en"], p["desc"], p["ptype"]
     default = PY_DEFAULT.get(ptype, '""')
-    node = p.get("node") or desc or en
+    node = pascal(en)
     return f'''    @property
     @topic_config()
     def {en}(self) -> {ptype}:
@@ -199,17 +181,21 @@ def render_file(device_id, info):
     cat = info["category"]
     category_literal = json.dumps(info["category_path"], ensure_ascii=False)
     cls = class_name(device_id) + "PLC"
-    actions = "\n".join(render_action(a) for a in info["actions"])
-    props = "\n".join(render_property(p) for p in info["properties"])
+    # CSV 还包含导出工具的扩展合同。已发布的 PLC 包保持与直连模板相同的接口。
+    template = Path(PKG_DIR) / device_id / device_id / f"{device_id}.py"
+    tree = ast.parse(template.read_bytes(), filename=str(template))
+    methods = {item.name for item in ast.walk(tree) if isinstance(item, ast.FunctionDef)}
+    actions = "\n".join(render_action(a) for a in info["actions"] if a["en"] in methods)
+    props = "\n".join(render_property(p) for p in info["properties"] if p["en"] in methods)
     return f'''"""
 {cat} — PLC(OPC UA) 交互驱动 (自动生成，请勿手改)
 
 由 generate_plc_drivers.py 依据 device_templates_actions.csv 生成。
 继承 OpcUaClientWithSubscription，把「{cat}」标准动作/属性映射为 PLC 节点读写：
-- 触发类动作：写 <X>触发=True → 等 <X>完成=True → 复位 → 等 <X>完成=False
-- 设定类动作：写 <X>设置 = 值
-- 状态属性：  读对应中文命名的状态节点
-节点使用与 OPCUA 通信协议一致的中文命名，通过 CSV(NodeId 映射) 在设备接入时注册。
+- 触发类动作：写 <X>_Trigger=True → 等 <X>_Complete=True → 复位 → 等 <X>_Complete=False
+- 设定类动作：写 <Param>_Setpoint = 值
+- 状态属性：  读对应状态节点
+节点均可在设备接入时通过 CSV(NodeId 映射) 注册。
 """
 
 import time
@@ -225,7 +211,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="{device_id}_plc",
     category={category_literal},
     description="{cat} PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    display_name="{cat}(PLC)",
+    displayname="{cat}(PLC)",
 )
 class {cls}(OpcUaClientWithSubscription):
 
@@ -298,24 +284,35 @@ def write_drivers(devices):
     return written
 
 
-def rewrite_csv(rows):
-    """
-    在原 CSV 基础上刷新 PLC节点 / 交互模式 两列。
-
-    PLC 节点采用与 OPCUA 通信协议一致的中文命名（参见 plc_node()）。
-    若 CSV 中已存在合规的中文节点，则保持不变；否则按中文描述派生。
-    """
-    fields = ["设备大类", "device_id", "类型", "英文名", "中文描述", "参数(名:类型)", "PLC节点", "交互模式"]
-    for r in rows:
-        node, mode = plc_node(
-            r["类型"],
-            r["英文名"],
-            r["参数(名:类型)"].strip(),
-            zh=r.get("中文描述", ""),
-            mode=r.get("交互模式", ""),
+def prepare_rows(rows):
+    """保留明确指定的逻辑节点，按设备检查触发、完成、设定和状态节点。"""
+    used = set()
+    members = set()
+    for row in rows:
+        device_id, name = row["device_id"], row["英文名"]
+        member = (device_id, name)
+        if member in members:
+            raise ValueError(f"设备接口重名: {device_id}.{name}")
+        members.add(member)
+        param = row["参数(名:类型)"].strip()
+        derived, mode = plc_node(row["类型"], name, param, zh=row["中文描述"])
+        node = (row.get("PLC节点") or "").strip() or derived
+        if row["类型"] == "property" and node == derived and (device_id, node) in used:
+            node = f"{node}_{name}"
+        nodes = (
+            _split_trigger_node(node, row["中文描述"])
+            if row["类型"] == "action" and not param else (node,)
         )
-        r["PLC节点"] = node
-        r["交互模式"] = mode
+        for part in nodes:
+            if (device_id, part) in used:
+                raise ValueError(f"设备节点重名: {device_id}.{name}: {part}")
+            used.add((device_id, part))
+        row["PLC节点"] = node
+        row["交互模式"] = mode
+
+
+def rewrite_csv(rows):
+    fields = ["设备大类", "device_id", "类型", "英文名", "中文描述", "参数(名:类型)", "PLC节点", "交互模式"]
     with open(CSV_PATH, "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=fields)
         w.writeheader()
@@ -324,6 +321,7 @@ def rewrite_csv(rows):
 
 def main():
     rows = load_rows()
+    prepare_rows(rows)
     category_paths = load_category_paths()
     devices = group_by_device(rows, category_paths)
     unexpected_paths = set(category_paths) - set(devices)

@@ -60,7 +60,7 @@ class OpcUaDeviceClient(UniversalDriver):
     @staticmethod
     def _load_protocol(path: str) -> tuple[dict[str, str], ...]:
         rows: list[dict[str, str]] = []
-        seen: dict[str, tuple[str, str]] = {}
+        seen: set[str] = set()
         with open(path, newline="", encoding="utf-8") as file:
             reader = csv.DictReader(file)
             required = {"name", "node_type", "data_type"}
@@ -72,14 +72,11 @@ class OpcUaDeviceClient(UniversalDriver):
                 data_type = (row.get("data_type") or "").strip()
                 if not name:
                     continue
-                signature = (node_type, data_type)
-                if name in seen and seen[name] != signature:
-                    raise ValueError(f"OPC UA 节点类型冲突: {name}")
                 if name in seen:
-                    continue
+                    raise ValueError(f"OPC UA 节点重复: {name}")
                 if node_type != "VARIABLE":
                     raise ValueError(f"暂不支持的 OPC UA 节点类型: {node_type}")
-                seen[name] = signature
+                seen.add(name)
                 rows.append(
                     {
                         "name": name,
@@ -131,7 +128,7 @@ class OpcUaDeviceClient(UniversalDriver):
         self.connect()
 
     def _resolve_node(self, name: str, csv_node_id: str) -> Any:
-        node_id = self.node_id_map.get(name) or csv_node_id
+        node_id = csv_node_id or self.node_id_map.get(name)
         if node_id:
             return self.client.get_node(node_id)
         if self.node_id_prefix:

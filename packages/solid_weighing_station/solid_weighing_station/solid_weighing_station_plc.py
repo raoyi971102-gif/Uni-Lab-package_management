@@ -55,10 +55,14 @@ class SolidWeighingStationPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -91,10 +95,14 @@ class SolidWeighingStationPLC(OpcUaClientWithSubscription):
     def weigh(self) -> Dict[str, Any]:
         """称量：写 Weigh_Trigger 触发，等待 Weigh_Complete 完成后复位。"""
         logger.info("称量...")
-        self.set_node_value("Weigh_Trigger", True)
-        if not self._wait_until_true("Weigh_Complete", description="称量完成"):
-            raise ValueError("称量失败：动作未完成")
-        self.set_node_value("Weigh_Trigger", False)
+        try:
+            if not self.set_node_value("Weigh_Trigger", True):
+                raise ConnectionError("称量失败：写入触发位失败")
+            if not self._wait_until_true("Weigh_Complete", description="称量完成"):
+                raise ValueError("称量失败：动作未完成")
+        finally:
+            if not self.set_node_value("Weigh_Trigger", False):
+                raise ConnectionError("称量失败：触发位复位失败")
         if not self._wait_until_false("Weigh_Complete", description="称量完成复位"):
             raise ValueError("称量失败：完成状态复位超时")
         return {"success": True, "message": "称量完成"}
@@ -103,10 +111,14 @@ class SolidWeighingStationPLC(OpcUaClientWithSubscription):
     def discharge(self) -> Dict[str, Any]:
         """卸料：写 Discharge_Trigger 触发，等待 Discharge_Complete 完成后复位。"""
         logger.info("卸料...")
-        self.set_node_value("Discharge_Trigger", True)
-        if not self._wait_until_true("Discharge_Complete", description="卸料完成"):
-            raise ValueError("卸料失败：动作未完成")
-        self.set_node_value("Discharge_Trigger", False)
+        try:
+            if not self.set_node_value("Discharge_Trigger", True):
+                raise ConnectionError("卸料失败：写入触发位失败")
+            if not self._wait_until_true("Discharge_Complete", description="卸料完成"):
+                raise ValueError("卸料失败：动作未完成")
+        finally:
+            if not self.set_node_value("Discharge_Trigger", False):
+                raise ConnectionError("卸料失败：触发位复位失败")
         if not self._wait_until_false("Discharge_Complete", description="卸料完成复位"):
             raise ValueError("卸料失败：完成状态复位超时")
         return {"success": True, "message": "卸料完成"}
@@ -115,10 +127,14 @@ class SolidWeighingStationPLC(OpcUaClientWithSubscription):
     def calibrate(self) -> Dict[str, Any]:
         """校准：写 Calibrate_Trigger 触发，等待 Calibrate_Complete 完成后复位。"""
         logger.info("校准...")
-        self.set_node_value("Calibrate_Trigger", True)
-        if not self._wait_until_true("Calibrate_Complete", description="校准完成"):
-            raise ValueError("校准失败：动作未完成")
-        self.set_node_value("Calibrate_Trigger", False)
+        try:
+            if not self.set_node_value("Calibrate_Trigger", True):
+                raise ConnectionError("校准失败：写入触发位失败")
+            if not self._wait_until_true("Calibrate_Complete", description="校准完成"):
+                raise ValueError("校准失败：动作未完成")
+        finally:
+            if not self.set_node_value("Calibrate_Trigger", False):
+                raise ConnectionError("校准失败：触发位复位失败")
         if not self._wait_until_false("Calibrate_Complete", description="校准完成复位"):
             raise ValueError("校准失败：完成状态复位超时")
         return {"success": True, "message": "校准完成"}
@@ -127,10 +143,14 @@ class SolidWeighingStationPLC(OpcUaClientWithSubscription):
     def tare(self) -> Dict[str, Any]:
         """去皮：写 Tare_Trigger 触发，等待 Tare_Complete 完成后复位。"""
         logger.info("去皮...")
-        self.set_node_value("Tare_Trigger", True)
-        if not self._wait_until_true("Tare_Complete", description="去皮完成"):
-            raise ValueError("去皮失败：动作未完成")
-        self.set_node_value("Tare_Trigger", False)
+        try:
+            if not self.set_node_value("Tare_Trigger", True):
+                raise ConnectionError("去皮失败：写入触发位失败")
+            if not self._wait_until_true("Tare_Complete", description="去皮完成"):
+                raise ValueError("去皮失败：动作未完成")
+        finally:
+            if not self.set_node_value("Tare_Trigger", False):
+                raise ConnectionError("去皮失败：触发位复位失败")
         if not self._wait_until_false("Tare_Complete", description="去皮完成复位"):
             raise ValueError("去皮失败：完成状态复位超时")
         return {"success": True, "message": "去皮完成"}

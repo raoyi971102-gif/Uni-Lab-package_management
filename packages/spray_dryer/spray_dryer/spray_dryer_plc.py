@@ -55,10 +55,14 @@ class SprayDryerPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -73,10 +77,14 @@ class SprayDryerPLC(OpcUaClientWithSubscription):
     def dry(self) -> Dict[str, Any]:
         """干燥：写 Dry_Trigger 触发，等待 Dry_Complete 完成后复位。"""
         logger.info("干燥...")
-        self.set_node_value("Dry_Trigger", True)
-        if not self._wait_until_true("Dry_Complete", description="干燥完成"):
-            raise ValueError("干燥失败：动作未完成")
-        self.set_node_value("Dry_Trigger", False)
+        try:
+            if not self.set_node_value("Dry_Trigger", True):
+                raise ConnectionError("干燥失败：写入触发位失败")
+            if not self._wait_until_true("Dry_Complete", description="干燥完成"):
+                raise ValueError("干燥失败：动作未完成")
+        finally:
+            if not self.set_node_value("Dry_Trigger", False):
+                raise ConnectionError("干燥失败：触发位复位失败")
         if not self._wait_until_false("Dry_Complete", description="干燥完成复位"):
             raise ValueError("干燥失败：完成状态复位超时")
         return {"success": True, "message": "干燥完成"}
@@ -85,10 +93,14 @@ class SprayDryerPLC(OpcUaClientWithSubscription):
     def feed_in(self) -> Dict[str, Any]:
         """进料：写 Feed_In_Trigger 触发，等待 Feed_In_Complete 完成后复位。"""
         logger.info("进料...")
-        self.set_node_value("Feed_In_Trigger", True)
-        if not self._wait_until_true("Feed_In_Complete", description="进料完成"):
-            raise ValueError("进料失败：动作未完成")
-        self.set_node_value("Feed_In_Trigger", False)
+        try:
+            if not self.set_node_value("Feed_In_Trigger", True):
+                raise ConnectionError("进料失败：写入触发位失败")
+            if not self._wait_until_true("Feed_In_Complete", description="进料完成"):
+                raise ValueError("进料失败：动作未完成")
+        finally:
+            if not self.set_node_value("Feed_In_Trigger", False):
+                raise ConnectionError("进料失败：触发位复位失败")
         if not self._wait_until_false("Feed_In_Complete", description="进料完成复位"):
             raise ValueError("进料失败：完成状态复位超时")
         return {"success": True, "message": "进料完成"}

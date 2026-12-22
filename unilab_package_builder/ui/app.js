@@ -222,6 +222,11 @@ function validatedProjectConfig() {
   elements.formError.textContent = "";
   if (!elements.configForm.reportValidity()) return null;
   const config = projectConfig();
+  const keywords = "False None True and as assert async await break class continue def del elif else except finally for from global if import in is lambda nonlocal not or pass raise return try while with yield";
+  if (keywords.split(" ").includes(config.package_name)) {
+    elements.formError.textContent = "导入包名称不能是 Python 关键字。";
+    return null;
+  }
   if (!config.modules.length) {
     elements.formError.textContent = "至少选择一个设备模块后才能生成或导出。";
     return null;

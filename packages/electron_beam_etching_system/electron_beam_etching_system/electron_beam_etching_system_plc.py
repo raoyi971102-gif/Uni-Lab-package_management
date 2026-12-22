@@ -55,10 +55,14 @@ class ElectronBeamEtchingSystemPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -103,10 +107,14 @@ class ElectronBeamEtchingSystemPLC(OpcUaClientWithSubscription):
     def etch(self) -> Dict[str, Any]:
         """刻蚀：写 Etch_Trigger 触发，等待 Etch_Complete 完成后复位。"""
         logger.info("刻蚀...")
-        self.set_node_value("Etch_Trigger", True)
-        if not self._wait_until_true("Etch_Complete", description="刻蚀完成"):
-            raise ValueError("刻蚀失败：动作未完成")
-        self.set_node_value("Etch_Trigger", False)
+        try:
+            if not self.set_node_value("Etch_Trigger", True):
+                raise ConnectionError("刻蚀失败：写入触发位失败")
+            if not self._wait_until_true("Etch_Complete", description="刻蚀完成"):
+                raise ValueError("刻蚀失败：动作未完成")
+        finally:
+            if not self.set_node_value("Etch_Trigger", False):
+                raise ConnectionError("刻蚀失败：触发位复位失败")
         if not self._wait_until_false("Etch_Complete", description="刻蚀完成复位"):
             raise ValueError("刻蚀失败：完成状态复位超时")
         return {"success": True, "message": "刻蚀完成"}
@@ -115,10 +123,14 @@ class ElectronBeamEtchingSystemPLC(OpcUaClientWithSubscription):
     def plasma(self) -> Dict[str, Any]:
         """等离子体：写 Plasma_Trigger 触发，等待 Plasma_Complete 完成后复位。"""
         logger.info("等离子体...")
-        self.set_node_value("Plasma_Trigger", True)
-        if not self._wait_until_true("Plasma_Complete", description="等离子体完成"):
-            raise ValueError("等离子体失败：动作未完成")
-        self.set_node_value("Plasma_Trigger", False)
+        try:
+            if not self.set_node_value("Plasma_Trigger", True):
+                raise ConnectionError("等离子体失败：写入触发位失败")
+            if not self._wait_until_true("Plasma_Complete", description="等离子体完成"):
+                raise ValueError("等离子体失败：动作未完成")
+        finally:
+            if not self.set_node_value("Plasma_Trigger", False):
+                raise ConnectionError("等离子体失败：触发位复位失败")
         if not self._wait_until_false("Plasma_Complete", description="等离子体完成复位"):
             raise ValueError("等离子体失败：完成状态复位超时")
         return {"success": True, "message": "等离子体完成"}

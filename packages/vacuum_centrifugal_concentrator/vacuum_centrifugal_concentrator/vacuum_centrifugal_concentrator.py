@@ -64,7 +64,7 @@ class VacuumCentrifugalConcentrator:
         raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="真空")
-    def vacuum(self) -> Dict[str, Any]:
+    def start_vacuum(self) -> Dict[str, Any]:
         """真空。"""
         raise NotImplementedError("请在设备包中实现该动作")
 

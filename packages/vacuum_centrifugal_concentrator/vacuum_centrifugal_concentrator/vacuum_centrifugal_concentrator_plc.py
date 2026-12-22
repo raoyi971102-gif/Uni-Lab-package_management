@@ -55,10 +55,14 @@ class VacuumCentrifugalConcentratorPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,23 +83,31 @@ class VacuumCentrifugalConcentratorPLC(OpcUaClientWithSubscription):
     def concentrate(self) -> Dict[str, Any]:
         """浓缩：写 Concentrate_Trigger 触发，等待 Concentrate_Complete 完成后复位。"""
         logger.info("浓缩...")
-        self.set_node_value("Concentrate_Trigger", True)
-        if not self._wait_until_true("Concentrate_Complete", description="浓缩完成"):
-            raise ValueError("浓缩失败：动作未完成")
-        self.set_node_value("Concentrate_Trigger", False)
+        try:
+            if not self.set_node_value("Concentrate_Trigger", True):
+                raise ConnectionError("浓缩失败：写入触发位失败")
+            if not self._wait_until_true("Concentrate_Complete", description="浓缩完成"):
+                raise ValueError("浓缩失败：动作未完成")
+        finally:
+            if not self.set_node_value("Concentrate_Trigger", False):
+                raise ConnectionError("浓缩失败：触发位复位失败")
         if not self._wait_until_false("Concentrate_Complete", description="浓缩完成复位"):
             raise ValueError("浓缩失败：完成状态复位超时")
         return {"success": True, "message": "浓缩完成"}
 
     @action(description="真空")
-    def vacuum(self) -> Dict[str, Any]:
-        """真空：写 Vacuum_Trigger 触发，等待 Vacuum_Complete 完成后复位。"""
+    def start_vacuum(self) -> Dict[str, Any]:
+        """真空：写 Start_Vacuum_Trigger 触发，等待 Start_Vacuum_Complete 完成后复位。"""
         logger.info("真空...")
-        self.set_node_value("Vacuum_Trigger", True)
-        if not self._wait_until_true("Vacuum_Complete", description="真空完成"):
-            raise ValueError("真空失败：动作未完成")
-        self.set_node_value("Vacuum_Trigger", False)
-        if not self._wait_until_false("Vacuum_Complete", description="真空完成复位"):
+        try:
+            if not self.set_node_value("Start_Vacuum_Trigger", True):
+                raise ConnectionError("真空失败：写入触发位失败")
+            if not self._wait_until_true("Start_Vacuum_Complete", description="真空完成"):
+                raise ValueError("真空失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Vacuum_Trigger", False):
+                raise ConnectionError("真空失败：触发位复位失败")
+        if not self._wait_until_false("Start_Vacuum_Complete", description="真空完成复位"):
             raise ValueError("真空失败：完成状态复位超时")
         return {"success": True, "message": "真空完成"}
 

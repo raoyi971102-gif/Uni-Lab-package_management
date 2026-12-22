@@ -55,10 +55,14 @@ class FilterPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -85,10 +89,14 @@ class FilterPLC(OpcUaClientWithSubscription):
     def filter(self) -> Dict[str, Any]:
         """过滤：写 Filter_Trigger 触发，等待 Filter_Complete 完成后复位。"""
         logger.info("过滤...")
-        self.set_node_value("Filter_Trigger", True)
-        if not self._wait_until_true("Filter_Complete", description="过滤完成"):
-            raise ValueError("过滤失败：动作未完成")
-        self.set_node_value("Filter_Trigger", False)
+        try:
+            if not self.set_node_value("Filter_Trigger", True):
+                raise ConnectionError("过滤失败：写入触发位失败")
+            if not self._wait_until_true("Filter_Complete", description="过滤完成"):
+                raise ValueError("过滤失败：动作未完成")
+        finally:
+            if not self.set_node_value("Filter_Trigger", False):
+                raise ConnectionError("过滤失败：触发位复位失败")
         if not self._wait_until_false("Filter_Complete", description="过滤完成复位"):
             raise ValueError("过滤失败：完成状态复位超时")
         return {"success": True, "message": "过滤完成"}
@@ -97,10 +105,14 @@ class FilterPLC(OpcUaClientWithSubscription):
     def backwash(self) -> Dict[str, Any]:
         """反冲洗：写 Backwash_Trigger 触发，等待 Backwash_Complete 完成后复位。"""
         logger.info("反冲洗...")
-        self.set_node_value("Backwash_Trigger", True)
-        if not self._wait_until_true("Backwash_Complete", description="反冲洗完成"):
-            raise ValueError("反冲洗失败：动作未完成")
-        self.set_node_value("Backwash_Trigger", False)
+        try:
+            if not self.set_node_value("Backwash_Trigger", True):
+                raise ConnectionError("反冲洗失败：写入触发位失败")
+            if not self._wait_until_true("Backwash_Complete", description="反冲洗完成"):
+                raise ValueError("反冲洗失败：动作未完成")
+        finally:
+            if not self.set_node_value("Backwash_Trigger", False):
+                raise ConnectionError("反冲洗失败：触发位复位失败")
         if not self._wait_until_false("Backwash_Complete", description="反冲洗完成复位"):
             raise ValueError("反冲洗失败：完成状态复位超时")
         return {"success": True, "message": "反冲洗完成"}
