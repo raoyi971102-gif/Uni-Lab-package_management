@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="plate_peeler",
     category=["合成制备仪器与设备", "液体分配设备", "撕膜仪"],
     description="撕膜仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="撕膜仪",
+    display_name="撕膜仪",
 )
 class PlatePeeler:
 

@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="food_refrigerator_plc",
     category=["加热、制冷及空气净化与调节设备", "冰箱及类似设备", "食品柜"],
     description="食品柜 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="食品柜(PLC)",
+    display_name="食品柜(PLC)",
 )
 class FoodRefrigeratorPLC(OpcUaClientWithSubscription):
 

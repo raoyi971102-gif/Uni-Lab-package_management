@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="distiller_plc",
     category=["样品处理仪器与设备", "浓缩设备", "蒸馏器"],
     description="蒸馏器 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="蒸馏器(PLC)",
+    display_name="蒸馏器(PLC)",
 )
 class DistillerPLC(OpcUaClientWithSubscription):
 

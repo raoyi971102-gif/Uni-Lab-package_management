@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="thin_film_cell_assembly_station",
     category=["器件制备设备", "电池组装设备", "薄膜电池组装工站"],
     description="薄膜电池组装工站标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="薄膜电池组装工站",
+    display_name="薄膜电池组装工站",
 )
 class ThinFilmCellAssemblyStation:
 

@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="ozone_sterilizer",
     category=["样品处理仪器与设备", "消毒机", "臭氧消毒机"],
     description="臭氧消毒机标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="臭氧消毒机",
+    display_name="臭氧消毒机",
 )
 class OzoneSterilizer:
 

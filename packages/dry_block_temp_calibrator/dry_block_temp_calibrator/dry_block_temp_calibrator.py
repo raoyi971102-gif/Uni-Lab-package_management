@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="dry_block_temp_calibrator",
     category=["加热、制冷及空气净化与调节设备", "固体浴", "干体温度校正炉"],
     description="干体温度校正炉标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="干体温度校正炉",
+    display_name="干体温度校正炉",
 )
 class DryBlockTempCalibrator:
 

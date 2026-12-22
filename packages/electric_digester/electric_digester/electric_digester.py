@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="electric_digester",
     category=["样品处理仪器与设备", "消解仪", "电热消解仪"],
     description="电热消解仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="电热消解仪",
+    display_name="电热消解仪",
 )
 class ElectricDigester:
 

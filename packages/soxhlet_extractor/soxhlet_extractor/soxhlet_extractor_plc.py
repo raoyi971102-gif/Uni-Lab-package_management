@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="soxhlet_extractor_plc",
     category=["样品处理仪器与设备", "提取设备", "索氏提取仪"],
     description="索氏提取仪 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="索氏提取仪(PLC)",
+    display_name="索氏提取仪(PLC)",
 )
 class SoxhletExtractorPLC(OpcUaClientWithSubscription):
 

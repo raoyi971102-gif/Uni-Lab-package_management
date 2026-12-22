@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="solid_weighing_station",
     category=["合成制备仪器与设备", "固体分配设备", "固体称量工作站"],
     description="固体称量工作站标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="固体称量工作站",
+    display_name="固体称量工作站",
 )
 class SolidWeighingStation:
 

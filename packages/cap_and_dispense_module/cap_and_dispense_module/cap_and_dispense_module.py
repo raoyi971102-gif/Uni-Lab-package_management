@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="cap_and_dispense_module",
     category=["合成制备仪器与设备", "液体分配设备", "开关盖加液模块"],
     description="开关盖加液模块标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="开关盖加液模块",
+    display_name="开关盖加液模块",
 )
 class CapAndDispenseModule:
 

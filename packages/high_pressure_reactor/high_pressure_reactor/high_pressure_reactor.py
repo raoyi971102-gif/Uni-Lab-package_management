@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="high_pressure_reactor",
     category=["合成制备仪器与设备", "反应器", "高压反应器"],
     description="高压反应器标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="高压反应器",
+    display_name="高压反应器",
 )
 class HighPressureReactor:
 

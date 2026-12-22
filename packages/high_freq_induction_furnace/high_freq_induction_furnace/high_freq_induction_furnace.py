@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="high_freq_induction_furnace",
     category=["加热、制冷及空气净化与调节设备", "恒温箱及类似设备", "高温炉", "高频感应炉"],
     description="高频感应炉标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="高频感应炉",
+    display_name="高频感应炉",
 )
 class HighFreqInductionFurnace:
 

@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="electric_oven",
     category=["加热、制冷及空气净化与调节设备", "恒温箱及类似设备", "高温箱", "电烤箱"],
     description="电烤箱标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="电烤箱",
+    display_name="电烤箱",
 )
 class ElectricOven:
 

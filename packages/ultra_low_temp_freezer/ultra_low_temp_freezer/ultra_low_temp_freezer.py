@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="ultra_low_temp_freezer",
     category=["加热、制冷及空气净化与调节设备", "冰箱及类似设备", "超低温冰箱"],
     description="超低温冰箱标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="超低温冰箱",
+    display_name="超低温冰箱",
 )
 class UltraLowTempFreezer:
 

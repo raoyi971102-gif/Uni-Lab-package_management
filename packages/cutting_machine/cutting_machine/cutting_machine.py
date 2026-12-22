@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="cutting_machine",
     category=["样品处理仪器与设备", "样品制备设备", "切割机"],
     description="切割机标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="切割机",
+    display_name="切割机",
 )
 class CuttingMachine:
 

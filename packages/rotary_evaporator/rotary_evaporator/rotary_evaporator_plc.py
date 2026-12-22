@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="rotary_evaporator_plc",
     category=["样品处理仪器与设备", "浓缩设备", "旋转蒸发器"],
     description="旋转蒸发器 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="旋转蒸发器(PLC)",
+    display_name="旋转蒸发器(PLC)",
 )
 class RotaryEvaporatorPLC(OpcUaClientWithSubscription):
 

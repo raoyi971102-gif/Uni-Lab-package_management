@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="polishing_machine_plc",
     category=["样品处理仪器与设备", "样品制备设备", "抛光机"],
     description="抛光机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="抛光机(PLC)",
+    display_name="抛光机(PLC)",
 )
 class PolishingMachinePLC(OpcUaClientWithSubscription):
 

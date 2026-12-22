@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="cutting_machine_plc",
     category=["样品处理仪器与设备", "样品制备设备", "切割机"],
     description="切割机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="切割机(PLC)",
+    display_name="切割机(PLC)",
 )
 class CuttingMachinePLC(OpcUaClientWithSubscription):
 

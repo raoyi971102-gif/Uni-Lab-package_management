@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="plasma_cleaner_plc",
     category=["样品处理仪器与设备", "清洗机", "等离子体清洗机"],
     description="等离子体清洗机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="等离子体清洗机(PLC)",
+    display_name="等离子体清洗机(PLC)",
 )
 class PlasmaCleanerPLC(OpcUaClientWithSubscription):
 

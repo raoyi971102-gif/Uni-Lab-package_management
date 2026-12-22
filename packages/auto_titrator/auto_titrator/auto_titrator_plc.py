@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="auto_titrator_plc",
     category=["合成制备仪器与设备", "液体分配设备", "自动滴定仪"],
     description="自动滴定仪 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="自动滴定仪(PLC)",
+    display_name="自动滴定仪(PLC)",
 )
 class AutoTitratorPLC(OpcUaClientWithSubscription):
 

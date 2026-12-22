@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="cvd_system_plc",
     category=["器件制备设备", "蒸镀与表面沉积设备", "化学气相沉积设备"],
     description="化学气相沉积设备 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="化学气相沉积设备(PLC)",
+    display_name="化学气相沉积设备(PLC)",
 )
 class CvdSystemPLC(OpcUaClientWithSubscription):
 

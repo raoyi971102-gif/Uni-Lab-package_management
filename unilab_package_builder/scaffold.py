@@ -166,7 +166,8 @@ def _render_selection(config: ProjectConfig, selected: tuple[ModuleSpec, ...]) -
 
 def _render_device_source(source_path: Path) -> str:
     source = source_path.read_text(encoding="utf-8")
-    source = re.sub(r"(?m)^(\s*)display_name=", r"\1displayname=", source)
+    # UniLab OS 0.11.3 仅接受 display_name，0.11.4 同时接受两种拼写。
+    source = re.sub(r"(?m)^(\s*)displayname=", r"\1display_name=", source)
     return re.sub(
         r"(?m)^(\s+)pass$",
         r'\1raise NotImplementedError("请在设备包中实现该动作")',
@@ -231,7 +232,7 @@ def _render_opcua_device_source(config: ProjectConfig, module: ModuleSpec) -> st
         "@device(",
         f'    id="{module.device_id}",',
         f"    category={category},",
-        f"    displayname={_literal(module.displayname)},",
+        f"    display_name={_literal(module.displayname)},",
         f"    description={_literal(f'{module.displayname} OPC UA 标准协议真实驱动。')},",
         ")",
         f"class {class_name}(OpcUaDeviceClient):",

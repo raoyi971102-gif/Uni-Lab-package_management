@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="catalyst_evaluation_unit_plc",
     category=["合成制备仪器与设备", "反应器", "催化剂评价装置"],
     description="催化剂评价装置 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="催化剂评价装置(PLC)",
+    display_name="催化剂评价装置(PLC)",
 )
 class CatalystEvaluationUnitPLC(OpcUaClientWithSubscription):
 

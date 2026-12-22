@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="mounting_press_plc",
     category=["样品处理仪器与设备", "样品制备设备", "镶嵌机"],
     description="镶嵌机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="镶嵌机(PLC)",
+    display_name="镶嵌机(PLC)",
 )
 class MountingPressPLC(OpcUaClientWithSubscription):
 

@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="centrifuge_plc",
     category=["样品处理仪器与设备", "分离设备", "离心机"],
     description="离心机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="离心机(PLC)",
+    display_name="离心机(PLC)",
 )
 class CentrifugePLC(OpcUaClientWithSubscription):
 

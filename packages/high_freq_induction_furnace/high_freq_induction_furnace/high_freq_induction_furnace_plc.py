@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="high_freq_induction_furnace_plc",
     category=["加热、制冷及空气净化与调节设备", "恒温箱及类似设备", "高温炉", "高频感应炉"],
     description="高频感应炉 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="高频感应炉(PLC)",
+    display_name="高频感应炉(PLC)",
 )
 class HighFreqInductionFurnacePLC(OpcUaClientWithSubscription):
 

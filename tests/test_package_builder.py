@@ -106,7 +106,7 @@ def test_generator_reproducible_and_matches_templates():
         package = ROOT / "packages" / name / name
         driver = (package / f"{name}_plc.py").read_text(encoding="utf-8")
         assert plc.render_file(name, devices[name]) == driver, name
-        assert "displayname=" in driver
+        assert "display_name=" in driver
         assert public_methods(driver) == public_methods((package / f"{name}.py").read_bytes())
         assert not any(isinstance(n, ast.ImportFrom) for n in ast.parse(
             (package / "__init__.py").read_bytes()
@@ -120,6 +120,9 @@ def test_export_all_modules(project_dir, catalog, mode):
     for path in files:
         if path.suffix == ".py":
             compile(path.read_bytes(), str(path), "exec")
+            if path.parent.name == "devices" and path.name != "__init__.py":
+                source = path.read_text(encoding="utf-8")
+                assert "display_name=" in source and "displayname=" not in source
             if path.name == "__init__.py":
                 assert not any(isinstance(n, ast.ImportFrom) for n in ast.parse(path.read_bytes()).body)
 
@@ -132,9 +135,13 @@ def drivers(project_dir, catalog):
     def decorator(**kwargs):
         return lambda target: target
 
+    def device(*, id, category, description, display_name):
+        # Match the keyword accepted by the minimum supported UniLab OS release.
+        return lambda target: target
+
     stubs = {
         "unilabos.registry.decorators": SimpleNamespace(
-            action=decorator, device=decorator, topic_config=decorator
+            action=decorator, device=device, topic_config=decorator
         ),
         "unilabos.device_comms.universal_driver": SimpleNamespace(UniversalDriver=object),
         "unilabos.utils.log": SimpleNamespace(logger=Mock()),

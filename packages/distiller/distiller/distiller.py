@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="distiller",
     category=["样品处理仪器与设备", "浓缩设备", "蒸馏器"],
     description="蒸馏器标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="蒸馏器",
+    display_name="蒸馏器",
 )
 class Distiller:
 

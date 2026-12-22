@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="gpc_cleanup_system_plc",
     category=["样品处理仪器与设备", "纯化设备", "凝胶渗透净化系统"],
     description="凝胶渗透净化系统 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="凝胶渗透净化系统(PLC)",
+    display_name="凝胶渗透净化系统(PLC)",
 )
 class GpcCleanupSystemPLC(OpcUaClientWithSubscription):
 

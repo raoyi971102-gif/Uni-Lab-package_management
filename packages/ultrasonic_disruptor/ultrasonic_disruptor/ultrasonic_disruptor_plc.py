@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="ultrasonic_disruptor_plc",
     category=["样品处理仪器与设备", "粉碎设备", "超声破碎仪"],
     description="超声破碎仪 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="超声破碎仪(PLC)",
+    display_name="超声破碎仪(PLC)",
 )
 class UltrasonicDisruptorPLC(OpcUaClientWithSubscription):
 

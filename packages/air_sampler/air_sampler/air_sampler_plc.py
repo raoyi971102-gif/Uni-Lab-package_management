@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="air_sampler_plc",
     category=["样品处理仪器与设备", "提取设备", "大气采样器"],
     description="大气采样器 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="大气采样器(PLC)",
+    display_name="大气采样器(PLC)",
 )
 class AirSamplerPLC(OpcUaClientWithSubscription):
 

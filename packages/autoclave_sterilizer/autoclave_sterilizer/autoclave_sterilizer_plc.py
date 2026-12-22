@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="autoclave_sterilizer_plc",
     category=["样品处理仪器与设备", "消毒机", "高压消毒机"],
     description="高压消毒机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="高压消毒机(PLC)",
+    display_name="高压消毒机(PLC)",
 )
 class AutoclaveSterilizerPLC(OpcUaClientWithSubscription):
 

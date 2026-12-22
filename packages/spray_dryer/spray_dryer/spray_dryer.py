@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="spray_dryer",
     category=["样品处理仪器与设备", "分离设备", "喷雾干燥机"],
     description="喷雾干燥机标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="喷雾干燥机",
+    display_name="喷雾干燥机",
 )
 class SprayDryer:
 

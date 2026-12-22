@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="vacuum_centrifugal_concentrator",
     category=["样品处理仪器与设备", "浓缩设备", "真空离心浓缩仪"],
     description="真空离心浓缩仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="真空离心浓缩仪",
+    display_name="真空离心浓缩仪",
 )
 class VacuumCentrifugalConcentrator:
 

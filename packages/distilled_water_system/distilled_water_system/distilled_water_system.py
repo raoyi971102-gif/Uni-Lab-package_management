@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="distilled_water_system",
     category=["样品处理仪器与设备", "纯化设备", "蒸馏水设备"],
     description="蒸馏水设备标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="蒸馏水设备",
+    display_name="蒸馏水设备",
 )
 class DistilledWaterSystem:
 

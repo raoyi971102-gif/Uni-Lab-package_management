@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="spray_washer_plc",
     category=["样品处理仪器与设备", "清洗机", "喷淋式清洗机"],
     description="喷淋式清洗机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="喷淋式清洗机(PLC)",
+    display_name="喷淋式清洗机(PLC)",
 )
 class SprayWasherPLC(OpcUaClientWithSubscription):
 

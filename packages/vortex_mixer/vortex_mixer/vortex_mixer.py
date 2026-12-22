@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="vortex_mixer",
     category=["样品处理仪器与设备", "混合与分散设备", "涡旋混匀仪"],
     description="涡旋混匀仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="涡旋混匀仪",
+    display_name="涡旋混匀仪",
 )
 class VortexMixer:
 

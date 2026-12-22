@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="box_resistance_furnace",
     category=["加热、制冷及空气净化与调节设备", "恒温箱及类似设备", "高温炉", "箱式电阻炉"],
     description="箱式电阻炉标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="箱式电阻炉",
+    display_name="箱式电阻炉",
 )
 class BoxResistanceFurnace:
 

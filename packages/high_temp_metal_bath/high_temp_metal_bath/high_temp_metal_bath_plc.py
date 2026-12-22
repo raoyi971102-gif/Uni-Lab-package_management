@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="high_temp_metal_bath_plc",
     category=["加热、制冷及空气净化与调节设备", "固体浴", "高温金属浴"],
     description="高温金属浴 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="高温金属浴(PLC)",
+    display_name="高温金属浴(PLC)",
 )
 class HighTempMetalBathPLC(OpcUaClientWithSubscription):
 

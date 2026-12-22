@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="temperature_controlled_magnetic_stirrer_plc",
     category=["样品处理仪器与设备", "混合与分散设备", "控温磁力搅拌器"],
     description="控温磁力搅拌器 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="控温磁力搅拌器(PLC)",
+    display_name="控温磁力搅拌器(PLC)",
 )
 class TemperatureControlledMagneticStirrerPLC(OpcUaClientWithSubscription):
 

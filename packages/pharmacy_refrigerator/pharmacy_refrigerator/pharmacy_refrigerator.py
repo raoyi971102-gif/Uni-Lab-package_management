@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="pharmacy_refrigerator",
     category=["加热、制冷及空气净化与调节设备", "冰箱及类似设备", "药品柜"],
     description="药品柜标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="药品柜",
+    display_name="药品柜",
 )
 class PharmacyRefrigerator:
 

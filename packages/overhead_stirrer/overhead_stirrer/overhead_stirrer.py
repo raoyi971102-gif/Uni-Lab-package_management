@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="overhead_stirrer",
     category=["样品处理仪器与设备", "混合与分散设备", "机械搅拌器"],
     description="机械搅拌器标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="机械搅拌器",
+    display_name="机械搅拌器",
 )
 class OverheadStirrer:
 

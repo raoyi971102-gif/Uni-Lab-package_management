@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="thermomixer",
     category=["样品处理仪器与设备", "混合与分散设备", "热混匀仪"],
     description="热混匀仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="热混匀仪",
+    display_name="热混匀仪",
 )
 class Thermomixer:
 

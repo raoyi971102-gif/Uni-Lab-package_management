@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="integrated_powder_liquid_station",
     category=["合成制备仪器与设备", "液体分配设备", "一体化配粉配液站"],
     description="一体化配粉配液站标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="一体化配粉配液站",
+    display_name="一体化配粉配液站",
 )
 class IntegratedPowderLiquidStation:
 

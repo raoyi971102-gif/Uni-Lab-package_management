@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="tablet_press",
     category=["样品处理仪器与设备", "样品制备设备", "压片机"],
     description="压片机标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="压片机",
+    display_name="压片机",
 )
 class TabletPress:
 

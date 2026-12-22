@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="shaking_metal_bath_plc",
     category=["加热、制冷及空气净化与调节设备", "固体浴", "振荡金属浴"],
     description="振荡金属浴 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="振荡金属浴(PLC)",
+    display_name="振荡金属浴(PLC)",
 )
 class ShakingMetalBathPLC(OpcUaClientWithSubscription):
 

@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="plate_sealer_plc",
     category=["合成制备仪器与设备", "液体分配设备", "封膜仪"],
     description="封膜仪 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="封膜仪(PLC)",
+    display_name="封膜仪(PLC)",
 )
 class PlateSealerPLC(OpcUaClientWithSubscription):
 

@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="crusher_plc",
     category=["样品处理仪器与设备", "粉碎设备", "粉碎机"],
     description="粉碎机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="粉碎机(PLC)",
+    display_name="粉碎机(PLC)",
 )
 class CrusherPLC(OpcUaClientWithSubscription):
 

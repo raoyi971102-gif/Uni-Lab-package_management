@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="high_temp_metal_bath",
     category=["加热、制冷及空气净化与调节设备", "固体浴", "高温金属浴"],
     description="高温金属浴标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="高温金属浴",
+    display_name="高温金属浴",
 )
 class HighTempMetalBath:
 

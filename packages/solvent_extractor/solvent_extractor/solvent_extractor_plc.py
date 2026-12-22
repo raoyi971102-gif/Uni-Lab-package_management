@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="solvent_extractor_plc",
     category=["样品处理仪器与设备", "提取设备", "抽提萃取设备"],
     description="抽提萃取设备 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="抽提萃取设备(PLC)",
+    display_name="抽提萃取设备(PLC)",
 )
 class SolventExtractorPLC(OpcUaClientWithSubscription):
 

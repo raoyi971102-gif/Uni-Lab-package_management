@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="reactor_kettle",
     category=["合成制备仪器与设备", "反应器", "反应釜"],
     description="反应釜标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="反应釜",
+    display_name="反应釜",
 )
 class ReactorKettle:
 

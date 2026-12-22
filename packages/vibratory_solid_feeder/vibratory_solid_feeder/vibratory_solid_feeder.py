@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="vibratory_solid_feeder",
     category=["合成制备仪器与设备", "固体分配设备", "振动固体加料模块"],
     description="振动固体加料模块标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="振动固体加料模块",
+    display_name="振动固体加料模块",
 )
 class VibratorySolidFeeder:
 

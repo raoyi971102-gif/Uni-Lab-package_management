@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="spin_coater_plc",
     category=["样品处理仪器与设备", "样品制备设备", "匀胶机"],
     description="均胶机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="均胶机(PLC)",
+    display_name="均胶机(PLC)",
 )
 class SpinCoaterPLC(OpcUaClientWithSubscription):
 

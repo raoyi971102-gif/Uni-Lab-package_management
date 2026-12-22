@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="pulverizer_plc",
     category=["样品处理仪器与设备", "粉碎设备", "打粉机"],
     description="打粉机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="打粉机(PLC)",
+    display_name="打粉机(PLC)",
 )
 class PulverizerPLC(OpcUaClientWithSubscription):
 

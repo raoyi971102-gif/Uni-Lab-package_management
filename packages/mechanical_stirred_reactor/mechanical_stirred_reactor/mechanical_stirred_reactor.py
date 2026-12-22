@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="mechanical_stirred_reactor",
     category=["合成制备仪器与设备", "反应器", "机械搅拌反应釜"],
     description="机械搅拌反应釜标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="机械搅拌反应釜",
+    display_name="机械搅拌反应釜",
 )
 class MechanicalStirredReactor:
 

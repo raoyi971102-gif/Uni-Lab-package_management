@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="soxhlet_extractor",
     category=["样品处理仪器与设备", "提取设备", "索氏提取仪"],
     description="索氏提取仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="索氏提取仪",
+    display_name="索氏提取仪",
 )
 class SoxhletExtractor:
 

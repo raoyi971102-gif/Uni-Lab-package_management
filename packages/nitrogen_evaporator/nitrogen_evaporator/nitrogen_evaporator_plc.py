@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="nitrogen_evaporator_plc",
     category=["样品处理仪器与设备", "浓缩设备", "氮吹仪"],
     description="氮吹仪 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="氮吹仪(PLC)",
+    display_name="氮吹仪(PLC)",
 )
 class NitrogenEvaporatorPLC(OpcUaClientWithSubscription):
 

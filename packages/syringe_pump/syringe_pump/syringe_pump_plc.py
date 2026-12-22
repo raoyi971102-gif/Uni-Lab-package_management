@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="syringe_pump_plc",
     category=["合成制备仪器与设备", "实验泵", "注射泵"],
     description="注射泵 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="注射泵(PLC)",
+    display_name="注射泵(PLC)",
 )
 class SyringePumpPLC(OpcUaClientWithSubscription):
 

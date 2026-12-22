@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="electric_drying_oven",
     category=["加热、制冷及空气净化与调节设备", "恒温箱及类似设备", "高温箱", "电热干燥箱"],
     description="电热干燥箱标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="电热干燥箱",
+    display_name="电热干燥箱",
 )
 class ElectricDryingOven:
 

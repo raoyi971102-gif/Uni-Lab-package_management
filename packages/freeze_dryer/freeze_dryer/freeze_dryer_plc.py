@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="freeze_dryer_plc",
     category=["样品处理仪器与设备", "分离设备", "冷冻干燥机"],
     description="冷冻干燥机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="冷冻干燥机(PLC)",
+    display_name="冷冻干燥机(PLC)",
 )
 class FreezeDryerPLC(OpcUaClientWithSubscription):
 

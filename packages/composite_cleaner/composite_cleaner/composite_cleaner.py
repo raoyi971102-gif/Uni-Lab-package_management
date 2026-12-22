@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="composite_cleaner",
     category=["样品处理仪器与设备", "清洗机", "复合型清洗机"],
     description="复合型清洗机标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="复合型清洗机",
+    display_name="复合型清洗机",
 )
 class CompositeCleaner:
 

@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="high_temp_thermostatic_bath",
     category=["加热、制冷及空气净化与调节设备", "恒温槽", "高温恒温槽"],
     description="高温恒温槽标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="高温恒温槽",
+    display_name="高温恒温槽",
 )
 class HighTempThermostaticBath:
 

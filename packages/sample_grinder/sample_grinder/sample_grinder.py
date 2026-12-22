@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="sample_grinder",
     category=["样品处理仪器与设备", "样品制备设备", "磨样机"],
     description="磨样机标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="磨样机",
+    display_name="磨样机",
 )
 class SampleGrinder:
 

@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="freezer",
     category=["加热、制冷及空气净化与调节设备", "冰箱及类似设备", "冷冻箱"],
     description="冷冻箱标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="冷冻箱",
+    display_name="冷冻箱",
 )
 class Freezer:
 

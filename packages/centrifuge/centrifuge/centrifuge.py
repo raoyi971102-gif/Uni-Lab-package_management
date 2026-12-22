@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="centrifuge",
     category=["样品处理仪器与设备", "分离设备", "离心机"],
     description="离心机标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="离心机",
+    display_name="离心机",
 )
 class Centrifuge:
 

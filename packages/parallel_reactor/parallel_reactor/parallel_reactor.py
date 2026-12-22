@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="parallel_reactor",
     category=["合成制备仪器与设备", "反应器", "并行反应仪"],
     description="并行反应仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="并行反应仪",
+    display_name="并行反应仪",
 )
 class ParallelReactor:
 

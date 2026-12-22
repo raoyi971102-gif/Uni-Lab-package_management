@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="plate_sealer",
     category=["合成制备仪器与设备", "液体分配设备", "封膜仪"],
     description="封膜仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="封膜仪",
+    display_name="封膜仪",
 )
 class PlateSealer:
 

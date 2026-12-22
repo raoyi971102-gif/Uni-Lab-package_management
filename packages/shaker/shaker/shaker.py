@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="shaker",
     category=["样品处理仪器与设备", "混合与分散设备", "振荡器（非恒温）"],
     description="振荡器（非恒温）标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="振荡器（非恒温）",
+    display_name="振荡器（非恒温）",
 )
 class Shaker:
 

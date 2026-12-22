@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="ultra_low_temp_freezer_plc",
     category=["加热、制冷及空气净化与调节设备", "冰箱及类似设备", "超低温冰箱"],
     description="超低温冰箱 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="超低温冰箱(PLC)",
+    display_name="超低温冰箱(PLC)",
 )
 class UltraLowTempFreezerPLC(OpcUaClientWithSubscription):
 

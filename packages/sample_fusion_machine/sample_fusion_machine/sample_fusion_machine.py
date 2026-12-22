@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="sample_fusion_machine",
     category=["样品处理仪器与设备", "样品制备设备", "熔样机"],
     description="熔样机标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="熔样机",
+    display_name="熔样机",
 )
 class SampleFusionMachine:
 

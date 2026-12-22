@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="auto_titrator",
     category=["合成制备仪器与设备", "液体分配设备", "自动滴定仪"],
     description="自动滴定仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="自动滴定仪",
+    display_name="自动滴定仪",
 )
 class AutoTitrator:
 

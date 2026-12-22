@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="microwave_extractor",
     category=["样品处理仪器与设备", "提取设备", "微波萃取设备"],
     description="微波萃取设备标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="微波萃取设备",
+    display_name="微波萃取设备",
 )
 class MicrowaveExtractor:
 

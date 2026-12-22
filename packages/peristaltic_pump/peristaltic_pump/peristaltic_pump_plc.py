@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="peristaltic_pump_plc",
     category=["合成制备仪器与设备", "实验泵", "蠕动泵"],
     description="蠕动泵 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="蠕动泵(PLC)",
+    display_name="蠕动泵(PLC)",
 )
 class PeristalticPumpPLC(OpcUaClientWithSubscription):
 

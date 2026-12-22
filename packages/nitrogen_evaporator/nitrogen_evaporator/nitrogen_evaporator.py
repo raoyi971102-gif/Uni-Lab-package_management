@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="nitrogen_evaporator",
     category=["样品处理仪器与设备", "浓缩设备", "氮吹仪"],
     description="氮吹仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="氮吹仪",
+    display_name="氮吹仪",
 )
 class NitrogenEvaporator:
 

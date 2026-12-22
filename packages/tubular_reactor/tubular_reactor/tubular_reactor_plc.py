@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="tubular_reactor_plc",
     category=["合成制备仪器与设备", "反应器", "管式反应器"],
     description="管式反应器 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="管式反应器(PLC)",
+    display_name="管式反应器(PLC)",
 )
 class TubularReactorPLC(OpcUaClientWithSubscription):
 

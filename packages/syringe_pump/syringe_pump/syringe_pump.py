@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="syringe_pump",
     category=["合成制备仪器与设备", "实验泵", "注射泵"],
     description="注射泵标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="注射泵",
+    display_name="注射泵",
 )
 class SyringePump:
 

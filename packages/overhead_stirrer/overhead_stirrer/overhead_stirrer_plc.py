@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="overhead_stirrer_plc",
     category=["样品处理仪器与设备", "混合与分散设备", "机械搅拌器"],
     description="机械搅拌器 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="机械搅拌器(PLC)",
+    display_name="机械搅拌器(PLC)",
 )
 class OverheadStirrerPLC(OpcUaClientWithSubscription):
 

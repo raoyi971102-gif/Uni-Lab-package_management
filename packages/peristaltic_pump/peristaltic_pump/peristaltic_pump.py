@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="peristaltic_pump",
     category=["合成制备仪器与设备", "实验泵", "蠕动泵"],
     description="蠕动泵标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="蠕动泵",
+    display_name="蠕动泵",
 )
 class PeristalticPump:
 

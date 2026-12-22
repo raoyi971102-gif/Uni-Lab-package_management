@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="homogenizer_plc",
     category=["样品处理仪器与设备", "混合与分散设备", "均质器"],
     description="均质器 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="均质器(PLC)",
+    display_name="均质器(PLC)",
 )
 class HomogenizerPLC(OpcUaClientWithSubscription):
 

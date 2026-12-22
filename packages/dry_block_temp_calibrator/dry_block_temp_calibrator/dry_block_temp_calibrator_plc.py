@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="dry_block_temp_calibrator_plc",
     category=["加热、制冷及空气净化与调节设备", "固体浴", "干体温度校正炉"],
     description="干体温度校正炉 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="干体温度校正炉(PLC)",
+    display_name="干体温度校正炉(PLC)",
 )
 class DryBlockTempCalibratorPLC(OpcUaClientWithSubscription):
 

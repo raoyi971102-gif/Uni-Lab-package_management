@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="ultrasonic_cleaner_plc",
     category=["样品处理仪器与设备", "清洗机", "超声波清洗机"],
     description="超声波清洗机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="超声波清洗机(PLC)",
+    display_name="超声波清洗机(PLC)",
 )
 class UltrasonicCleanerPLC(OpcUaClientWithSubscription):
 

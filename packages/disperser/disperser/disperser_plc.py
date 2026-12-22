@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="disperser_plc",
     category=["样品处理仪器与设备", "混合与分散设备", "分散机"],
     description="分散机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="分散机(PLC)",
+    display_name="分散机(PLC)",
 )
 class DisperserPLC(OpcUaClientWithSubscription):
 

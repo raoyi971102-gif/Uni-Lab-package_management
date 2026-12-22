@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="combinatorial_synthesis_reactor_plc",
     category=["合成制备仪器与设备", "反应器", "组合合成反应仪"],
     description="组合合成反应仪 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="组合合成反应仪(PLC)",
+    display_name="组合合成反应仪(PLC)",
 )
 class CombinatorialSynthesisReactorPLC(OpcUaClientWithSubscription):
 

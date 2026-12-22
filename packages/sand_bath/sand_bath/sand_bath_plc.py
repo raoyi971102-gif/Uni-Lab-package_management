@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="sand_bath_plc",
     category=["加热、制冷及空气净化与调节设备", "固体浴", "砂浴"],
     description="砂浴 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="砂浴(PLC)",
+    display_name="砂浴(PLC)",
 )
 class SandBathPLC(OpcUaClientWithSubscription):
 

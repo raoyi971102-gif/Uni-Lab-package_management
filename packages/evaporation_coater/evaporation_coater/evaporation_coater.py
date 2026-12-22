@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="evaporation_coater",
     category=["器件制备设备", "蒸镀与表面沉积设备", "蒸镀仪"],
     description="蒸镀仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="蒸镀仪",
+    display_name="蒸镀仪",
 )
 class EvaporationCoater:
 

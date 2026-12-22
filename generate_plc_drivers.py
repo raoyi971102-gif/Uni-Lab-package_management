@@ -211,7 +211,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="{device_id}_plc",
     category={category_literal},
     description="{cat} PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="{cat}(PLC)",
+    display_name="{cat}(PLC)",
 )
 class {cls}(OpcUaClientWithSubscription):
 

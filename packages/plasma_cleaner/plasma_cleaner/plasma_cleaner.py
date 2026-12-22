@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="plasma_cleaner",
     category=["样品处理仪器与设备", "清洗机", "等离子体清洗机"],
     description="等离子体清洗机标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="等离子体清洗机",
+    display_name="等离子体清洗机",
 )
 class PlasmaCleaner:
 

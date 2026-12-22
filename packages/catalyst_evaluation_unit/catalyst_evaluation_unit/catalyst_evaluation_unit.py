@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="catalyst_evaluation_unit",
     category=["合成制备仪器与设备", "反应器", "催化剂评价装置"],
     description="催化剂评价装置标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="催化剂评价装置",
+    display_name="催化剂评价装置",
 )
 class CatalystEvaluationUnit:
 

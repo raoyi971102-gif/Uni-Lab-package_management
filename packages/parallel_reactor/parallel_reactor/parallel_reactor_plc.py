@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="parallel_reactor_plc",
     category=["合成制备仪器与设备", "反应器", "并行反应仪"],
     description="并行反应仪 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="并行反应仪(PLC)",
+    display_name="并行反应仪(PLC)",
 )
 class ParallelReactorPLC(OpcUaClientWithSubscription):
 

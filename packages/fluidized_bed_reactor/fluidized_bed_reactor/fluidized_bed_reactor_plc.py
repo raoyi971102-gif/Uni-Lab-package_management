@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="fluidized_bed_reactor_plc",
     category=["合成制备仪器与设备", "反应器", "流化床反应器"],
     description="流化床反应器 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="流化床反应器(PLC)",
+    display_name="流化床反应器(PLC)",
 )
 class FluidizedBedReactorPLC(OpcUaClientWithSubscription):
 

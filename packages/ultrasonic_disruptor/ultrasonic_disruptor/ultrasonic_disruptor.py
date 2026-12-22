@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="ultrasonic_disruptor",
     category=["样品处理仪器与设备", "粉碎设备", "超声破碎仪"],
     description="超声破碎仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="超声破碎仪",
+    display_name="超声破碎仪",
 )
 class UltrasonicDisruptor:
 

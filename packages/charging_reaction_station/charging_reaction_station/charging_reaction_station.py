@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="charging_reaction_station",
     category=["合成制备仪器与设备", "液体分配设备", "投料反应站"],
     description="投料反应站标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="投料反应站",
+    display_name="投料反应站",
 )
 class ChargingReactionStation:
 

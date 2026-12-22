@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="grinding_polishing_machine",
     category=["样品处理仪器与设备", "样品制备设备", "磨抛机"],
     description="磨抛机标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="磨抛机",
+    display_name="磨抛机",
 )
 class GrindingPolishingMachine:
 

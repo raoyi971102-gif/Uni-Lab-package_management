@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="electron_beam_etching_system",
     category=["样品处理仪器与设备", "表面处理设备", "电子束刻蚀系统"],
     description="电子束刻蚀系统标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="电子束刻蚀系统",
+    display_name="电子束刻蚀系统",
 )
 class ElectronBeamEtchingSystem:
 

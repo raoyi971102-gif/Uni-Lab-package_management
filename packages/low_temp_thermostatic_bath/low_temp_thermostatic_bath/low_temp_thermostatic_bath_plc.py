@@ -22,7 +22,7 @@ from base_opcua_client import OpcUaClientWithSubscription
     id="low_temp_thermostatic_bath_plc",
     category=["加热、制冷及空气净化与调节设备", "恒温槽", "低温恒温槽"],
     description="低温恒温槽 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
-    displayname="低温恒温槽(PLC)",
+    display_name="低温恒温槽(PLC)",
 )
 class LowTempThermostaticBathPLC(OpcUaClientWithSubscription):
 

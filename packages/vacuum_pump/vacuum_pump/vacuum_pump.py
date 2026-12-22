@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="vacuum_pump",
     category=["合成制备仪器与设备", "实验泵", "真空泵"],
     description="真空泵标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="真空泵",
+    display_name="真空泵",
 )
 class VacuumPump:
 

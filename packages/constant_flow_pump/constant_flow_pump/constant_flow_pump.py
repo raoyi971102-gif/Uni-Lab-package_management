@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="constant_flow_pump",
     category=["合成制备仪器与设备", "实验泵", "恒流泵"],
     description="恒流泵标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="恒流泵",
+    display_name="恒流泵",
 )
 class ConstantFlowPump:
 

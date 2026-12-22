@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="preparative_chromatograph",
     category=["样品处理仪器与设备", "纯化设备", "制备色谱仪"],
     description="制备色谱仪标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="制备色谱仪",
+    display_name="制备色谱仪",
 )
 class PreparativeChromatograph:
 

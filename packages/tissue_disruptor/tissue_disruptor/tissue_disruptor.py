@@ -17,7 +17,7 @@ from unilabos.registry.decorators import device, action, topic_config
     id="tissue_disruptor",
     category=["样品处理仪器与设备", "粉碎设备", "组织破碎机"],
     description="组织破碎机标准接口：同一大类跨品牌统一的动作与参数。",
-    displayname="组织破碎机",
+    display_name="组织破碎机",
 )
 class TissueDisruptor:
 
