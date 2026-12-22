@@ -1,0 +1,81 @@
+{
+  "build": "demo-only-ui-7",
+  "cases": [
+    {
+      "id": "overview-zh-refresh",
+      "page": "构建记录",
+      "browser": "Edge 测试环境 A",
+      "locale": "zh-CN",
+      "action": "在离线样例上刷新列表一次",
+      "viewport": [
+        1366,
+        768
+      ],
+      "zoom_pct": 100,
+      "evidence": [
+        "合成用例 A（示例数值，不代表实际浏览器验收）"
+      ],
+      "expected": {
+        "labels": {
+          "title": "构建记录",
+          "filter": "筛选"
+        },
+        "max_page_overflow_px": 0,
+        "rows": 12,
+        "max_scroll_delta_px": 2,
+        "max_memory_growth_mib": 32
+      },
+      "observed": {
+        "labels": {
+          "title": "构建记录",
+          "filter": "筛选"
+        },
+        "page_overflow_px": 0,
+        "rows": 12,
+        "scroll_x_px": [
+          120,
+          121
+        ],
+        "memory_mib": {
+          "scope": "同一演示标签页的工作集",
+          "interval_s": 15,
+          "samples": [
+            190,
+            199,
+            194,
+            202
+          ]
+        }
+      }
+    },
+    {
+      "id": "overview-en-compact",
+      "page": "Builds",
+      "browser": "Edge 测试环境 A",
+      "locale": "en-US",
+      "action": "切换语言后查看窄窗口",
+      "viewport": [
+        980,
+        700
+      ],
+      "zoom_pct": 125,
+      "evidence": [
+        "合成用例 B（仅说明格式）"
+      ],
+      "expected": {
+        "labels": {
+          "title": "Builds",
+          "filter": "Filter"
+        },
+        "max_page_overflow_px": 0
+      },
+      "observed": {
+        "labels": {
+          "title": "Builds",
+          "filter": "Filter"
+        },
+        "page_overflow_px": 0
+      }
+    }
+  ]
+}

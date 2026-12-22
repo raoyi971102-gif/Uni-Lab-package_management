@@ -1,0 +1,35 @@
+{
+  "mode": "replay",
+  "snapshot": "clip-demo@4200ms#7",
+  "frame": "scene-v1",
+  "unit": "mm",
+  "axes": [
+    "x",
+    "y",
+    "z"
+  ],
+  "objects": [
+    {
+      "id": "node-A",
+      "label": "节点 A",
+      "state": "ready",
+      "visible": true,
+      "position": [
+        100,
+        -200,
+        300
+      ]
+    },
+    {
+      "id": "node-B",
+      "label": "节点 B",
+      "state": "hidden",
+      "visible": false,
+      "position": [
+        -50,
+        0,
+        250
+      ]
+    }
+  ]
+}

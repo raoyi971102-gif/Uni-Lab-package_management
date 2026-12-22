@@ -1,0 +1,35 @@
+{
+  "interface": "build.report",
+  "direction": "response",
+  "revision": "service.r2",
+  "fields": {
+    "$.buildId": {
+      "type": "string",
+      "required": true,
+      "nullable": false,
+      "unit": null
+    },
+    "$.duration": {
+      "type": "integer",
+      "required": true,
+      "nullable": false,
+      "unit": "ms"
+    },
+    "$.result": {
+      "type": "string",
+      "required": true,
+      "nullable": false,
+      "unit": null,
+      "enum": [
+        "ok",
+        "failed"
+      ]
+    },
+    "$.branch": {
+      "type": "string",
+      "required": false,
+      "nullable": true,
+      "unit": null
+    }
+  }
+}
