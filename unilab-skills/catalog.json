@@ -1,0 +1,17 @@
+[
+  {"name":"unilab-handoff","category":"协作管理","script":"build.py","format":"md","args":["examples/notes.json","--previous","examples/before.json","--current","examples/now.json","--out-dir","handoff"]},
+  {"name":"unilab-git","category":"协作管理","script":"snapshot.py","format":"md","args":["--repo","client=sample","--format","md"]},
+  {"name":"unilab-parallel","category":"协作管理","script":"plan.py","format":"md","args":["examples/plan.json","--slots","2"]},
+  {"name":"unilab-knowledge","category":"协作管理","script":"index.py","format":"md","args":["examples/cards","--as-of","2026-04-20","--query","刷新"]},
+  {"name":"unilab-debug","category":"工程质量","script":"timeline.py","format":"json","args":["view=examples/view.txt","query=examples/query.jsonl"]},
+  {"name":"unilab-code-review","category":"工程质量","script":"map_diff.py","format":"json","args":["examples/pagination.diff"]},
+  {"name":"unilab-test","category":"工程质量","script":"check_junit.py","format":"json","args":["examples/pass.xml","--required","examples/required.txt","--exit-code","0"]},
+  {"name":"unilab-deploy-check","category":"工程质量","script":"preflight.py","format":"json","args":["examples/check.json"]},
+  {"name":"unilab-digital-twin","category":"界面与接口","script":"compare_frame.py","format":"json","args":["assets/reference.json","assets/display.json"]},
+  {"name":"unilab-fe-check","category":"界面与接口","script":"check_ui.py","format":"json","args":["assets/example.json"]},
+  {"name":"unilab-schedule-review","category":"界面与接口","script":"review_schedule.py","format":"json","args":["assets/build.json","--width","16"]},
+  {"name":"unilab-protocol-review","category":"界面与接口","script":"compare_contract.py","format":"json","args":["assets/sender.json","assets/receiver.json"]},
+  {"name":"unilab-acceptance","category":"文档交付","script":"trace.py","format":"md","args":["assets/example.json","--lang","bi"]},
+  {"name":"unilab-issue","category":"文档交付","script":"redact.py","format":"txt","args":["assets/example.txt","--terms","assets/terms.txt"]},
+  {"name":"unilab-demo","category":"文档交付","script":"storyboard.py","format":"md","args":["assets/example.json"]}
+]

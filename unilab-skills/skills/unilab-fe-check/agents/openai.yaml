@@ -1,0 +1,3 @@
+interface:
+  display_name: "UniLab · 前端回归验收"
+  short_description: "核对页面布局、刷新保留、语言切换、兼容性和性能的观测记录"

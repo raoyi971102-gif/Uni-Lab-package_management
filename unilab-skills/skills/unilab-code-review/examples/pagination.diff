@@ -1,0 +1,8 @@
+diff --git a/adapter/pages.py b/adapter/pages.py
+--- a/adapter/pages.py
++++ b/adapter/pages.py
+@@ -26,3 +26,3 @@ def offset(payload, size):
+     """Calculate the page offset."""
+-    page = 1 if payload.get("page") is None else payload["page"]
++    page = payload.get("page") or 1
+     return page * size

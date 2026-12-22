@@ -1,0 +1,48 @@
+{
+  "title": "任务列表筛选与复位（虚构界面）",
+  "audience": "首次使用列表的产品评审人",
+  "fps": 48,
+  "target_frames": 720,
+  "scenes": [
+    {
+      "start_frame": 0,
+      "frames": 144,
+      "kind": "示意",
+      "point": "从两条任务开始",
+      "source": "虚构界面 A，任务甲和任务乙",
+      "visual": "全景，标注“界面示意”，框选列表计数 2。",
+      "narration": "列表中有两条任务。",
+      "subtitle": "列表中有两条任务。"
+    },
+    {
+      "start_frame": 144,
+      "frames": 240,
+      "kind": "示意",
+      "point": "输入关键词缩小范围",
+      "source": "虚构界面 B，仅保留任务甲",
+      "visual": "保留示意标识，放大搜索框和结果行，停留在计数 1。",
+      "narration": "输入甲，屏幕只保留标题匹配的任务。",
+      "subtitle": "输入“甲”，只保留匹配项。"
+    },
+    {
+      "start_frame": 384,
+      "frames": 240,
+      "kind": "示意",
+      "point": "清空条件恢复全部任务",
+      "source": "虚构界面 C，显示两行和计数 2",
+      "visual": "示意界面恢复全景，依次标注清空按钮、两行任务和计数。",
+      "narration": "清空关键词，两条任务就都回来了。",
+      "subtitle": "清空关键词，恢复两条任务。"
+    },
+    {
+      "start_frame": 624,
+      "frames": 96,
+      "kind": "片尾",
+      "point": "留白供观众核对",
+      "source": "虚构界面 C 的静帧",
+      "visual": "保持“界面示意”标注与结果静帧两秒。",
+      "narration": "",
+      "subtitle": ""
+    }
+  ]
+}

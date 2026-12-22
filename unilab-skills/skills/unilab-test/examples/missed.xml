@@ -1,0 +1,5 @@
+<testsuite name="views" tests="1" skipped="1">
+  <testcase classname="views.TestFilters" name="test_retain_query">
+    <skipped message="fixture unavailable"/>
+  </testcase>
+</testsuite>

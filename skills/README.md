@@ -2,6 +2,8 @@
 
 本目录集中维护 10 个可跨项目使用的 Skill 和配套回归测试。各 Skill 可以单独阅读或使用。将源码放入 `skills/` 不会自动安装这些技能，下面的离线示例也无需安装 Skill。
 
+另有一套独立维护的 [UniLab 软件开发与协作技能库](../unilab-skills/README.md)，含 15 个技能，涵盖多对话交接、Git、页面回归和验收文档。演练和测试请从 `unilab-skills/` 目录运行。两套库都含 `unilab-protocol-review`。本目录的 [厂商协议评审](unilab-protocol-review/SKILL.md) 用于核实厂商能力，另一套的 [软件接口契约审查](../unilab-skills/skills/unilab-protocol-review/SKILL.md) 用于比对发送方和接收方的字段约定。使用时请按路径区分。
+
 **修改本仓库的设备标准时**，先查[仓库专用的设备接入规范](../.agents/skills/unilab-device-integration/SKILL.md)及 [device_templates_actions.csv](../device_templates_actions.csv)。要把某个型号接到现有标准、比较不同仓库的驱动或检查外部设备包时，再参考下表的第 3 项。
 
 ## 按要交付的结果选择

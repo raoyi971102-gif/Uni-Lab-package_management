@@ -1,0 +1,49 @@
+{
+  "unit": "s",
+  "tasks": [
+    {
+      "id": "fetch",
+      "resource": "runner-a",
+      "start": 10,
+      "end": 12,
+      "after": []
+    },
+    {
+      "id": "compile",
+      "resource": "runner-a",
+      "start": 12,
+      "end": 20,
+      "after": [
+        "fetch"
+      ]
+    },
+    {
+      "id": "lint",
+      "resource": "runner-b",
+      "start": 12,
+      "end": 16,
+      "after": [
+        "fetch"
+      ]
+    },
+    {
+      "id": "tests",
+      "resource": "runner-b",
+      "start": 20,
+      "end": 24,
+      "after": [
+        "compile",
+        "lint"
+      ]
+    },
+    {
+      "id": "package",
+      "resource": "runner-a",
+      "start": 24,
+      "end": 26,
+      "after": [
+        "tests"
+      ]
+    }
+  ]
+}
