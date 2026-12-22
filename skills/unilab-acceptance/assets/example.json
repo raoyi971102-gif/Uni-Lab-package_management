@@ -1,0 +1,31 @@
+{
+  "project": "演示项目 · 任务列表（虚构）",
+  "stage": "FAT",
+  "build": "mock-1.2",
+  "environment": "离线页面样例，虚构账号甲，演示数据 A",
+  "requirements": [
+    {"id": "R-01", "source": "虚构需求表 v1 第 1 行", "text": "按标题查询仅展示匹配行"},
+    {"id": "R-02", "source": "虚构需求表 v1 第 2 行", "text": "清空查询后恢复完整列表"}
+  ],
+  "cases": [
+    {
+      "id": "C-01",
+      "requirements": ["R-01"],
+      "steps": "离线列表初始有任务甲、任务乙。搜索甲。",
+      "expected": "仅显示任务甲，计数 1",
+      "status": "通过",
+      "actual": "列表只含任务甲，计数 1",
+      "tester": "虚构用户甲",
+      "time": "2026-01-02T09:05:03+08:00",
+      "version": "mock-1.2",
+      "evidence": ["demo-proof.txt"]
+    },
+    {
+      "id": "C-02",
+      "requirements": ["R-02"],
+      "steps": "搜索甲后清空查询。",
+      "expected": "显示任务甲和任务乙，计数 2",
+      "status": "未测"
+    }
+  ]
+}

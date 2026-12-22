@@ -1,0 +1,6 @@
+以下项目、邮箱、地址和目录全部虚构。
+模块 TaskList，版本 mock-1.2，租户 演示团队甲
+09:10:01 清空搜索框后总数 2，列表只显示任务甲。
+09:10:02 GET https://demo.invalid/tasks?page=1 返回 200
+09:10:03 连接 192.0.2.8，联系 demo@example.invalid
+09:10:04 附件 C:\Users\Example\Documents\list.png
