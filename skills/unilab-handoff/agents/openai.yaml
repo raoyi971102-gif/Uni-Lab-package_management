@@ -1,0 +1,3 @@
+interface:
+  display_name: "UniLab · 多对话交接"
+  short_description: "合并项目对话与版本快照，保留分歧、证据缺口和角色启动提示词"

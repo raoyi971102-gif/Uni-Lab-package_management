@@ -1,0 +1,85 @@
+{
+  "tasks": [
+    {
+      "id": "implement",
+      "deliverable": "列表筛选的独立实现和改动摘要",
+      "after": [],
+      "reads": [
+        "package/spec"
+      ],
+      "writes": [
+        "package/ui/list"
+      ]
+    },
+    {
+      "id": "tests",
+      "deliverable": "按需求编写独立回归用例",
+      "after": [],
+      "reads": [
+        "package/spec"
+      ],
+      "writes": [
+        "package/tests/list"
+      ]
+    },
+    {
+      "id": "audit",
+      "deliverable": "只读核实当前界面字段",
+      "after": [],
+      "reads": [
+        "PACKAGE/UI/list/view.ts"
+      ],
+      "writes": []
+    },
+    {
+      "id": "verify",
+      "deliverable": "统一版本的回归结果",
+      "after": [
+        "implement",
+        "tests"
+      ],
+      "reads": [
+        "package/ui",
+        "package/tests"
+      ],
+      "writes": [
+        "reports/run"
+      ]
+    },
+    {
+      "id": "review",
+      "deliverable": "独立检查实现和验证证据",
+      "after": [
+        "verify"
+      ],
+      "reads": [
+        "package/ui",
+        "reports/run"
+      ],
+      "writes": []
+    },
+    {
+      "id": "official",
+      "deliverable": "等待明确确认的官方界面改动",
+      "after": [],
+      "reads": [
+        "package/spec"
+      ],
+      "writes": [
+        "official-fe/src"
+      ],
+      "hold": "尚未确认官方代码改动范围"
+    },
+    {
+      "id": "extra",
+      "deliverable": "官方界面扩展结果复核",
+      "after": [
+        "official"
+      ],
+      "reads": [
+        "official-fe/src"
+      ],
+      "writes": []
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schema": "unilab-git/v1",
+  "captured_at": "2026-04-03T10:00:00+00:00",
+  "repos": {
+    "client": {
+      "head": "2222222222222222222222222222222222222222",
+      "branch": "demo",
+      "upstream": null,
+      "ahead": null,
+      "behind": null,
+      "operations": [],
+      "counts": {
+        "staged": 0,
+        "unstaged": 1,
+        "untracked": 0,
+        "conflicted": 0
+      },
+      "changes": [
+        {
+          "xy": ".M",
+          "path": "ui/list.ts"
+        }
+      ]
+    }
+  }
+}

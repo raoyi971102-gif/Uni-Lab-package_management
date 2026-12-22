@@ -1,0 +1,93 @@
+{
+  "project": "示例工作台",
+  "goal": "核实列表刷新行为，准备下一轮只读回归。",
+  "sources": {
+    "client": {
+      "title": "界面回归",
+      "date": "2026-04-02",
+      "coverage": "full"
+    },
+    "debug": {
+      "title": "问题复核",
+      "date": "2026-04-03",
+      "coverage": "partial"
+    },
+    "legacy": {
+      "title": "早期讨论",
+      "date": "2026-03-29",
+      "coverage": "unavailable"
+    }
+  },
+  "items": [
+    {
+      "key": "R-1",
+      "source": "client",
+      "kind": "requirement",
+      "text": "列表刷新后应保留已选行。",
+      "evidence": [
+        "需求记录 R1 第 3 段"
+      ]
+    },
+    {
+      "key": "C-1",
+      "source": "client",
+      "kind": "done",
+      "text": "刷新后选择还在。",
+      "evidence": [
+        "构建 41 截图组 A"
+      ]
+    },
+    {
+      "key": "C-1",
+      "source": "debug",
+      "kind": "issue",
+      "text": "刷新后选中行丢失。",
+      "evidence": [
+        "构建 42 复测记录 03"
+      ]
+    },
+    {
+      "key": "D-1",
+      "source": "client",
+      "kind": "decision",
+      "text": "用行标识核对选择，排序后行号可能变化。",
+      "evidence": [
+        "会议纪要 M1 第 2 条"
+      ]
+    },
+    {
+      "key": "C-2",
+      "source": "debug",
+      "kind": "done",
+      "text": "已验证英文界面。",
+      "evidence": []
+    },
+    {
+      "key": "N-1",
+      "source": "debug",
+      "kind": "next",
+      "text": "在相同构建上复查筛选和刷新次序。",
+      "evidence": [
+        "复测记录 03 待办"
+      ]
+    }
+  ],
+  "roles": {
+    "FE": {
+      "focus": "布局、选中行和刷新",
+      "first_check": "在现有记录中比对刷新前后的行标识与筛选条件。"
+    },
+    "OS": {
+      "focus": "软件接口返回值",
+      "first_check": "核对两份离线样例中行标识的字段类型。"
+    },
+    "DEBUG": {
+      "focus": "冲突复核",
+      "first_check": "对齐构建号、浏览器和复测时间，验证 C-1。"
+    },
+    "DIGITAL_TWIN": {
+      "focus": "只读视图一致性",
+      "first_check": "核对同帧中列表和视图标签的对象编号。"
+    }
+  }
+}
