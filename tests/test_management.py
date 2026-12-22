@@ -154,6 +154,11 @@ class Handoff(WorkArea):
         self.build(code=2)
         self.assertEqual(self.report("HANDOFF"), entry)
 
+    def test_placeholder_evidence_stays_unverified(self):
+        self.notes["items"][4]["evidence"] = ["待补", "TBD", "____"]
+        self.build()
+        self.assertIn("C-2 【完成声明 · 待补证】", self.report("PROJECT_STATUS"))
+
     def test_no_snapshot_and_missing_sources(self):
         self.notes["items"] = []
         self.build()
@@ -219,6 +224,11 @@ class Planning(WorkArea):
         tasks[1].update(writes=[], reads=["app"])
         self.assertEqual(self.plan(tasks[:2])["batches"], [["0", "1"]])
 
+    def test_repeated_json_cannot_erase_limits(self):
+        doc = self.tmp / "plan.json"
+        doc.write_text('{"tasks":[],"tasks":' + json.dumps(self.data["tasks"]) + "}", encoding="utf-8")
+        self.skill("parallel", "plan", doc, "--slots", "2", code=2)
+
     def test_invalid_scopes_cycles_and_unknown_dependencies(self):
         first, second = self.data["tasks"][:2]
         for value in ("proj/../data", "C:/app", "/abs", "proj/*", "proj/PRN.txt", "app/src."):
@@ -260,6 +270,7 @@ class Knowledge(WorkArea):
         body = self.now.read_text(encoding="utf-8")
         for change in (body.replace("UI-001", "not_found"),
                        body.replace("2026-06-30", "2025-05-01"),
+                       body.replace('["虚构回归报告 R42，条目 4、5"]', '["待补"]'),
                        body.replace('["虚构回归报告 R42，条目 4、5"]', "[]")):
             self.now.write_text(change, encoding="utf-8")
             self.search(code=2)

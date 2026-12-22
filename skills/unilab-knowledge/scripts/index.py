@@ -71,6 +71,9 @@ def parse(path, text):
                 and len(items) == len(set(items)), f"{path} {key} 需要不重复的字符串数组")
     require(card["tags"], f"{path} 无标签")
     require(card["state"] == "hypothesis" or card["evidence"], f"{path} 缺少证据")
+    require(all(e.casefold() not in {"待补", "待定", "无", "未知", "已验证", "tbd", "todo", "n/a", "none"}
+                and not re.fullmatch(r"[\s._\-–—…?？*＿/]+", e) for e in card["evidence"]),
+            f"{path} 证据包含占位内容")
     require(card["state"] == "confirmed" or not card["supersedes"], f"{path} 仅已确认条目可替代")
     return {**card, "path": path, "body": body}
 

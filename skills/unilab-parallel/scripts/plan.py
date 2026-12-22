@@ -13,6 +13,12 @@ def require(ok, reason):
         raise ValueError(reason)
 
 
+def unique(pairs):
+    row = dict(pairs)
+    require(len(row) == len(pairs), "计划中存在重复 JSON 字段")
+    return row
+
+
 def text(s):
     return isinstance(s, str) and s.strip() and s.isprintable()
 
@@ -39,7 +45,7 @@ def conflict(left, right):
 
 
 def validate(data):
-    require(isinstance(data, dict) and isinstance(data.get("tasks"), list) and data["tasks"],
+    require(isinstance(data, dict) and set(data) == {"tasks"} and isinstance(data.get("tasks"), list) and data["tasks"],
             "需要非空 tasks 数组")
     tasks, seen = {}, set()
     for row in data["tasks"]:
@@ -119,7 +125,7 @@ def main():
     p.add_argument("--out", type=Path, help="新文件")
     a = p.parse_args()
     try:
-        result = plan(json.loads(a.input.read_text(encoding="utf-8-sig")), a.slots)
+        result = plan(json.loads(a.input.read_text(encoding="utf-8-sig"), object_pairs_hook=unique), a.slots)
         value = md(result) if a.format == "md" else json.dumps(result, ensure_ascii=False, indent=2)
         if a.out:
             with a.out.open("x", encoding="utf-8") as out:

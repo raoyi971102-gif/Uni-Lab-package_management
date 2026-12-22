@@ -37,6 +37,12 @@ def plain(text):
     return isinstance(text, str) and bool(text) and text == text.strip() and text.isprintable()
 
 
+def evidence_value(text):
+    return text.casefold() not in {"待补", "待定", "待验证", "未知", "无", "无证据", "已验证",
+                                  "通过", "ok", "none", "n/a", "todo", "tbd"} and not re.fullmatch(
+        r"[\s._\-–—…?？*＿/]+", text)
+
+
 def clean(text):
     return re.sub(r"([\\`|*_\[\]~])", r"\\\1", html.escape(str(text), quote=False))
 
@@ -53,7 +59,7 @@ def validate(data):
     for source, row in data["sources"].items():
         ensure(plain(source), "来源名为空")
         fields(row, "date", "title", "coverage")
-        dt.date.fromisoformat(row["date"])
+        ensure(dt.date.fromisoformat(row["date"]).isoformat() == row["date"], "来源日期使用 YYYY-MM-DD")
         ensure(row["coverage"] in COVERAGE, "coverage 无效")
     roles = set()
     for name, role in data["roles"].items():
@@ -71,6 +77,7 @@ def validate(data):
         ensure(item["kind"] in KINDS, "事项类型无效")
         evidence = item.get("evidence")
         ensure(isinstance(evidence, list) and all(plain(t) for t in evidence), "evidence 应为文本数组")
+        item["evidence"] = [t for t in evidence if evidence_value(t)]
         facts[item["key"]].add((item["kind"], item["text"].strip()))
     return {key for key, values in facts.items() if len(values) > 1}
 
@@ -166,7 +173,7 @@ def repositories(old, now):
             for item in b["changes"]:
                 old_path = str(item.get("from", "")) + " → " if "from" in item else ""
                 path = (old_path + item["path"]).replace("\n", r"\n").replace("\r", r"\r")
-                lines.append(f"  - {clean(item['xy'])}  {clean(path)}")
+                lines.append(f"- {clean(item['xy'])}  {clean(path)}")
     return lines, alerts
 
 
