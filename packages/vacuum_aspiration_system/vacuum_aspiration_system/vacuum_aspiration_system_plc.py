@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="vacuum_aspiration_system_plc",
-    category=["真空吸液系统"],
+    category=["合成制备仪器与设备", "液体分配设备", "真空吸液系统"],
     description="真空吸液系统 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="真空吸液系统(PLC)",
 )
@@ -55,10 +55,14 @@ class VacuumAspirationSystemPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -91,10 +95,14 @@ class VacuumAspirationSystemPLC(OpcUaClientWithSubscription):
     def start_draw_liquid(self) -> Dict[str, Any]:
         """吸液启动：写 Start_Draw_Liquid_Trigger 触发，等待 Start_Draw_Liquid_Complete 完成后复位。"""
         logger.info("吸液启动...")
-        self.set_node_value("Start_Draw_Liquid_Trigger", True)
-        if not self._wait_until_true("Start_Draw_Liquid_Complete", description="吸液启动完成"):
-            raise ValueError("吸液启动失败：动作未完成")
-        self.set_node_value("Start_Draw_Liquid_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Draw_Liquid_Trigger", True):
+                raise ConnectionError("吸液启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Draw_Liquid_Complete", description="吸液启动完成"):
+                raise ValueError("吸液启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Draw_Liquid_Trigger", False):
+                raise ConnectionError("吸液启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Draw_Liquid_Complete", description="吸液启动完成复位"):
             raise ValueError("吸液启动失败：完成状态复位超时")
         return {"success": True, "message": "吸液启动完成"}
@@ -103,10 +111,14 @@ class VacuumAspirationSystemPLC(OpcUaClientWithSubscription):
     def start_vacuum(self) -> Dict[str, Any]:
         """真空启动：写 Start_Vacuum_Trigger 触发，等待 Start_Vacuum_Complete 完成后复位。"""
         logger.info("真空启动...")
-        self.set_node_value("Start_Vacuum_Trigger", True)
-        if not self._wait_until_true("Start_Vacuum_Complete", description="真空启动完成"):
-            raise ValueError("真空启动失败：动作未完成")
-        self.set_node_value("Start_Vacuum_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Vacuum_Trigger", True):
+                raise ConnectionError("真空启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Vacuum_Complete", description="真空启动完成"):
+                raise ValueError("真空启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Vacuum_Trigger", False):
+                raise ConnectionError("真空启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Vacuum_Complete", description="真空启动完成复位"):
             raise ValueError("真空启动失败：完成状态复位超时")
         return {"success": True, "message": "真空启动完成"}
@@ -115,10 +127,14 @@ class VacuumAspirationSystemPLC(OpcUaClientWithSubscription):
     def dispense(self) -> Dict[str, Any]:
         """排液：写 Dispense_Trigger 触发，等待 Dispense_Complete 完成后复位。"""
         logger.info("排液...")
-        self.set_node_value("Dispense_Trigger", True)
-        if not self._wait_until_true("Dispense_Complete", description="排液完成"):
-            raise ValueError("排液失败：动作未完成")
-        self.set_node_value("Dispense_Trigger", False)
+        try:
+            if not self.set_node_value("Dispense_Trigger", True):
+                raise ConnectionError("排液失败：写入触发位失败")
+            if not self._wait_until_true("Dispense_Complete", description="排液完成"):
+                raise ValueError("排液失败：动作未完成")
+        finally:
+            if not self.set_node_value("Dispense_Trigger", False):
+                raise ConnectionError("排液失败：触发位复位失败")
         if not self._wait_until_false("Dispense_Complete", description="排液完成复位"):
             raise ValueError("排液失败：完成状态复位超时")
         return {"success": True, "message": "排液完成"}
@@ -127,10 +143,14 @@ class VacuumAspirationSystemPLC(OpcUaClientWithSubscription):
     def clean(self) -> Dict[str, Any]:
         """清洗：写 Clean_Trigger 触发，等待 Clean_Complete 完成后复位。"""
         logger.info("清洗...")
-        self.set_node_value("Clean_Trigger", True)
-        if not self._wait_until_true("Clean_Complete", description="清洗完成"):
-            raise ValueError("清洗失败：动作未完成")
-        self.set_node_value("Clean_Trigger", False)
+        try:
+            if not self.set_node_value("Clean_Trigger", True):
+                raise ConnectionError("清洗失败：写入触发位失败")
+            if not self._wait_until_true("Clean_Complete", description="清洗完成"):
+                raise ValueError("清洗失败：动作未完成")
+        finally:
+            if not self.set_node_value("Clean_Trigger", False):
+                raise ConnectionError("清洗失败：触发位复位失败")
         if not self._wait_until_false("Clean_Complete", description="清洗完成复位"):
             raise ValueError("清洗失败：完成状态复位超时")
         return {"success": True, "message": "清洗完成"}

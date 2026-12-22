@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="vibratory_solid_feeder_plc",
-    category=["振动固体加料模块"],
+    category=["合成制备仪器与设备", "固体分配设备", "振动固体加料模块"],
     description="振动固体加料模块 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="振动固体加料模块(PLC)",
 )
@@ -55,10 +55,14 @@ class VibratorySolidFeederPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -97,10 +101,14 @@ class VibratorySolidFeederPLC(OpcUaClientWithSubscription):
     def feed(self) -> Dict[str, Any]:
         """加料：写 Feed_Trigger 触发，等待 Feed_Complete 完成后复位。"""
         logger.info("加料...")
-        self.set_node_value("Feed_Trigger", True)
-        if not self._wait_until_true("Feed_Complete", description="加料完成"):
-            raise ValueError("加料失败：动作未完成")
-        self.set_node_value("Feed_Trigger", False)
+        try:
+            if not self.set_node_value("Feed_Trigger", True):
+                raise ConnectionError("加料失败：写入触发位失败")
+            if not self._wait_until_true("Feed_Complete", description="加料完成"):
+                raise ValueError("加料失败：动作未完成")
+        finally:
+            if not self.set_node_value("Feed_Trigger", False):
+                raise ConnectionError("加料失败：触发位复位失败")
         if not self._wait_until_false("Feed_Complete", description="加料完成复位"):
             raise ValueError("加料失败：完成状态复位超时")
         return {"success": True, "message": "加料完成"}
@@ -109,10 +117,14 @@ class VibratorySolidFeederPLC(OpcUaClientWithSubscription):
     def clear_clog(self) -> Dict[str, Any]:
         """清堵：写 Clear_Clog_Trigger 触发，等待 Clear_Clog_Complete 完成后复位。"""
         logger.info("清堵...")
-        self.set_node_value("Clear_Clog_Trigger", True)
-        if not self._wait_until_true("Clear_Clog_Complete", description="清堵完成"):
-            raise ValueError("清堵失败：动作未完成")
-        self.set_node_value("Clear_Clog_Trigger", False)
+        try:
+            if not self.set_node_value("Clear_Clog_Trigger", True):
+                raise ConnectionError("清堵失败：写入触发位失败")
+            if not self._wait_until_true("Clear_Clog_Complete", description="清堵完成"):
+                raise ValueError("清堵失败：动作未完成")
+        finally:
+            if not self.set_node_value("Clear_Clog_Trigger", False):
+                raise ConnectionError("清堵失败：触发位复位失败")
         if not self._wait_until_false("Clear_Clog_Complete", description="清堵完成复位"):
             raise ValueError("清堵失败：完成状态复位超时")
         return {"success": True, "message": "清堵完成"}

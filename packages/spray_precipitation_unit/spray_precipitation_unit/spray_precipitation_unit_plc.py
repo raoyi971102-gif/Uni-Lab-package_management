@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="spray_precipitation_unit_plc",
-    category=["喷雾沉淀装置"],
+    category=["样品处理仪器与设备", "分离设备", "喷雾沉淀装置"],
     description="喷雾沉淀装置 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="喷雾沉淀装置(PLC)",
 )
@@ -55,10 +55,14 @@ class SprayPrecipitationUnitPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -73,10 +77,14 @@ class SprayPrecipitationUnitPLC(OpcUaClientWithSubscription):
     def precipitate(self) -> Dict[str, Any]:
         """沉淀：写 Precipitate_Trigger 触发，等待 Precipitate_Complete 完成后复位。"""
         logger.info("沉淀...")
-        self.set_node_value("Precipitate_Trigger", True)
-        if not self._wait_until_true("Precipitate_Complete", description="沉淀完成"):
-            raise ValueError("沉淀失败：动作未完成")
-        self.set_node_value("Precipitate_Trigger", False)
+        try:
+            if not self.set_node_value("Precipitate_Trigger", True):
+                raise ConnectionError("沉淀失败：写入触发位失败")
+            if not self._wait_until_true("Precipitate_Complete", description="沉淀完成"):
+                raise ValueError("沉淀失败：动作未完成")
+        finally:
+            if not self.set_node_value("Precipitate_Trigger", False):
+                raise ConnectionError("沉淀失败：触发位复位失败")
         if not self._wait_until_false("Precipitate_Complete", description="沉淀完成复位"):
             raise ValueError("沉淀失败：完成状态复位超时")
         return {"success": True, "message": "沉淀完成"}
@@ -85,10 +93,14 @@ class SprayPrecipitationUnitPLC(OpcUaClientWithSubscription):
     def spray(self) -> Dict[str, Any]:
         """喷雾：写 Spray_Trigger 触发，等待 Spray_Complete 完成后复位。"""
         logger.info("喷雾...")
-        self.set_node_value("Spray_Trigger", True)
-        if not self._wait_until_true("Spray_Complete", description="喷雾完成"):
-            raise ValueError("喷雾失败：动作未完成")
-        self.set_node_value("Spray_Trigger", False)
+        try:
+            if not self.set_node_value("Spray_Trigger", True):
+                raise ConnectionError("喷雾失败：写入触发位失败")
+            if not self._wait_until_true("Spray_Complete", description="喷雾完成"):
+                raise ValueError("喷雾失败：动作未完成")
+        finally:
+            if not self.set_node_value("Spray_Trigger", False):
+                raise ConnectionError("喷雾失败：触发位复位失败")
         if not self._wait_until_false("Spray_Complete", description="喷雾完成复位"):
             raise ValueError("喷雾失败：完成状态复位超时")
         return {"success": True, "message": "喷雾完成"}

@@ -4,7 +4,7 @@
 定义「自动滴定仪」这一设备大类的标准动作(action)与状态属性(property)。
 同一大类下不同品牌的设备都应实现这套统一接口，使一套工作流可跨品牌控制整类设备。
 
-注意: 本文件只定义标准接口, 方法体为 pass(占位)。真实实现由各品牌驱动继承/对接。
+注意: 本文件只定义标准接口, 未实现动作会抛出 NotImplementedError。真实实现由各品牌驱动继承/对接。
 来源: 电气通讯协议标准化 device_action_spec.json
 """
 
@@ -15,7 +15,7 @@ from unilabos.registry.decorators import device, action, topic_config
 
 @device(
     id="auto_titrator",
-    category=["自动滴定仪"],
+    category=["合成制备仪器与设备", "液体分配设备", "自动滴定仪"],
     description="自动滴定仪标准接口：同一大类跨品牌统一的动作与参数。",
     display_name="自动滴定仪",
 )
@@ -36,7 +36,7 @@ class AutoTitrator:
     @action(description="初始化")
     def initialize(self) -> Dict[str, Any]:
         """初始化。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置运行模式")
     def set_mode(self, mode: str = "") -> Dict[str, Any]:
@@ -46,7 +46,7 @@ class AutoTitrator:
         Args:
             mode[运行模式]: 目标运行模式（具体取值由设备型号定义）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置滴定终点")
     def set_titration_endpoint(self, titration_endpoint: int = 0) -> Dict[str, Any]:
@@ -56,7 +56,7 @@ class AutoTitrator:
         Args:
             titration_endpoint[滴定终点]: 目标滴定终点（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置搅拌速度")
     def set_stir_speed(self, stir_speed: float = 0.0) -> Dict[str, Any]:
@@ -66,7 +66,7 @@ class AutoTitrator:
         Args:
             stir_speed[搅拌速度]: 目标搅拌速度（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置滴定液体积")
     def set_titrant_volume(self, titrant_volume: float = 0.0) -> Dict[str, Any]:
@@ -76,27 +76,27 @@ class AutoTitrator:
         Args:
             titrant_volume[滴定液体积]: 目标滴定液体积（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="滴定启动")
     def start_titration(self) -> Dict[str, Any]:
         """滴定启动。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="加液启动")
     def start_add_liquid(self) -> Dict[str, Any]:
         """加液启动。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="搅拌启动")
     def start_stirring(self) -> Dict[str, Any]:
         """搅拌启动。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="清洗")
     def clean(self) -> Dict[str, Any]:
         """清洗。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @property
     @topic_config()

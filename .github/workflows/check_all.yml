@@ -7,6 +7,16 @@ on:
     branches: [main, master]
 
 jobs:
+  regression:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.11'
+      - run: python -m pip install -e '.[dev]'
+      - run: python -m pytest -q tests
+
   check:
     runs-on: ubuntu-latest
     steps:
@@ -28,9 +38,13 @@ jobs:
       - name: Validate every package
         shell: bash -el {0}
         run: |
-          set -e
+          set -eo pipefail
+          export PYTHONPATH="$PWD${PYTHONPATH:+:$PYTHONPATH}"
           for d in packages/*/ ; do
             name=$(basename "$d")
             echo "==== $name ===="
-            ( cd "$d" && unilab --check_mode --devices "./$name" --external_devices_only )
+            ( cd "$d" && unilab --check_mode --devices "./$name" --external_devices_only ) 2>&1 | tee "$RUNNER_TEMP/registry.log"
+            if grep -Eq '验证完成: .* [1-9][0-9]* 个错误|_DeadlockError|ModuleNotFoundError' "$RUNNER_TEMP/registry.log"; then
+              exit 1
+            fi
           done

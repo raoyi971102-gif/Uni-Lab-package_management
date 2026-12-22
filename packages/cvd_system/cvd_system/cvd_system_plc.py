@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="cvd_system_plc",
-    category=["化学气相沉积设备"],
+    category=["器件制备设备", "蒸镀与表面沉积设备", "化学气相沉积设备"],
     description="化学气相沉积设备 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="化学气相沉积设备(PLC)",
 )
@@ -55,10 +55,14 @@ class CvdSystemPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -97,10 +101,14 @@ class CvdSystemPLC(OpcUaClientWithSubscription):
     def start_deposition(self) -> Dict[str, Any]:
         """沉积启动：写 Start_Deposition_Trigger 触发，等待 Start_Deposition_Complete 完成后复位。"""
         logger.info("沉积启动...")
-        self.set_node_value("Start_Deposition_Trigger", True)
-        if not self._wait_until_true("Start_Deposition_Complete", description="沉积启动完成"):
-            raise ValueError("沉积启动失败：动作未完成")
-        self.set_node_value("Start_Deposition_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Deposition_Trigger", True):
+                raise ConnectionError("沉积启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Deposition_Complete", description="沉积启动完成"):
+                raise ValueError("沉积启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Deposition_Trigger", False):
+                raise ConnectionError("沉积启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Deposition_Complete", description="沉积启动完成复位"):
             raise ValueError("沉积启动失败：完成状态复位超时")
         return {"success": True, "message": "沉积启动完成"}
@@ -109,10 +117,14 @@ class CvdSystemPLC(OpcUaClientWithSubscription):
     def evacuate(self) -> Dict[str, Any]:
         """抽真空：写 Evacuate_Trigger 触发，等待 Evacuate_Complete 完成后复位。"""
         logger.info("抽真空...")
-        self.set_node_value("Evacuate_Trigger", True)
-        if not self._wait_until_true("Evacuate_Complete", description="抽真空完成"):
-            raise ValueError("抽真空失败：动作未完成")
-        self.set_node_value("Evacuate_Trigger", False)
+        try:
+            if not self.set_node_value("Evacuate_Trigger", True):
+                raise ConnectionError("抽真空失败：写入触发位失败")
+            if not self._wait_until_true("Evacuate_Complete", description="抽真空完成"):
+                raise ValueError("抽真空失败：动作未完成")
+        finally:
+            if not self.set_node_value("Evacuate_Trigger", False):
+                raise ConnectionError("抽真空失败：触发位复位失败")
         if not self._wait_until_false("Evacuate_Complete", description="抽真空完成复位"):
             raise ValueError("抽真空失败：完成状态复位超时")
         return {"success": True, "message": "抽真空完成"}
@@ -121,10 +133,14 @@ class CvdSystemPLC(OpcUaClientWithSubscription):
     def switch_gas(self) -> Dict[str, Any]:
         """气体切换：写 Switch_Gas_Trigger 触发，等待 Switch_Gas_Complete 完成后复位。"""
         logger.info("气体切换...")
-        self.set_node_value("Switch_Gas_Trigger", True)
-        if not self._wait_until_true("Switch_Gas_Complete", description="气体切换完成"):
-            raise ValueError("气体切换失败：动作未完成")
-        self.set_node_value("Switch_Gas_Trigger", False)
+        try:
+            if not self.set_node_value("Switch_Gas_Trigger", True):
+                raise ConnectionError("气体切换失败：写入触发位失败")
+            if not self._wait_until_true("Switch_Gas_Complete", description="气体切换完成"):
+                raise ValueError("气体切换失败：动作未完成")
+        finally:
+            if not self.set_node_value("Switch_Gas_Trigger", False):
+                raise ConnectionError("气体切换失败：触发位复位失败")
         if not self._wait_until_false("Switch_Gas_Complete", description="气体切换完成复位"):
             raise ValueError("气体切换失败：完成状态复位超时")
         return {"success": True, "message": "气体切换完成"}
@@ -133,10 +149,14 @@ class CvdSystemPLC(OpcUaClientWithSubscription):
     def cool_down(self) -> Dict[str, Any]:
         """降温：写 Cool_Down_Trigger 触发，等待 Cool_Down_Complete 完成后复位。"""
         logger.info("降温...")
-        self.set_node_value("Cool_Down_Trigger", True)
-        if not self._wait_until_true("Cool_Down_Complete", description="降温完成"):
-            raise ValueError("降温失败：动作未完成")
-        self.set_node_value("Cool_Down_Trigger", False)
+        try:
+            if not self.set_node_value("Cool_Down_Trigger", True):
+                raise ConnectionError("降温失败：写入触发位失败")
+            if not self._wait_until_true("Cool_Down_Complete", description="降温完成"):
+                raise ValueError("降温失败：动作未完成")
+        finally:
+            if not self.set_node_value("Cool_Down_Trigger", False):
+                raise ConnectionError("降温失败：触发位复位失败")
         if not self._wait_until_false("Cool_Down_Complete", description="降温完成复位"):
             raise ValueError("降温失败：完成状态复位超时")
         return {"success": True, "message": "降温完成"}
@@ -145,10 +165,14 @@ class CvdSystemPLC(OpcUaClientWithSubscription):
     def open_chamber_door(self) -> Dict[str, Any]:
         """腔室开门：写 Open_Chamber_Door_Trigger 触发，等待 Open_Chamber_Door_Complete 完成后复位。"""
         logger.info("腔室开门...")
-        self.set_node_value("Open_Chamber_Door_Trigger", True)
-        if not self._wait_until_true("Open_Chamber_Door_Complete", description="腔室开门完成"):
-            raise ValueError("腔室开门失败：动作未完成")
-        self.set_node_value("Open_Chamber_Door_Trigger", False)
+        try:
+            if not self.set_node_value("Open_Chamber_Door_Trigger", True):
+                raise ConnectionError("腔室开门失败：写入触发位失败")
+            if not self._wait_until_true("Open_Chamber_Door_Complete", description="腔室开门完成"):
+                raise ValueError("腔室开门失败：动作未完成")
+        finally:
+            if not self.set_node_value("Open_Chamber_Door_Trigger", False):
+                raise ConnectionError("腔室开门失败：触发位复位失败")
         if not self._wait_until_false("Open_Chamber_Door_Complete", description="腔室开门完成复位"):
             raise ValueError("腔室开门失败：完成状态复位超时")
         return {"success": True, "message": "腔室开门完成"}

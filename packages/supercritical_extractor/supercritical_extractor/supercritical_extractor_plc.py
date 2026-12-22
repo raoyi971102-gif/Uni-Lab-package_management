@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="supercritical_extractor_plc",
-    category=["超临界萃取设备"],
+    category=["样品处理仪器与设备", "提取设备", "超临界萃取设备"],
     description="超临界萃取设备 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="超临界萃取设备(PLC)",
 )
@@ -55,10 +55,14 @@ class SupercriticalExtractorPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -103,10 +107,14 @@ class SupercriticalExtractorPLC(OpcUaClientWithSubscription):
     def run(self) -> Dict[str, Any]:
         """运行：写 Run_Trigger 触发，等待 Run_Complete 完成后复位。"""
         logger.info("运行...")
-        self.set_node_value("Run_Trigger", True)
-        if not self._wait_until_true("Run_Complete", description="运行完成"):
-            raise ValueError("运行失败：动作未完成")
-        self.set_node_value("Run_Trigger", False)
+        try:
+            if not self.set_node_value("Run_Trigger", True):
+                raise ConnectionError("运行失败：写入触发位失败")
+            if not self._wait_until_true("Run_Complete", description="运行完成"):
+                raise ValueError("运行失败：动作未完成")
+        finally:
+            if not self.set_node_value("Run_Trigger", False):
+                raise ConnectionError("运行失败：触发位复位失败")
         if not self._wait_until_false("Run_Complete", description="运行完成复位"):
             raise ValueError("运行失败：完成状态复位超时")
         return {"success": True, "message": "运行完成"}
@@ -115,10 +123,14 @@ class SupercriticalExtractorPLC(OpcUaClientWithSubscription):
     def stop(self) -> Dict[str, Any]:
         """停止：写 Stop_Trigger 触发，等待 Stop_Complete 完成后复位。"""
         logger.info("停止...")
-        self.set_node_value("Stop_Trigger", True)
-        if not self._wait_until_true("Stop_Complete", description="停止完成"):
-            raise ValueError("停止失败：动作未完成")
-        self.set_node_value("Stop_Trigger", False)
+        try:
+            if not self.set_node_value("Stop_Trigger", True):
+                raise ConnectionError("停止失败：写入触发位失败")
+            if not self._wait_until_true("Stop_Complete", description="停止完成"):
+                raise ValueError("停止失败：动作未完成")
+        finally:
+            if not self.set_node_value("Stop_Trigger", False):
+                raise ConnectionError("停止失败：触发位复位失败")
         if not self._wait_until_false("Stop_Complete", description="停止完成复位"):
             raise ValueError("停止失败：完成状态复位超时")
         return {"success": True, "message": "停止完成"}
@@ -127,10 +139,14 @@ class SupercriticalExtractorPLC(OpcUaClientWithSubscription):
     def reset(self) -> Dict[str, Any]:
         """复位：写 Reset_Trigger 触发，等待 Reset_Complete 完成后复位。"""
         logger.info("复位...")
-        self.set_node_value("Reset_Trigger", True)
-        if not self._wait_until_true("Reset_Complete", description="复位完成"):
-            raise ValueError("复位失败：动作未完成")
-        self.set_node_value("Reset_Trigger", False)
+        try:
+            if not self.set_node_value("Reset_Trigger", True):
+                raise ConnectionError("复位失败：写入触发位失败")
+            if not self._wait_until_true("Reset_Complete", description="复位完成"):
+                raise ValueError("复位失败：动作未完成")
+        finally:
+            if not self.set_node_value("Reset_Trigger", False):
+                raise ConnectionError("复位失败：触发位复位失败")
         if not self._wait_until_false("Reset_Complete", description="复位完成复位"):
             raise ValueError("复位失败：完成状态复位超时")
         return {"success": True, "message": "复位完成"}

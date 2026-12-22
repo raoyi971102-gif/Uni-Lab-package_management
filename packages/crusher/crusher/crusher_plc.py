@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="crusher_plc",
-    category=["粉碎机"],
+    category=["样品处理仪器与设备", "粉碎设备", "粉碎机"],
     description="粉碎机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="粉碎机(PLC)",
 )
@@ -55,10 +55,14 @@ class CrusherPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,10 +83,14 @@ class CrusherPLC(OpcUaClientWithSubscription):
     def crush(self) -> Dict[str, Any]:
         """粉碎：写 Crush_Trigger 触发，等待 Crush_Complete 完成后复位。"""
         logger.info("粉碎...")
-        self.set_node_value("Crush_Trigger", True)
-        if not self._wait_until_true("Crush_Complete", description="粉碎完成"):
-            raise ValueError("粉碎失败：动作未完成")
-        self.set_node_value("Crush_Trigger", False)
+        try:
+            if not self.set_node_value("Crush_Trigger", True):
+                raise ConnectionError("粉碎失败：写入触发位失败")
+            if not self._wait_until_true("Crush_Complete", description="粉碎完成"):
+                raise ValueError("粉碎失败：动作未完成")
+        finally:
+            if not self.set_node_value("Crush_Trigger", False):
+                raise ConnectionError("粉碎失败：触发位复位失败")
         if not self._wait_until_false("Crush_Complete", description="粉碎完成复位"):
             raise ValueError("粉碎失败：完成状态复位超时")
         return {"success": True, "message": "粉碎完成"}
@@ -91,10 +99,14 @@ class CrusherPLC(OpcUaClientWithSubscription):
     def clear_material(self) -> Dict[str, Any]:
         """清料：写 Clear_Material_Trigger 触发，等待 Clear_Material_Complete 完成后复位。"""
         logger.info("清料...")
-        self.set_node_value("Clear_Material_Trigger", True)
-        if not self._wait_until_true("Clear_Material_Complete", description="清料完成"):
-            raise ValueError("清料失败：动作未完成")
-        self.set_node_value("Clear_Material_Trigger", False)
+        try:
+            if not self.set_node_value("Clear_Material_Trigger", True):
+                raise ConnectionError("清料失败：写入触发位失败")
+            if not self._wait_until_true("Clear_Material_Complete", description="清料完成"):
+                raise ValueError("清料失败：动作未完成")
+        finally:
+            if not self.set_node_value("Clear_Material_Trigger", False):
+                raise ConnectionError("清料失败：触发位复位失败")
         if not self._wait_until_false("Clear_Material_Complete", description="清料完成复位"):
             raise ValueError("清料失败：完成状态复位超时")
         return {"success": True, "message": "清料完成"}

@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="charging_reaction_station_plc",
-    category=["投料反应站"],
+    category=["合成制备仪器与设备", "液体分配设备", "投料反应站"],
     description="投料反应站 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="投料反应站(PLC)",
 )
@@ -55,10 +55,14 @@ class ChargingReactionStationPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -91,10 +95,14 @@ class ChargingReactionStationPLC(OpcUaClientWithSubscription):
     def start_charging(self) -> Dict[str, Any]:
         """投料启动：写 Start_Charging_Trigger 触发，等待 Start_Charging_Complete 完成后复位。"""
         logger.info("投料启动...")
-        self.set_node_value("Start_Charging_Trigger", True)
-        if not self._wait_until_true("Start_Charging_Complete", description="投料启动完成"):
-            raise ValueError("投料启动失败：动作未完成")
-        self.set_node_value("Start_Charging_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Charging_Trigger", True):
+                raise ConnectionError("投料启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Charging_Complete", description="投料启动完成"):
+                raise ValueError("投料启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Charging_Trigger", False):
+                raise ConnectionError("投料启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Charging_Complete", description="投料启动完成复位"):
             raise ValueError("投料启动失败：完成状态复位超时")
         return {"success": True, "message": "投料启动完成"}
@@ -103,10 +111,14 @@ class ChargingReactionStationPLC(OpcUaClientWithSubscription):
     def start_reaction(self) -> Dict[str, Any]:
         """反应启动：写 Start_Reaction_Trigger 触发，等待 Start_Reaction_Complete 完成后复位。"""
         logger.info("反应启动...")
-        self.set_node_value("Start_Reaction_Trigger", True)
-        if not self._wait_until_true("Start_Reaction_Complete", description="反应启动完成"):
-            raise ValueError("反应启动失败：动作未完成")
-        self.set_node_value("Start_Reaction_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Reaction_Trigger", True):
+                raise ConnectionError("反应启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Reaction_Complete", description="反应启动完成"):
+                raise ValueError("反应启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Reaction_Trigger", False):
+                raise ConnectionError("反应启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Reaction_Complete", description="反应启动完成复位"):
             raise ValueError("反应启动失败：完成状态复位超时")
         return {"success": True, "message": "反应启动完成"}
@@ -115,10 +127,14 @@ class ChargingReactionStationPLC(OpcUaClientWithSubscription):
     def start_stirring(self) -> Dict[str, Any]:
         """搅拌启动：写 Start_Stirring_Trigger 触发，等待 Start_Stirring_Complete 完成后复位。"""
         logger.info("搅拌启动...")
-        self.set_node_value("Start_Stirring_Trigger", True)
-        if not self._wait_until_true("Start_Stirring_Complete", description="搅拌启动完成"):
-            raise ValueError("搅拌启动失败：动作未完成")
-        self.set_node_value("Start_Stirring_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Stirring_Trigger", True):
+                raise ConnectionError("搅拌启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Stirring_Complete", description="搅拌启动完成"):
+                raise ValueError("搅拌启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Stirring_Trigger", False):
+                raise ConnectionError("搅拌启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Stirring_Complete", description="搅拌启动完成复位"):
             raise ValueError("搅拌启动失败：完成状态复位超时")
         return {"success": True, "message": "搅拌启动完成"}
@@ -127,10 +143,14 @@ class ChargingReactionStationPLC(OpcUaClientWithSubscription):
     def start_temp_control(self) -> Dict[str, Any]:
         """温控启动：写 Start_Temp_Control_Trigger 触发，等待 Start_Temp_Control_Complete 完成后复位。"""
         logger.info("温控启动...")
-        self.set_node_value("Start_Temp_Control_Trigger", True)
-        if not self._wait_until_true("Start_Temp_Control_Complete", description="温控启动完成"):
-            raise ValueError("温控启动失败：动作未完成")
-        self.set_node_value("Start_Temp_Control_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Temp_Control_Trigger", True):
+                raise ConnectionError("温控启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Temp_Control_Complete", description="温控启动完成"):
+                raise ValueError("温控启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Temp_Control_Trigger", False):
+                raise ConnectionError("温控启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Temp_Control_Complete", description="温控启动完成复位"):
             raise ValueError("温控启动失败：完成状态复位超时")
         return {"success": True, "message": "温控启动完成"}

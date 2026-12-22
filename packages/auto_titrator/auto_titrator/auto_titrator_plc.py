@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="auto_titrator_plc",
-    category=["自动滴定仪"],
+    category=["合成制备仪器与设备", "液体分配设备", "自动滴定仪"],
     description="自动滴定仪 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="自动滴定仪(PLC)",
 )
@@ -55,10 +55,14 @@ class AutoTitratorPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -91,10 +95,14 @@ class AutoTitratorPLC(OpcUaClientWithSubscription):
     def start_titration(self) -> Dict[str, Any]:
         """滴定启动：写 Start_Titration_Trigger 触发，等待 Start_Titration_Complete 完成后复位。"""
         logger.info("滴定启动...")
-        self.set_node_value("Start_Titration_Trigger", True)
-        if not self._wait_until_true("Start_Titration_Complete", description="滴定启动完成"):
-            raise ValueError("滴定启动失败：动作未完成")
-        self.set_node_value("Start_Titration_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Titration_Trigger", True):
+                raise ConnectionError("滴定启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Titration_Complete", description="滴定启动完成"):
+                raise ValueError("滴定启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Titration_Trigger", False):
+                raise ConnectionError("滴定启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Titration_Complete", description="滴定启动完成复位"):
             raise ValueError("滴定启动失败：完成状态复位超时")
         return {"success": True, "message": "滴定启动完成"}
@@ -103,10 +111,14 @@ class AutoTitratorPLC(OpcUaClientWithSubscription):
     def start_add_liquid(self) -> Dict[str, Any]:
         """加液启动：写 Start_Add_Liquid_Trigger 触发，等待 Start_Add_Liquid_Complete 完成后复位。"""
         logger.info("加液启动...")
-        self.set_node_value("Start_Add_Liquid_Trigger", True)
-        if not self._wait_until_true("Start_Add_Liquid_Complete", description="加液启动完成"):
-            raise ValueError("加液启动失败：动作未完成")
-        self.set_node_value("Start_Add_Liquid_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Add_Liquid_Trigger", True):
+                raise ConnectionError("加液启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Add_Liquid_Complete", description="加液启动完成"):
+                raise ValueError("加液启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Add_Liquid_Trigger", False):
+                raise ConnectionError("加液启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Add_Liquid_Complete", description="加液启动完成复位"):
             raise ValueError("加液启动失败：完成状态复位超时")
         return {"success": True, "message": "加液启动完成"}
@@ -115,10 +127,14 @@ class AutoTitratorPLC(OpcUaClientWithSubscription):
     def start_stirring(self) -> Dict[str, Any]:
         """搅拌启动：写 Start_Stirring_Trigger 触发，等待 Start_Stirring_Complete 完成后复位。"""
         logger.info("搅拌启动...")
-        self.set_node_value("Start_Stirring_Trigger", True)
-        if not self._wait_until_true("Start_Stirring_Complete", description="搅拌启动完成"):
-            raise ValueError("搅拌启动失败：动作未完成")
-        self.set_node_value("Start_Stirring_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Stirring_Trigger", True):
+                raise ConnectionError("搅拌启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Stirring_Complete", description="搅拌启动完成"):
+                raise ValueError("搅拌启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Stirring_Trigger", False):
+                raise ConnectionError("搅拌启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Stirring_Complete", description="搅拌启动完成复位"):
             raise ValueError("搅拌启动失败：完成状态复位超时")
         return {"success": True, "message": "搅拌启动完成"}
@@ -127,10 +143,14 @@ class AutoTitratorPLC(OpcUaClientWithSubscription):
     def clean(self) -> Dict[str, Any]:
         """清洗：写 Clean_Trigger 触发，等待 Clean_Complete 完成后复位。"""
         logger.info("清洗...")
-        self.set_node_value("Clean_Trigger", True)
-        if not self._wait_until_true("Clean_Complete", description="清洗完成"):
-            raise ValueError("清洗失败：动作未完成")
-        self.set_node_value("Clean_Trigger", False)
+        try:
+            if not self.set_node_value("Clean_Trigger", True):
+                raise ConnectionError("清洗失败：写入触发位失败")
+            if not self._wait_until_true("Clean_Complete", description="清洗完成"):
+                raise ValueError("清洗失败：动作未完成")
+        finally:
+            if not self.set_node_value("Clean_Trigger", False):
+                raise ConnectionError("清洗失败：触发位复位失败")
         if not self._wait_until_false("Clean_Complete", description="清洗完成复位"):
             raise ValueError("清洗失败：完成状态复位超时")
         return {"success": True, "message": "清洗完成"}

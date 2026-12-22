@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="electrochemical_reactor_plc",
-    category=["电化学反应器"],
+    category=["合成制备仪器与设备", "反应器", "电化学反应器"],
     description="电化学反应器 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="电化学反应器(PLC)",
 )
@@ -55,10 +55,14 @@ class ElectrochemicalReactorPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,10 +83,14 @@ class ElectrochemicalReactorPLC(OpcUaClientWithSubscription):
     def reverse_polarity(self) -> Dict[str, Any]:
         """极性反转：写 Reverse_Polarity_Trigger 触发，等待 Reverse_Polarity_Complete 完成后复位。"""
         logger.info("极性反转...")
-        self.set_node_value("Reverse_Polarity_Trigger", True)
-        if not self._wait_until_true("Reverse_Polarity_Complete", description="极性反转完成"):
-            raise ValueError("极性反转失败：动作未完成")
-        self.set_node_value("Reverse_Polarity_Trigger", False)
+        try:
+            if not self.set_node_value("Reverse_Polarity_Trigger", True):
+                raise ConnectionError("极性反转失败：写入触发位失败")
+            if not self._wait_until_true("Reverse_Polarity_Complete", description="极性反转完成"):
+                raise ValueError("极性反转失败：动作未完成")
+        finally:
+            if not self.set_node_value("Reverse_Polarity_Trigger", False):
+                raise ConnectionError("极性反转失败：触发位复位失败")
         if not self._wait_until_false("Reverse_Polarity_Complete", description="极性反转完成复位"):
             raise ValueError("极性反转失败：完成状态复位超时")
         return {"success": True, "message": "极性反转完成"}
@@ -91,10 +99,14 @@ class ElectrochemicalReactorPLC(OpcUaClientWithSubscription):
     def power_on(self) -> Dict[str, Any]:
         """通电：写 Power_On_Trigger 触发，等待 Power_On_Complete 完成后复位。"""
         logger.info("通电...")
-        self.set_node_value("Power_On_Trigger", True)
-        if not self._wait_until_true("Power_On_Complete", description="通电完成"):
-            raise ValueError("通电失败：动作未完成")
-        self.set_node_value("Power_On_Trigger", False)
+        try:
+            if not self.set_node_value("Power_On_Trigger", True):
+                raise ConnectionError("通电失败：写入触发位失败")
+            if not self._wait_until_true("Power_On_Complete", description="通电完成"):
+                raise ValueError("通电失败：动作未完成")
+        finally:
+            if not self.set_node_value("Power_On_Trigger", False):
+                raise ConnectionError("通电失败：触发位复位失败")
         if not self._wait_until_false("Power_On_Complete", description="通电完成复位"):
             raise ValueError("通电失败：完成状态复位超时")
         return {"success": True, "message": "通电完成"}

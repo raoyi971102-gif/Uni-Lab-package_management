@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="gel_chromatography_cleanup_system_plc",
-    category=["凝胶色谱净化系统"],
+    category=["样品处理仪器与设备", "纯化设备", "凝胶色谱净化系统"],
     description="凝胶色谱净化系统 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="凝胶色谱净化系统(PLC)",
 )
@@ -55,10 +55,14 @@ class GelChromatographyCleanupSystemPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -73,10 +77,14 @@ class GelChromatographyCleanupSystemPLC(OpcUaClientWithSubscription):
     def chromatography_cleanup(self) -> Dict[str, Any]:
         """色谱净化：写 Chromatography_Cleanup_Trigger 触发，等待 Chromatography_Cleanup_Complete 完成后复位。"""
         logger.info("色谱净化...")
-        self.set_node_value("Chromatography_Cleanup_Trigger", True)
-        if not self._wait_until_true("Chromatography_Cleanup_Complete", description="色谱净化完成"):
-            raise ValueError("色谱净化失败：动作未完成")
-        self.set_node_value("Chromatography_Cleanup_Trigger", False)
+        try:
+            if not self.set_node_value("Chromatography_Cleanup_Trigger", True):
+                raise ConnectionError("色谱净化失败：写入触发位失败")
+            if not self._wait_until_true("Chromatography_Cleanup_Complete", description="色谱净化完成"):
+                raise ValueError("色谱净化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Chromatography_Cleanup_Trigger", False):
+                raise ConnectionError("色谱净化失败：触发位复位失败")
         if not self._wait_until_false("Chromatography_Cleanup_Complete", description="色谱净化完成复位"):
             raise ValueError("色谱净化失败：完成状态复位超时")
         return {"success": True, "message": "色谱净化完成"}
@@ -85,10 +93,14 @@ class GelChromatographyCleanupSystemPLC(OpcUaClientWithSubscription):
     def elute(self) -> Dict[str, Any]:
         """洗脱：写 Elute_Trigger 触发，等待 Elute_Complete 完成后复位。"""
         logger.info("洗脱...")
-        self.set_node_value("Elute_Trigger", True)
-        if not self._wait_until_true("Elute_Complete", description="洗脱完成"):
-            raise ValueError("洗脱失败：动作未完成")
-        self.set_node_value("Elute_Trigger", False)
+        try:
+            if not self.set_node_value("Elute_Trigger", True):
+                raise ConnectionError("洗脱失败：写入触发位失败")
+            if not self._wait_until_true("Elute_Complete", description="洗脱完成"):
+                raise ValueError("洗脱失败：动作未完成")
+        finally:
+            if not self.set_node_value("Elute_Trigger", False):
+                raise ConnectionError("洗脱失败：触发位复位失败")
         if not self._wait_until_false("Elute_Complete", description="洗脱完成复位"):
             raise ValueError("洗脱失败：完成状态复位超时")
         return {"success": True, "message": "洗脱完成"}

@@ -2,7 +2,7 @@
 
 每个设备**大类**一个**独立设备包**（标准 [LabDeviceTemplate](https://github.com/Xuwznln/LabDeviceTemplate) 结构）。
 每个包都可单独 fork / `pip install -e .` / 上报，预先定义好该大类统一的动作(`@action`)与状态属性(`@property`)，
-方法体为 `pass`（占位）。同一大类下不同品牌的设备继承对应包即可让**一套工作流跨品牌控制整类设备**。
+未实现的方法体会抛出 `NotImplementedError`，避免占位动作误报成功。同一大类下不同品牌的设备继承对应包即可让**一套工作流跨品牌控制整类设备**。
 
 设备接入、业务开发、离线测试与工程交付的操作指南和检查工具见 [UniLab 工程 Skills](skills/README.md)。
 
@@ -155,6 +155,38 @@
 ```bash
 cd packages/<en_id>
 unilab --check_mode --devices ./<en_id> --external_devices_only
+```
+
+## 选择模块生成设备包
+
+仓库根目录提供 `unilab-package-builder`，可从当前标准模块目录中选择设备并生成独立的
+Uni-Lab-OS 外部设备包。默认生成标准接口模板，也可以选择 OPC UA 真实驱动模式：
+
+```bash
+python -m unilab_package_builder list --category '合成制备仪器与设备 > 反应器'
+python -m unilab_package_builder validate --config ./package_builder.example.json
+python -m unilab_package_builder init --config ./package_builder.example.json --out ./my-lab-devices
+python -m unilab_package_builder init --package-name my_lab_devices --module reactor_kettle --out ./my-lab-devices
+python -m unilab_package_builder init --package-name my_lab_devices --module reactor_kettle --driver-mode opcua --out ./my-lab-devices
+python -m unilab_package_builder ui
+```
+
+配置中的 `driver_mode` 可取 `template` 或 `opcua`。UI 中的 `生成并下载设备包` 会直接执行 `init` 生成 OS 设备包；选择
+`OPC UA 真实驱动` 后，导出包会为每个设备生成标准协议点表和通信运行时。驱动构造参数支持
+`node_id_map`、`node_id_prefix` 和 `browse_root`，依次使用点表 NodeId、运行时映射、NodeId 前缀或
+从 `Objects` 节点按标准 BrowseName 查找。具体设备的 Namespace、物理 NodeId 和安全参数需要在部署时提供。
+
+相邻的
+`生成并下载自动验收包` 会生成遵循 PLC-Sim `automation-acceptance` 目录规范的 L0 合同模板。
+完整配置、生成工程结构和 PLC-Sim 自动验收接缝见 [`PACKAGE_BUILDER.md`](PACKAGE_BUILDER.md)。
+
+## 离线回归测试
+
+在仓库根目录使用 Python 3.11 安装开发依赖并运行测试。测试使用临时目录和模拟节点，无需连接 PLC。
+
+```bash
+python -m pip install -e ".[dev]"
+python -m pytest -q tests
 ```
 
 ## License

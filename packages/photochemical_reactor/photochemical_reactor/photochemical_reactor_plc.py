@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="photochemical_reactor_plc",
-    category=["光化学反应器"],
+    category=["合成制备仪器与设备", "反应器", "光化学反应器"],
     description="光化学反应器 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="光化学反应器(PLC)",
 )
@@ -55,10 +55,14 @@ class PhotochemicalReactorPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,10 +83,14 @@ class PhotochemicalReactorPLC(OpcUaClientWithSubscription):
     def turn_on_light(self) -> Dict[str, Any]:
         """光源开启：写 Turn_On_Light_Trigger 触发，等待 Turn_On_Light_Complete 完成后复位。"""
         logger.info("光源开启...")
-        self.set_node_value("Turn_On_Light_Trigger", True)
-        if not self._wait_until_true("Turn_On_Light_Complete", description="光源开启完成"):
-            raise ValueError("光源开启失败：动作未完成")
-        self.set_node_value("Turn_On_Light_Trigger", False)
+        try:
+            if not self.set_node_value("Turn_On_Light_Trigger", True):
+                raise ConnectionError("光源开启失败：写入触发位失败")
+            if not self._wait_until_true("Turn_On_Light_Complete", description="光源开启完成"):
+                raise ValueError("光源开启失败：动作未完成")
+        finally:
+            if not self.set_node_value("Turn_On_Light_Trigger", False):
+                raise ConnectionError("光源开启失败：触发位复位失败")
         if not self._wait_until_false("Turn_On_Light_Complete", description="光源开启完成复位"):
             raise ValueError("光源开启失败：完成状态复位超时")
         return {"success": True, "message": "光源开启完成"}

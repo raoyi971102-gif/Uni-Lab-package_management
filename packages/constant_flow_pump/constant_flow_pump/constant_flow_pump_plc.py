@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="constant_flow_pump_plc",
-    category=["恒流泵"],
+    category=["合成制备仪器与设备", "实验泵", "恒流泵"],
     description="恒流泵 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="恒流泵(PLC)",
 )
@@ -55,10 +55,14 @@ class ConstantFlowPumpPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,10 +83,14 @@ class ConstantFlowPumpPLC(OpcUaClientWithSubscription):
     def calibrate_flow(self) -> Dict[str, Any]:
         """流量校准：写 Calibrate_Flow_Trigger 触发，等待 Calibrate_Flow_Complete 完成后复位。"""
         logger.info("流量校准...")
-        self.set_node_value("Calibrate_Flow_Trigger", True)
-        if not self._wait_until_true("Calibrate_Flow_Complete", description="流量校准完成"):
-            raise ValueError("流量校准失败：动作未完成")
-        self.set_node_value("Calibrate_Flow_Trigger", False)
+        try:
+            if not self.set_node_value("Calibrate_Flow_Trigger", True):
+                raise ConnectionError("流量校准失败：写入触发位失败")
+            if not self._wait_until_true("Calibrate_Flow_Complete", description="流量校准完成"):
+                raise ValueError("流量校准失败：动作未完成")
+        finally:
+            if not self.set_node_value("Calibrate_Flow_Trigger", False):
+                raise ConnectionError("流量校准失败：触发位复位失败")
         if not self._wait_until_false("Calibrate_Flow_Complete", description="流量校准完成复位"):
             raise ValueError("流量校准失败：完成状态复位超时")
         return {"success": True, "message": "流量校准完成"}
@@ -91,10 +99,14 @@ class ConstantFlowPumpPLC(OpcUaClientWithSubscription):
     def run(self) -> Dict[str, Any]:
         """运行：写 Run_Trigger 触发，等待 Run_Complete 完成后复位。"""
         logger.info("运行...")
-        self.set_node_value("Run_Trigger", True)
-        if not self._wait_until_true("Run_Complete", description="运行完成"):
-            raise ValueError("运行失败：动作未完成")
-        self.set_node_value("Run_Trigger", False)
+        try:
+            if not self.set_node_value("Run_Trigger", True):
+                raise ConnectionError("运行失败：写入触发位失败")
+            if not self._wait_until_true("Run_Complete", description="运行完成"):
+                raise ValueError("运行失败：动作未完成")
+        finally:
+            if not self.set_node_value("Run_Trigger", False):
+                raise ConnectionError("运行失败：触发位复位失败")
         if not self._wait_until_false("Run_Complete", description="运行完成复位"):
             raise ValueError("运行失败：完成状态复位超时")
         return {"success": True, "message": "运行完成"}
@@ -103,10 +115,14 @@ class ConstantFlowPumpPLC(OpcUaClientWithSubscription):
     def stop(self) -> Dict[str, Any]:
         """停止：写 Stop_Trigger 触发，等待 Stop_Complete 完成后复位。"""
         logger.info("停止...")
-        self.set_node_value("Stop_Trigger", True)
-        if not self._wait_until_true("Stop_Complete", description="停止完成"):
-            raise ValueError("停止失败：动作未完成")
-        self.set_node_value("Stop_Trigger", False)
+        try:
+            if not self.set_node_value("Stop_Trigger", True):
+                raise ConnectionError("停止失败：写入触发位失败")
+            if not self._wait_until_true("Stop_Complete", description="停止完成"):
+                raise ValueError("停止失败：动作未完成")
+        finally:
+            if not self.set_node_value("Stop_Trigger", False):
+                raise ConnectionError("停止失败：触发位复位失败")
         if not self._wait_until_false("Stop_Complete", description="停止完成复位"):
             raise ValueError("停止失败：完成状态复位超时")
         return {"success": True, "message": "停止完成"}

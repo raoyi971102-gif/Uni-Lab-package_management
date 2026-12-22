@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="thin_film_cell_assembly_station_plc",
-    category=["薄膜电池组装工站"],
+    category=["器件制备设备", "电池组装设备", "薄膜电池组装工站"],
     description="薄膜电池组装工站 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="薄膜电池组装工站(PLC)",
 )
@@ -139,10 +139,14 @@ class ThinFilmCellAssemblyStationPLC(OpcUaClientWithSubscription):
     def start(self) -> Dict[str, Any]:
         """启动：写 Start_Trigger 触发，等待 Start_Complete 完成后复位。"""
         logger.info("启动...")
-        self.set_node_value("Start_Trigger", True)
-        if not self._wait_until_true("Start_Complete", description="启动完成"):
-            raise ValueError("启动失败：动作未完成")
-        self.set_node_value("Start_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Trigger", True):
+                raise ConnectionError("启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Complete", description="启动完成"):
+                raise ValueError("启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Trigger", False):
+                raise ConnectionError("启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Complete", description="启动完成复位"):
             raise ValueError("启动失败：完成状态复位超时")
         return {"success": True, "message": "启动完成"}
@@ -151,10 +155,14 @@ class ThinFilmCellAssemblyStationPLC(OpcUaClientWithSubscription):
     def stop(self) -> Dict[str, Any]:
         """停止：写 Stop_Trigger 触发，等待 Stop_Complete 完成后复位。"""
         logger.info("停止...")
-        self.set_node_value("Stop_Trigger", True)
-        if not self._wait_until_true("Stop_Complete", description="停止完成"):
-            raise ValueError("停止失败：动作未完成")
-        self.set_node_value("Stop_Trigger", False)
+        try:
+            if not self.set_node_value("Stop_Trigger", True):
+                raise ConnectionError("停止失败：写入触发位失败")
+            if not self._wait_until_true("Stop_Complete", description="停止完成"):
+                raise ValueError("停止失败：动作未完成")
+        finally:
+            if not self.set_node_value("Stop_Trigger", False):
+                raise ConnectionError("停止失败：触发位复位失败")
         if not self._wait_until_false("Stop_Complete", description="停止完成复位"):
             raise ValueError("停止失败：完成状态复位超时")
         return {"success": True, "message": "停止完成"}
@@ -163,10 +171,14 @@ class ThinFilmCellAssemblyStationPLC(OpcUaClientWithSubscription):
     def reset(self) -> Dict[str, Any]:
         """复位：写 Reset_Trigger 触发，等待 Reset_Complete 完成后复位。"""
         logger.info("复位...")
-        self.set_node_value("Reset_Trigger", True)
-        if not self._wait_until_true("Reset_Complete", description="复位完成"):
-            raise ValueError("复位失败：动作未完成")
-        self.set_node_value("Reset_Trigger", False)
+        try:
+            if not self.set_node_value("Reset_Trigger", True):
+                raise ConnectionError("复位失败：写入触发位失败")
+            if not self._wait_until_true("Reset_Complete", description="复位完成"):
+                raise ValueError("复位失败：动作未完成")
+        finally:
+            if not self.set_node_value("Reset_Trigger", False):
+                raise ConnectionError("复位失败：触发位复位失败")
         if not self._wait_until_false("Reset_Complete", description="复位完成复位"):
             raise ValueError("复位失败：完成状态复位超时")
         return {"success": True, "message": "复位完成"}

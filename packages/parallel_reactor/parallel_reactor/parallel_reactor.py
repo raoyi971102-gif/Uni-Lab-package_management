@@ -4,7 +4,7 @@
 定义「并行反应仪」这一设备大类的标准动作(action)与状态属性(property)。
 同一大类下不同品牌的设备都应实现这套统一接口，使一套工作流可跨品牌控制整类设备。
 
-注意: 本文件只定义标准接口, 方法体为 pass(占位)。真实实现由各品牌驱动继承/对接。
+注意: 本文件只定义标准接口, 未实现动作会抛出 NotImplementedError。真实实现由各品牌驱动继承/对接。
 来源: 电气通讯协议标准化 device_action_spec.json
 """
 
@@ -15,7 +15,7 @@ from unilabos.registry.decorators import device, action, topic_config
 
 @device(
     id="parallel_reactor",
-    category=["并行反应仪"],
+    category=["合成制备仪器与设备", "反应器", "并行反应仪"],
     description="并行反应仪标准接口：同一大类跨品牌统一的动作与参数。",
     display_name="并行反应仪",
 )
@@ -36,7 +36,7 @@ class ParallelReactor:
     @action(description="初始化")
     def initialize(self) -> Dict[str, Any]:
         """初始化。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置运行模式")
     def set_mode(self, mode: str = "") -> Dict[str, Any]:
@@ -46,7 +46,7 @@ class ParallelReactor:
         Args:
             mode[运行模式]: 目标运行模式（具体取值由设备型号定义）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置通道1温度")
     def set_channel1_temperature(self, channel1_temperature: float = 0.0) -> Dict[str, Any]:
@@ -56,7 +56,7 @@ class ParallelReactor:
         Args:
             channel1_temperature[通道1温度]: 目标通道1温度（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置通道2温度")
     def set_channel2_temperature(self, channel2_temperature: float = 0.0) -> Dict[str, Any]:
@@ -66,17 +66,17 @@ class ParallelReactor:
         Args:
             channel2_temperature[通道2温度]: 目标通道2温度（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="通道1加热")
     def heat_channel1(self) -> Dict[str, Any]:
         """通道1加热。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="通道2加热")
     def heat_channel2(self) -> Dict[str, Any]:
         """通道2加热。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @property
     @topic_config()

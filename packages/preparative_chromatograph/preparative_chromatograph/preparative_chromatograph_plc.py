@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="preparative_chromatograph_plc",
-    category=["制备色谱仪"],
+    category=["样品处理仪器与设备", "纯化设备", "制备色谱仪"],
     description="制备色谱仪 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="制备色谱仪(PLC)",
 )
@@ -55,10 +55,14 @@ class PreparativeChromatographPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,10 +83,14 @@ class PreparativeChromatographPLC(OpcUaClientWithSubscription):
     def prepare(self) -> Dict[str, Any]:
         """制备：写 Prepare_Trigger 触发，等待 Prepare_Complete 完成后复位。"""
         logger.info("制备...")
-        self.set_node_value("Prepare_Trigger", True)
-        if not self._wait_until_true("Prepare_Complete", description="制备完成"):
-            raise ValueError("制备失败：动作未完成")
-        self.set_node_value("Prepare_Trigger", False)
+        try:
+            if not self.set_node_value("Prepare_Trigger", True):
+                raise ConnectionError("制备失败：写入触发位失败")
+            if not self._wait_until_true("Prepare_Complete", description="制备完成"):
+                raise ValueError("制备失败：动作未完成")
+        finally:
+            if not self.set_node_value("Prepare_Trigger", False):
+                raise ConnectionError("制备失败：触发位复位失败")
         if not self._wait_until_false("Prepare_Complete", description="制备完成复位"):
             raise ValueError("制备失败：完成状态复位超时")
         return {"success": True, "message": "制备完成"}
@@ -91,10 +99,14 @@ class PreparativeChromatographPLC(OpcUaClientWithSubscription):
     def inject(self) -> Dict[str, Any]:
         """进样：写 Inject_Trigger 触发，等待 Inject_Complete 完成后复位。"""
         logger.info("进样...")
-        self.set_node_value("Inject_Trigger", True)
-        if not self._wait_until_true("Inject_Complete", description="进样完成"):
-            raise ValueError("进样失败：动作未完成")
-        self.set_node_value("Inject_Trigger", False)
+        try:
+            if not self.set_node_value("Inject_Trigger", True):
+                raise ConnectionError("进样失败：写入触发位失败")
+            if not self._wait_until_true("Inject_Complete", description="进样完成"):
+                raise ValueError("进样失败：动作未完成")
+        finally:
+            if not self.set_node_value("Inject_Trigger", False):
+                raise ConnectionError("进样失败：触发位复位失败")
         if not self._wait_until_false("Inject_Complete", description="进样完成复位"):
             raise ValueError("进样失败：完成状态复位超时")
         return {"success": True, "message": "进样完成"}

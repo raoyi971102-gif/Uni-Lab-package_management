@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="vortex_mixer_plc",
-    category=["涡旋混匀仪"],
+    category=["样品处理仪器与设备", "混合与分散设备", "涡旋混匀仪"],
     description="涡旋混匀仪 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="涡旋混匀仪(PLC)",
 )
@@ -55,10 +55,14 @@ class VortexMixerPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -109,10 +113,14 @@ class VortexMixerPLC(OpcUaClientWithSubscription):
     def mix(self) -> Dict[str, Any]:
         """混匀：写 Mix_Trigger 触发，等待 Mix_Complete 完成后复位。"""
         logger.info("混匀...")
-        self.set_node_value("Mix_Trigger", True)
-        if not self._wait_until_true("Mix_Complete", description="混匀完成"):
-            raise ValueError("混匀失败：动作未完成")
-        self.set_node_value("Mix_Trigger", False)
+        try:
+            if not self.set_node_value("Mix_Trigger", True):
+                raise ConnectionError("混匀失败：写入触发位失败")
+            if not self._wait_until_true("Mix_Complete", description="混匀完成"):
+                raise ValueError("混匀失败：动作未完成")
+        finally:
+            if not self.set_node_value("Mix_Trigger", False):
+                raise ConnectionError("混匀失败：触发位复位失败")
         if not self._wait_until_false("Mix_Complete", description="混匀完成复位"):
             raise ValueError("混匀失败：完成状态复位超时")
         return {"success": True, "message": "混匀完成"}
@@ -121,10 +129,14 @@ class VortexMixerPLC(OpcUaClientWithSubscription):
     def foot_switch(self) -> Dict[str, Any]:
         """脚踏开关：写 Foot_Switch_Trigger 触发，等待 Foot_Switch_Complete 完成后复位。"""
         logger.info("脚踏开关...")
-        self.set_node_value("Foot_Switch_Trigger", True)
-        if not self._wait_until_true("Foot_Switch_Complete", description="脚踏开关完成"):
-            raise ValueError("脚踏开关失败：动作未完成")
-        self.set_node_value("Foot_Switch_Trigger", False)
+        try:
+            if not self.set_node_value("Foot_Switch_Trigger", True):
+                raise ConnectionError("脚踏开关失败：写入触发位失败")
+            if not self._wait_until_true("Foot_Switch_Complete", description="脚踏开关完成"):
+                raise ValueError("脚踏开关失败：动作未完成")
+        finally:
+            if not self.set_node_value("Foot_Switch_Trigger", False):
+                raise ConnectionError("脚踏开关失败：触发位复位失败")
         if not self._wait_until_false("Foot_Switch_Complete", description="脚踏开关完成复位"):
             raise ValueError("脚踏开关失败：完成状态复位超时")
         return {"success": True, "message": "脚踏开关完成"}

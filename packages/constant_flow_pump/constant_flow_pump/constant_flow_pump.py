@@ -4,7 +4,7 @@
 定义「恒流泵」这一设备大类的标准动作(action)与状态属性(property)。
 同一大类下不同品牌的设备都应实现这套统一接口，使一套工作流可跨品牌控制整类设备。
 
-注意: 本文件只定义标准接口, 方法体为 pass(占位)。真实实现由各品牌驱动继承/对接。
+注意: 本文件只定义标准接口, 未实现动作会抛出 NotImplementedError。真实实现由各品牌驱动继承/对接。
 来源: 电气通讯协议标准化 device_action_spec.json
 """
 
@@ -15,7 +15,7 @@ from unilabos.registry.decorators import device, action, topic_config
 
 @device(
     id="constant_flow_pump",
-    category=["恒流泵"],
+    category=["合成制备仪器与设备", "实验泵", "恒流泵"],
     description="恒流泵标准接口：同一大类跨品牌统一的动作与参数。",
     display_name="恒流泵",
 )
@@ -36,7 +36,7 @@ class ConstantFlowPump:
     @action(description="初始化")
     def initialize(self) -> Dict[str, Any]:
         """初始化。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置流量")
     def set_flow(self, flow: float = 0.0) -> Dict[str, Any]:
@@ -46,7 +46,7 @@ class ConstantFlowPump:
         Args:
             flow[流量]: 目标流量（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置运行时间")
     def set_run_time(self, run_time: float = 0.0) -> Dict[str, Any]:
@@ -56,22 +56,22 @@ class ConstantFlowPump:
         Args:
             run_time[运行时间]: 目标运行时间（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="流量校准")
     def calibrate_flow(self) -> Dict[str, Any]:
         """流量校准。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="运行")
     def run(self) -> Dict[str, Any]:
         """运行。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="停止")
     def stop(self) -> Dict[str, Any]:
         """停止。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @property
     @topic_config()

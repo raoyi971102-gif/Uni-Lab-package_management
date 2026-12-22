@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="peristaltic_pump_plc",
-    category=["蠕动泵"],
+    category=["合成制备仪器与设备", "实验泵", "蠕动泵"],
     description="蠕动泵 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="蠕动泵(PLC)",
 )
@@ -55,10 +55,14 @@ class PeristalticPumpPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,10 +83,14 @@ class PeristalticPumpPLC(OpcUaClientWithSubscription):
     def rotate_forward(self) -> Dict[str, Any]:
         """正转：写 Rotate_Forward_Trigger 触发，等待 Rotate_Forward_Complete 完成后复位。"""
         logger.info("正转...")
-        self.set_node_value("Rotate_Forward_Trigger", True)
-        if not self._wait_until_true("Rotate_Forward_Complete", description="正转完成"):
-            raise ValueError("正转失败：动作未完成")
-        self.set_node_value("Rotate_Forward_Trigger", False)
+        try:
+            if not self.set_node_value("Rotate_Forward_Trigger", True):
+                raise ConnectionError("正转失败：写入触发位失败")
+            if not self._wait_until_true("Rotate_Forward_Complete", description="正转完成"):
+                raise ValueError("正转失败：动作未完成")
+        finally:
+            if not self.set_node_value("Rotate_Forward_Trigger", False):
+                raise ConnectionError("正转失败：触发位复位失败")
         if not self._wait_until_false("Rotate_Forward_Complete", description="正转完成复位"):
             raise ValueError("正转失败：完成状态复位超时")
         return {"success": True, "message": "正转完成"}
@@ -91,10 +99,14 @@ class PeristalticPumpPLC(OpcUaClientWithSubscription):
     def rotate_reverse(self) -> Dict[str, Any]:
         """反转：写 Rotate_Reverse_Trigger 触发，等待 Rotate_Reverse_Complete 完成后复位。"""
         logger.info("反转...")
-        self.set_node_value("Rotate_Reverse_Trigger", True)
-        if not self._wait_until_true("Rotate_Reverse_Complete", description="反转完成"):
-            raise ValueError("反转失败：动作未完成")
-        self.set_node_value("Rotate_Reverse_Trigger", False)
+        try:
+            if not self.set_node_value("Rotate_Reverse_Trigger", True):
+                raise ConnectionError("反转失败：写入触发位失败")
+            if not self._wait_until_true("Rotate_Reverse_Complete", description="反转完成"):
+                raise ValueError("反转失败：动作未完成")
+        finally:
+            if not self.set_node_value("Rotate_Reverse_Trigger", False):
+                raise ConnectionError("反转失败：触发位复位失败")
         if not self._wait_until_false("Rotate_Reverse_Complete", description="反转完成复位"):
             raise ValueError("反转失败：完成状态复位超时")
         return {"success": True, "message": "反转完成"}

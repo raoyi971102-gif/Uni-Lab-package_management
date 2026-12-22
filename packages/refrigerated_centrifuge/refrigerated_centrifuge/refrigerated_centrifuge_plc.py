@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="refrigerated_centrifuge_plc",
-    category=["低温或冷冻离心机"],
+    category=["样品处理仪器与设备", "分离设备", "低温/冷冻离心机"],
     description="低温或冷冻离心机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="低温或冷冻离心机(PLC)",
 )
@@ -55,10 +55,14 @@ class RefrigeratedCentrifugePLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -85,10 +89,14 @@ class RefrigeratedCentrifugePLC(OpcUaClientWithSubscription):
     def centrifuge(self) -> Dict[str, Any]:
         """离心：写 Centrifuge_Trigger 触发，等待 Centrifuge_Complete 完成后复位。"""
         logger.info("离心...")
-        self.set_node_value("Centrifuge_Trigger", True)
-        if not self._wait_until_true("Centrifuge_Complete", description="离心完成"):
-            raise ValueError("离心失败：动作未完成")
-        self.set_node_value("Centrifuge_Trigger", False)
+        try:
+            if not self.set_node_value("Centrifuge_Trigger", True):
+                raise ConnectionError("离心失败：写入触发位失败")
+            if not self._wait_until_true("Centrifuge_Complete", description="离心完成"):
+                raise ValueError("离心失败：动作未完成")
+        finally:
+            if not self.set_node_value("Centrifuge_Trigger", False):
+                raise ConnectionError("离心失败：触发位复位失败")
         if not self._wait_until_false("Centrifuge_Complete", description="离心完成复位"):
             raise ValueError("离心失败：完成状态复位超时")
         return {"success": True, "message": "离心完成"}
@@ -97,10 +105,14 @@ class RefrigeratedCentrifugePLC(OpcUaClientWithSubscription):
     def cool(self) -> Dict[str, Any]:
         """制冷：写 Cool_Trigger 触发，等待 Cool_Complete 完成后复位。"""
         logger.info("制冷...")
-        self.set_node_value("Cool_Trigger", True)
-        if not self._wait_until_true("Cool_Complete", description="制冷完成"):
-            raise ValueError("制冷失败：动作未完成")
-        self.set_node_value("Cool_Trigger", False)
+        try:
+            if not self.set_node_value("Cool_Trigger", True):
+                raise ConnectionError("制冷失败：写入触发位失败")
+            if not self._wait_until_true("Cool_Complete", description="制冷完成"):
+                raise ValueError("制冷失败：动作未完成")
+        finally:
+            if not self.set_node_value("Cool_Trigger", False):
+                raise ConnectionError("制冷失败：触发位复位失败")
         if not self._wait_until_false("Cool_Complete", description="制冷完成复位"):
             raise ValueError("制冷失败：完成状态复位超时")
         return {"success": True, "message": "制冷完成"}

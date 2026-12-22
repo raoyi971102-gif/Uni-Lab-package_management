@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="fixed_bed_reactor_plc",
-    category=["固定床反应器"],
+    category=["合成制备仪器与设备", "反应器", "固定床反应器"],
     description="固定床反应器 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="固定床反应器(PLC)",
 )
@@ -55,10 +55,14 @@ class FixedBedReactorPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,10 +83,14 @@ class FixedBedReactorPLC(OpcUaClientWithSubscription):
     def open_gas_path(self) -> Dict[str, Any]:
         """气路开启：写 Open_Gas_Path_Trigger 触发，等待 Open_Gas_Path_Complete 完成后复位。"""
         logger.info("气路开启...")
-        self.set_node_value("Open_Gas_Path_Trigger", True)
-        if not self._wait_until_true("Open_Gas_Path_Complete", description="气路开启完成"):
-            raise ValueError("气路开启失败：动作未完成")
-        self.set_node_value("Open_Gas_Path_Trigger", False)
+        try:
+            if not self.set_node_value("Open_Gas_Path_Trigger", True):
+                raise ConnectionError("气路开启失败：写入触发位失败")
+            if not self._wait_until_true("Open_Gas_Path_Complete", description="气路开启完成"):
+                raise ValueError("气路开启失败：动作未完成")
+        finally:
+            if not self.set_node_value("Open_Gas_Path_Trigger", False):
+                raise ConnectionError("气路开启失败：触发位复位失败")
         if not self._wait_until_false("Open_Gas_Path_Complete", description="气路开启完成复位"):
             raise ValueError("气路开启失败：完成状态复位超时")
         return {"success": True, "message": "气路开启完成"}
@@ -91,10 +99,14 @@ class FixedBedReactorPLC(OpcUaClientWithSubscription):
     def purge(self) -> Dict[str, Any]:
         """吹扫：写 Purge_Trigger 触发，等待 Purge_Complete 完成后复位。"""
         logger.info("吹扫...")
-        self.set_node_value("Purge_Trigger", True)
-        if not self._wait_until_true("Purge_Complete", description="吹扫完成"):
-            raise ValueError("吹扫失败：动作未完成")
-        self.set_node_value("Purge_Trigger", False)
+        try:
+            if not self.set_node_value("Purge_Trigger", True):
+                raise ConnectionError("吹扫失败：写入触发位失败")
+            if not self._wait_until_true("Purge_Complete", description="吹扫完成"):
+                raise ValueError("吹扫失败：动作未完成")
+        finally:
+            if not self.set_node_value("Purge_Trigger", False):
+                raise ConnectionError("吹扫失败：触发位复位失败")
         if not self._wait_until_false("Purge_Complete", description="吹扫完成复位"):
             raise ValueError("吹扫失败：完成状态复位超时")
         return {"success": True, "message": "吹扫完成"}

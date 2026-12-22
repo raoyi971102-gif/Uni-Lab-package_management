@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="vacuum_pump_plc",
-    category=["真空泵"],
+    category=["合成制备仪器与设备", "实验泵", "真空泵"],
     description="真空泵 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="真空泵(PLC)",
 )
@@ -55,10 +55,14 @@ class VacuumPumpPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -73,10 +77,14 @@ class VacuumPumpPLC(OpcUaClientWithSubscription):
     def start(self) -> Dict[str, Any]:
         """启动：写 Start_Trigger 触发，等待 Start_Complete 完成后复位。"""
         logger.info("启动...")
-        self.set_node_value("Start_Trigger", True)
-        if not self._wait_until_true("Start_Complete", description="启动完成"):
-            raise ValueError("启动失败：动作未完成")
-        self.set_node_value("Start_Trigger", False)
+        try:
+            if not self.set_node_value("Start_Trigger", True):
+                raise ConnectionError("启动失败：写入触发位失败")
+            if not self._wait_until_true("Start_Complete", description="启动完成"):
+                raise ValueError("启动失败：动作未完成")
+        finally:
+            if not self.set_node_value("Start_Trigger", False):
+                raise ConnectionError("启动失败：触发位复位失败")
         if not self._wait_until_false("Start_Complete", description="启动完成复位"):
             raise ValueError("启动失败：完成状态复位超时")
         return {"success": True, "message": "启动完成"}
@@ -85,10 +93,14 @@ class VacuumPumpPLC(OpcUaClientWithSubscription):
     def stop(self) -> Dict[str, Any]:
         """停止：写 Stop_Trigger 触发，等待 Stop_Complete 完成后复位。"""
         logger.info("停止...")
-        self.set_node_value("Stop_Trigger", True)
-        if not self._wait_until_true("Stop_Complete", description="停止完成"):
-            raise ValueError("停止失败：动作未完成")
-        self.set_node_value("Stop_Trigger", False)
+        try:
+            if not self.set_node_value("Stop_Trigger", True):
+                raise ConnectionError("停止失败：写入触发位失败")
+            if not self._wait_until_true("Stop_Complete", description="停止完成"):
+                raise ValueError("停止失败：动作未完成")
+        finally:
+            if not self.set_node_value("Stop_Trigger", False):
+                raise ConnectionError("停止失败：触发位复位失败")
         if not self._wait_until_false("Stop_Complete", description="停止完成复位"):
             raise ValueError("停止失败：完成状态复位超时")
         return {"success": True, "message": "停止完成"}

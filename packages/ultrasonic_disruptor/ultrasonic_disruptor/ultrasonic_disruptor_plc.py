@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="ultrasonic_disruptor_plc",
-    category=["超声破碎仪"],
+    category=["样品处理仪器与设备", "粉碎设备", "超声破碎仪"],
     description="超声破碎仪 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="超声破碎仪(PLC)",
 )
@@ -55,10 +55,14 @@ class UltrasonicDisruptorPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -85,10 +89,14 @@ class UltrasonicDisruptorPLC(OpcUaClientWithSubscription):
     def ultrasonicate(self) -> Dict[str, Any]:
         """超声：写 Ultrasonicate_Trigger 触发，等待 Ultrasonicate_Complete 完成后复位。"""
         logger.info("超声...")
-        self.set_node_value("Ultrasonicate_Trigger", True)
-        if not self._wait_until_true("Ultrasonicate_Complete", description="超声完成"):
-            raise ValueError("超声失败：动作未完成")
-        self.set_node_value("Ultrasonicate_Trigger", False)
+        try:
+            if not self.set_node_value("Ultrasonicate_Trigger", True):
+                raise ConnectionError("超声失败：写入触发位失败")
+            if not self._wait_until_true("Ultrasonicate_Complete", description="超声完成"):
+                raise ValueError("超声失败：动作未完成")
+        finally:
+            if not self.set_node_value("Ultrasonicate_Trigger", False):
+                raise ConnectionError("超声失败：触发位复位失败")
         if not self._wait_until_false("Ultrasonicate_Complete", description="超声完成复位"):
             raise ValueError("超声失败：完成状态复位超时")
         return {"success": True, "message": "超声完成"}

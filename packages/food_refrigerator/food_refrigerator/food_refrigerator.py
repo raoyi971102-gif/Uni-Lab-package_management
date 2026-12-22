@@ -4,7 +4,7 @@
 定义「食品柜」这一设备大类的标准动作(action)与状态属性(property)。
 同一大类下不同品牌的设备都应实现这套统一接口，使一套工作流可跨品牌控制整类设备。
 
-注意: 本文件只定义标准接口, 方法体为 pass(占位)。真实实现由各品牌驱动继承/对接。
+注意: 本文件只定义标准接口, 未实现动作会抛出 NotImplementedError。真实实现由各品牌驱动继承/对接。
 来源: 电气通讯协议标准化 device_action_spec.json
 """
 
@@ -15,7 +15,7 @@ from unilabos.registry.decorators import device, action, topic_config
 
 @device(
     id="food_refrigerator",
-    category=["食品柜"],
+    category=["加热、制冷及空气净化与调节设备", "冰箱及类似设备", "食品柜"],
     description="食品柜标准接口：同一大类跨品牌统一的动作与参数。",
     display_name="食品柜",
 )
@@ -36,7 +36,7 @@ class FoodRefrigerator:
     @action(description="初始化")
     def initialize(self) -> Dict[str, Any]:
         """初始化。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置运行模式")
     def set_mode(self, mode: str = "") -> Dict[str, Any]:
@@ -46,7 +46,7 @@ class FoodRefrigerator:
         Args:
             mode[运行模式]: 目标运行模式（具体取值由设备型号定义）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置温度")
     def set_temperature(self, temperature: float = 0.0) -> Dict[str, Any]:
@@ -56,7 +56,7 @@ class FoodRefrigerator:
         Args:
             temperature[温度]: 目标温度（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置湿度")
     def set_humidity(self, humidity: float = 0.0) -> Dict[str, Any]:
@@ -66,7 +66,7 @@ class FoodRefrigerator:
         Args:
             humidity[湿度]: 目标湿度（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置杀菌时间")
     def set_sterilization_time(self, sterilization_time: float = 0.0) -> Dict[str, Any]:
@@ -76,7 +76,7 @@ class FoodRefrigerator:
         Args:
             sterilization_time[杀菌时间]: 目标杀菌时间（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置保鲜周期")
     def set_fresh_keeping_cycle(self, fresh_keeping_cycle: float = 0.0) -> Dict[str, Any]:
@@ -86,12 +86,12 @@ class FoodRefrigerator:
         Args:
             fresh_keeping_cycle[保鲜周期]: 目标保鲜周期（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="运行")
     def run(self) -> Dict[str, Any]:
         """运行。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @property
     @topic_config()

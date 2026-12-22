@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="dry_ice_cleaner_plc",
-    category=["干冰清洗机"],
+    category=["样品处理仪器与设备", "清洗机", "干冰清洗机"],
     description="干冰清洗机 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="干冰清洗机(PLC)",
 )
@@ -55,10 +55,14 @@ class DryIceCleanerPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -109,10 +113,14 @@ class DryIceCleanerPLC(OpcUaClientWithSubscription):
     def clean(self) -> Dict[str, Any]:
         """清洗：写 Clean_Trigger 触发，等待 Clean_Complete 完成后复位。"""
         logger.info("清洗...")
-        self.set_node_value("Clean_Trigger", True)
-        if not self._wait_until_true("Clean_Complete", description="清洗完成"):
-            raise ValueError("清洗失败：动作未完成")
-        self.set_node_value("Clean_Trigger", False)
+        try:
+            if not self.set_node_value("Clean_Trigger", True):
+                raise ConnectionError("清洗失败：写入触发位失败")
+            if not self._wait_until_true("Clean_Complete", description="清洗完成"):
+                raise ValueError("清洗失败：动作未完成")
+        finally:
+            if not self.set_node_value("Clean_Trigger", False):
+                raise ConnectionError("清洗失败：触发位复位失败")
         if not self._wait_until_false("Clean_Complete", description="清洗完成复位"):
             raise ValueError("清洗失败：完成状态复位超时")
         return {"success": True, "message": "清洗完成"}
@@ -121,10 +129,14 @@ class DryIceCleanerPLC(OpcUaClientWithSubscription):
     def prepare_cleaning(self) -> Dict[str, Any]:
         """清洗准备：写 Prepare_Cleaning_Trigger 触发，等待 Prepare_Cleaning_Complete 完成后复位。"""
         logger.info("清洗准备...")
-        self.set_node_value("Prepare_Cleaning_Trigger", True)
-        if not self._wait_until_true("Prepare_Cleaning_Complete", description="清洗准备完成"):
-            raise ValueError("清洗准备失败：动作未完成")
-        self.set_node_value("Prepare_Cleaning_Trigger", False)
+        try:
+            if not self.set_node_value("Prepare_Cleaning_Trigger", True):
+                raise ConnectionError("清洗准备失败：写入触发位失败")
+            if not self._wait_until_true("Prepare_Cleaning_Complete", description="清洗准备完成"):
+                raise ValueError("清洗准备失败：动作未完成")
+        finally:
+            if not self.set_node_value("Prepare_Cleaning_Trigger", False):
+                raise ConnectionError("清洗准备失败：触发位复位失败")
         if not self._wait_until_false("Prepare_Cleaning_Complete", description="清洗准备完成复位"):
             raise ValueError("清洗准备失败：完成状态复位超时")
         return {"success": True, "message": "清洗准备完成"}
@@ -133,10 +145,14 @@ class DryIceCleanerPLC(OpcUaClientWithSubscription):
     def finish_cleaning(self) -> Dict[str, Any]:
         """清洗结束：写 Finish_Cleaning_Trigger 触发，等待 Finish_Cleaning_Complete 完成后复位。"""
         logger.info("清洗结束...")
-        self.set_node_value("Finish_Cleaning_Trigger", True)
-        if not self._wait_until_true("Finish_Cleaning_Complete", description="清洗结束完成"):
-            raise ValueError("清洗结束失败：动作未完成")
-        self.set_node_value("Finish_Cleaning_Trigger", False)
+        try:
+            if not self.set_node_value("Finish_Cleaning_Trigger", True):
+                raise ConnectionError("清洗结束失败：写入触发位失败")
+            if not self._wait_until_true("Finish_Cleaning_Complete", description="清洗结束完成"):
+                raise ValueError("清洗结束失败：动作未完成")
+        finally:
+            if not self.set_node_value("Finish_Cleaning_Trigger", False):
+                raise ConnectionError("清洗结束失败：触发位复位失败")
         if not self._wait_until_false("Finish_Cleaning_Complete", description="清洗结束完成复位"):
             raise ValueError("清洗结束失败：完成状态复位超时")
         return {"success": True, "message": "清洗结束完成"}

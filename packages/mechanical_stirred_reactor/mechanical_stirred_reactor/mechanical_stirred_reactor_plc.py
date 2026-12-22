@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="mechanical_stirred_reactor_plc",
-    category=["机械搅拌反应釜"],
+    category=["合成制备仪器与设备", "反应器", "机械搅拌反应釜"],
     description="机械搅拌反应釜 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="机械搅拌反应釜(PLC)",
 )
@@ -55,10 +55,14 @@ class MechanicalStirredReactorPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -79,10 +83,14 @@ class MechanicalStirredReactorPLC(OpcUaClientWithSubscription):
     def set_frequency_2(self) -> Dict[str, Any]:
         """变频：写 Set_Frequency_2_Trigger 触发，等待 Set_Frequency_2_Complete 完成后复位。"""
         logger.info("变频...")
-        self.set_node_value("Set_Frequency_2_Trigger", True)
-        if not self._wait_until_true("Set_Frequency_2_Complete", description="变频完成"):
-            raise ValueError("变频失败：动作未完成")
-        self.set_node_value("Set_Frequency_2_Trigger", False)
+        try:
+            if not self.set_node_value("Set_Frequency_2_Trigger", True):
+                raise ConnectionError("变频失败：写入触发位失败")
+            if not self._wait_until_true("Set_Frequency_2_Complete", description="变频完成"):
+                raise ValueError("变频失败：动作未完成")
+        finally:
+            if not self.set_node_value("Set_Frequency_2_Trigger", False):
+                raise ConnectionError("变频失败：触发位复位失败")
         if not self._wait_until_false("Set_Frequency_2_Complete", description="变频完成复位"):
             raise ValueError("变频失败：完成状态复位超时")
         return {"success": True, "message": "变频完成"}

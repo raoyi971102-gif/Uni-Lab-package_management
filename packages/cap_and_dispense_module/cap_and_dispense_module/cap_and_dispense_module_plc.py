@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="cap_and_dispense_module_plc",
-    category=["开关盖加液模块"],
+    category=["合成制备仪器与设备", "液体分配设备", "开关盖加液模块"],
     description="开关盖加液模块 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="开关盖加液模块(PLC)",
 )
@@ -55,10 +55,14 @@ class CapAndDispenseModulePLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -97,10 +101,14 @@ class CapAndDispenseModulePLC(OpcUaClientWithSubscription):
     def open_cap(self) -> Dict[str, Any]:
         """开盖：写 Open_Cap_Trigger 触发，等待 Open_Cap_Complete 完成后复位。"""
         logger.info("开盖...")
-        self.set_node_value("Open_Cap_Trigger", True)
-        if not self._wait_until_true("Open_Cap_Complete", description="开盖完成"):
-            raise ValueError("开盖失败：动作未完成")
-        self.set_node_value("Open_Cap_Trigger", False)
+        try:
+            if not self.set_node_value("Open_Cap_Trigger", True):
+                raise ConnectionError("开盖失败：写入触发位失败")
+            if not self._wait_until_true("Open_Cap_Complete", description="开盖完成"):
+                raise ValueError("开盖失败：动作未完成")
+        finally:
+            if not self.set_node_value("Open_Cap_Trigger", False):
+                raise ConnectionError("开盖失败：触发位复位失败")
         if not self._wait_until_false("Open_Cap_Complete", description="开盖完成复位"):
             raise ValueError("开盖失败：完成状态复位超时")
         return {"success": True, "message": "开盖完成"}
@@ -109,10 +117,14 @@ class CapAndDispenseModulePLC(OpcUaClientWithSubscription):
     def close_cap(self) -> Dict[str, Any]:
         """关盖：写 Close_Cap_Trigger 触发，等待 Close_Cap_Complete 完成后复位。"""
         logger.info("关盖...")
-        self.set_node_value("Close_Cap_Trigger", True)
-        if not self._wait_until_true("Close_Cap_Complete", description="关盖完成"):
-            raise ValueError("关盖失败：动作未完成")
-        self.set_node_value("Close_Cap_Trigger", False)
+        try:
+            if not self.set_node_value("Close_Cap_Trigger", True):
+                raise ConnectionError("关盖失败：写入触发位失败")
+            if not self._wait_until_true("Close_Cap_Complete", description="关盖完成"):
+                raise ValueError("关盖失败：动作未完成")
+        finally:
+            if not self.set_node_value("Close_Cap_Trigger", False):
+                raise ConnectionError("关盖失败：触发位复位失败")
         if not self._wait_until_false("Close_Cap_Complete", description="关盖完成复位"):
             raise ValueError("关盖失败：完成状态复位超时")
         return {"success": True, "message": "关盖完成"}
@@ -121,10 +133,14 @@ class CapAndDispenseModulePLC(OpcUaClientWithSubscription):
     def add_liquid(self) -> Dict[str, Any]:
         """加液：写 Add_Liquid_Trigger 触发，等待 Add_Liquid_Complete 完成后复位。"""
         logger.info("加液...")
-        self.set_node_value("Add_Liquid_Trigger", True)
-        if not self._wait_until_true("Add_Liquid_Complete", description="加液完成"):
-            raise ValueError("加液失败：动作未完成")
-        self.set_node_value("Add_Liquid_Trigger", False)
+        try:
+            if not self.set_node_value("Add_Liquid_Trigger", True):
+                raise ConnectionError("加液失败：写入触发位失败")
+            if not self._wait_until_true("Add_Liquid_Complete", description="加液完成"):
+                raise ValueError("加液失败：动作未完成")
+        finally:
+            if not self.set_node_value("Add_Liquid_Trigger", False):
+                raise ConnectionError("加液失败：触发位复位失败")
         if not self._wait_until_false("Add_Liquid_Complete", description="加液完成复位"):
             raise ValueError("加液失败：完成状态复位超时")
         return {"success": True, "message": "加液完成"}
@@ -133,10 +149,14 @@ class CapAndDispenseModulePLC(OpcUaClientWithSubscription):
     def position(self) -> Dict[str, Any]:
         """定位：写 Position_Trigger 触发，等待 Position_Complete 完成后复位。"""
         logger.info("定位...")
-        self.set_node_value("Position_Trigger", True)
-        if not self._wait_until_true("Position_Complete", description="定位完成"):
-            raise ValueError("定位失败：动作未完成")
-        self.set_node_value("Position_Trigger", False)
+        try:
+            if not self.set_node_value("Position_Trigger", True):
+                raise ConnectionError("定位失败：写入触发位失败")
+            if not self._wait_until_true("Position_Complete", description="定位完成"):
+                raise ValueError("定位失败：动作未完成")
+        finally:
+            if not self.set_node_value("Position_Trigger", False):
+                raise ConnectionError("定位失败：触发位复位失败")
         if not self._wait_until_false("Position_Complete", description="定位完成复位"):
             raise ValueError("定位失败：完成状态复位超时")
         return {"success": True, "message": "定位完成"}

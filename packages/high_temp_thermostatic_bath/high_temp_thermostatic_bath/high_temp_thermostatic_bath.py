@@ -4,7 +4,7 @@
 定义「高温恒温槽」这一设备大类的标准动作(action)与状态属性(property)。
 同一大类下不同品牌的设备都应实现这套统一接口，使一套工作流可跨品牌控制整类设备。
 
-注意: 本文件只定义标准接口, 方法体为 pass(占位)。真实实现由各品牌驱动继承/对接。
+注意: 本文件只定义标准接口, 未实现动作会抛出 NotImplementedError。真实实现由各品牌驱动继承/对接。
 来源: 电气通讯协议标准化 device_action_spec.json
 """
 
@@ -15,7 +15,7 @@ from unilabos.registry.decorators import device, action, topic_config
 
 @device(
     id="high_temp_thermostatic_bath",
-    category=["高温恒温槽"],
+    category=["加热、制冷及空气净化与调节设备", "恒温槽", "高温恒温槽"],
     description="高温恒温槽标准接口：同一大类跨品牌统一的动作与参数。",
     display_name="高温恒温槽",
 )
@@ -36,7 +36,7 @@ class HighTempThermostaticBath:
     @action(description="初始化")
     def initialize(self) -> Dict[str, Any]:
         """初始化。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置运行模式")
     def set_mode(self, mode: str = "") -> Dict[str, Any]:
@@ -46,7 +46,7 @@ class HighTempThermostaticBath:
         Args:
             mode[运行模式]: 目标运行模式（具体取值由设备型号定义）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置控温精度")
     def set_temp_control_precision(self, temp_control_precision: int = 0) -> Dict[str, Any]:
@@ -56,7 +56,7 @@ class HighTempThermostaticBath:
         Args:
             temp_control_precision[控温精度]: 目标控温精度（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置加热功率")
     def set_heating_power(self, heating_power: float = 0.0) -> Dict[str, Any]:
@@ -66,7 +66,7 @@ class HighTempThermostaticBath:
         Args:
             heating_power[加热功率]: 目标加热功率（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置循环泵转速")
     def set_circulation_pump_speed(self, circulation_pump_speed: float = 0.0) -> Dict[str, Any]:
@@ -76,7 +76,7 @@ class HighTempThermostaticBath:
         Args:
             circulation_pump_speed[循环泵转速]: 目标循环泵转速（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置恒温时间")
     def set_hold_time(self, hold_time: float = 0.0) -> Dict[str, Any]:
@@ -86,7 +86,7 @@ class HighTempThermostaticBath:
         Args:
             hold_time[恒温时间]: 目标恒温时间（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置报警灵敏度")
     def set_alarm_sensitivity(self, alarm_sensitivity: int = 0) -> Dict[str, Any]:
@@ -96,7 +96,7 @@ class HighTempThermostaticBath:
         Args:
             alarm_sensitivity[报警灵敏度]: 目标报警灵敏度（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置温度")
     def set_temperature(self, temperature: float = 0.0) -> Dict[str, Any]:
@@ -106,12 +106,12 @@ class HighTempThermostaticBath:
         Args:
             temperature[温度]: 目标温度（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="启动")
     def start(self) -> Dict[str, Any]:
         """启动。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @property
     @topic_config()

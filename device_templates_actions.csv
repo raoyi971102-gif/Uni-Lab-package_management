@@ -1364,8 +1364,8 @@
 微波萃取设备,microwave_extractor,property,current_microwave_power,实际微波功率,float,实际微波功率,读状态
 微波萃取设备,microwave_extractor,property,current_extraction_temperature,实际萃取温度,float,实际萃取温度,读状态
 微波萃取设备,microwave_extractor,property,current_stir_speed,实际搅拌速度,float,实际搅拌速度,读状态
-微波萃取设备,microwave_extractor,property,pressure_protection,压力保护状态,bool,压力保护状态,读状态
-微波萃取设备,microwave_extractor,property,temperature_protection,温度保护状态,bool,温度保护状态,读状态
+微波萃取设备,microwave_extractor,property,pressure_protection,压力保护状态,bool,压力保护状态_pressure_protection,读状态
+微波萃取设备,microwave_extractor,property,temperature_protection,温度保护状态,bool,温度保护状态_temperature_protection,读状态
 抽提萃取设备,solvent_extractor,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 抽提萃取设备,solvent_extractor,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 抽提萃取设备,solvent_extractor,action,set_run_time,设置运行时间,run_time:float,运行时间设置,写设定值
@@ -1387,7 +1387,7 @@
 抽提萃取设备,solvent_extractor,property,current_heating_temperature,实际加热温度,float,实际加热温度,读状态
 抽提萃取设备,solvent_extractor,property,current_condensate_flow,实际冷凝水流量,float,实际冷凝水流量,读状态
 抽提萃取设备,solvent_extractor,property,current_reflux_time,实际回流时间,float,实际回流时间,读状态
-抽提萃取设备,solvent_extractor,property,condensing_state,冷凝状态,bool,冷凝状态,读状态
+抽提萃取设备,solvent_extractor,property,condensing_state,冷凝状态,bool,冷凝状态_condensing_state,读状态
 固相萃取设备,solid_phase_extractor,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 固相萃取设备,solid_phase_extractor,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 固相萃取设备,solid_phase_extractor,action,set_run_time,设置运行时间,run_time:float,运行时间设置,写设定值
@@ -1407,7 +1407,7 @@
 固相萃取设备,solid_phase_extractor,property,current_run_time,实际运行时间,float,实际运行时间,读状态
 固相萃取设备,solid_phase_extractor,property,current_extraction_column_pressure,实际萃取柱压力,float,实际萃取柱压力,读状态
 固相萃取设备,solid_phase_extractor,property,current_eluent_flow,实际洗脱液流量,float,实际洗脱液流量,读状态
-固相萃取设备,solid_phase_extractor,property,column_pressure_protection,柱压保护状态,bool,柱压保护状态,读状态
+固相萃取设备,solid_phase_extractor,property,column_pressure_protection,柱压保护状态,bool,柱压保护状态_column_pressure_protection,读状态
 超声波萃取设备,ultrasonic_extractor,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 超声波萃取设备,ultrasonic_extractor,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 超声波萃取设备,ultrasonic_extractor,action,set_run_time,设置运行时间,run_time:float,运行时间设置,写设定值
@@ -1429,8 +1429,8 @@
 超声波萃取设备,ultrasonic_extractor,property,current_ultrasonic_power,实际超声功率,float,实际超声功率,读状态
 超声波萃取设备,ultrasonic_extractor,property,current_ultrasonic_frequency,实际超声频率,float,实际超声频率,读状态
 超声波萃取设备,ultrasonic_extractor,property,current_extraction_temperature,实际萃取温度,float,实际萃取温度,读状态
-超声波萃取设备,ultrasonic_extractor,property,temperature_protection,温度保护状态,bool,温度保护状态,读状态
-超声波萃取设备,ultrasonic_extractor,property,liquid_level_detection,液位检测状态,bool,液位检测状态,读状态
+超声波萃取设备,ultrasonic_extractor,property,temperature_protection,温度保护状态,bool,温度保护状态_temperature_protection,读状态
+超声波萃取设备,ultrasonic_extractor,property,liquid_level_detection,液位检测状态,bool,液位检测状态_liquid_level_detection,读状态
 索氏提取仪,soxhlet_extractor,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 索氏提取仪,soxhlet_extractor,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 索氏提取仪,soxhlet_extractor,action,set_run_time,设置运行时间,run_time:float,运行时间设置,写设定值
@@ -1474,8 +1474,8 @@
 超临界萃取设备,supercritical_extractor,property,current_extraction_temperature,实际萃取温度,float,实际萃取温度,读状态
 超临界萃取设备,supercritical_extractor,property,current_co2_flow,实际CO2流量,float,实际CO2流量,读状态
 超临界萃取设备,supercritical_extractor,property,current_separation_pressure,实际分离压力,float,实际分离压力,读状态
-超临界萃取设备,supercritical_extractor,property,pressure_protection,压力保护状态,bool,压力保护状态,读状态
-超临界萃取设备,supercritical_extractor,property,temperature_protection,温度保护状态,bool,温度保护状态,读状态
+超临界萃取设备,supercritical_extractor,property,pressure_protection,压力保护状态,bool,压力保护状态_pressure_protection,读状态
+超临界萃取设备,supercritical_extractor,property,temperature_protection,温度保护状态,bool,温度保护状态_temperature_protection,读状态
 离心萃取机,centrifugal_extractor,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 离心萃取机,centrifugal_extractor,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 离心萃取机,centrifugal_extractor,action,set_run_time,设置运行时间,run_time:float,运行时间设置,写设定值
@@ -1748,7 +1748,7 @@
 真空离心浓缩仪,vacuum_centrifugal_concentrator,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 真空离心浓缩仪,vacuum_centrifugal_concentrator,action,set_speed,设置转速,speed:float,转速设置,写设定值
 真空离心浓缩仪,vacuum_centrifugal_concentrator,action,concentrate,浓缩,,浓缩触发 / 浓缩完成,写触发→等完成→复位
-真空离心浓缩仪,vacuum_centrifugal_concentrator,action,vacuum,真空,,真空触发 / 真空完成,写触发→等完成→复位
+真空离心浓缩仪,vacuum_centrifugal_concentrator,action,start_vacuum,真空,,真空触发 / 真空完成,写触发→等完成→复位
 真空离心浓缩仪,vacuum_centrifugal_concentrator,property,status,设备运行状态,str,设备运行状态,读状态
 真空离心浓缩仪,vacuum_centrifugal_concentrator,property,fault,故障,bool,故障,读状态
 真空离心浓缩仪,vacuum_centrifugal_concentrator,property,idle,空闲,bool,空闲,读状态
@@ -1801,8 +1801,8 @@
 化学消毒机,chemical_sterilizer,property,disinfection_temperature_feedback,消毒温度反馈,float,消毒温度反馈,读状态
 化学消毒机,chemical_sterilizer,property,disinfection_time_feedback,消毒时间反馈,float,消毒时间反馈,读状态
 化学消毒机,chemical_sterilizer,property,disinfectant_level_detection,消毒剂存量检测,bool,消毒剂存量检测,读状态
-化学消毒机,chemical_sterilizer,property,stirring_state,搅拌状态,bool,搅拌状态,读状态
-化学消毒机,chemical_sterilizer,property,neutralization_state,中和清洗状态,bool,中和清洗状态,读状态
+化学消毒机,chemical_sterilizer,property,stirring_state,搅拌状态,bool,搅拌状态_stirring_state,读状态
+化学消毒机,chemical_sterilizer,property,neutralization_state,中和清洗状态,bool,中和清洗状态_neutralization_state,读状态
 紫外消毒机,uv_sterilizer,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 紫外消毒机,uv_sterilizer,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 紫外消毒机,uv_sterilizer,action,set_disinfection_time,设置消毒时间,disinfection_time:float,消毒时间设置,写设定值
@@ -1820,7 +1820,7 @@
 紫外消毒机,uv_sterilizer,property,current_disinfection_time,实际消毒时间,float,实际消毒时间,读状态
 紫外消毒机,uv_sterilizer,property,uv_lamp_power_feedback,紫外灯功率反馈,float,紫外灯功率反馈,读状态
 紫外消毒机,uv_sterilizer,property,disinfection_time_feedback,消毒时间反馈,float,消毒时间反馈,读状态
-紫外消毒机,uv_sterilizer,property,radiation_protection_state,辐射防护状态,bool,辐射防护状态,读状态
+紫外消毒机,uv_sterilizer,property,radiation_protection_state,辐射防护状态,bool,辐射防护状态_radiation_protection_state,读状态
 紫外消毒机,uv_sterilizer,property,lamp_clean_reminder,灯管清洁提醒,bool,灯管清洁提醒,读状态
 紫外消毒机,uv_sterilizer,property,lamp_life_remaining,紫外灯寿命检测,float,紫外灯寿命检测,读状态
 紫外消毒机,uv_sterilizer,property,uv_intensity,紫外线强度检测,float,紫外线强度检测,读状态
@@ -1862,7 +1862,7 @@
 电热消解仪,electric_digester,property,current_temperature,实际温度检测,float,实际温度检测,读状态
 电热消解仪,electric_digester,property,remaining_time,剩余时间显示,float,剩余时间显示,读状态
 电热消解仪,electric_digester,property,over_temperature_alarm,超温报警,bool,超温报警,读状态
-电热消解仪,electric_digester,property,door_open_state,门开关状态,bool,门开关状态,读状态
+电热消解仪,electric_digester,property,door_open_state,门开关状态,bool,门开关状态_door_open_state,读状态
 微波消解仪,microwave_digester,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 微波消解仪,microwave_digester,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 微波消解仪,microwave_digester,action,set_target_temperature,设置目标温度,target_temperature:float,目标温度设置,写设定值
@@ -1883,9 +1883,9 @@
 微波消解仪,microwave_digester,property,fault_code,故障代码,int,故障代码,读状态
 微波消解仪,microwave_digester,property,current_temperature,实际温度检测,float,实际温度检测,读状态
 微波消解仪,microwave_digester,property,current_pressure,实际压力检测,float,实际压力检测,读状态
-微波消解仪,microwave_digester,property,pressure_protection,压力保护状态,bool,压力保护状态,读状态
-微波消解仪,microwave_digester,property,temperature_protection,温度保护状态,bool,温度保护状态,读状态
-微波消解仪,microwave_digester,property,chamber_door_closed,腔门关闭状态,bool,腔门关闭状态,读状态
+微波消解仪,microwave_digester,property,pressure_protection,压力保护状态,bool,压力保护状态_pressure_protection,读状态
+微波消解仪,microwave_digester,property,temperature_protection,温度保护状态,bool,温度保护状态_temperature_protection,读状态
+微波消解仪,microwave_digester,property,chamber_door_closed,腔门关闭状态,bool,腔门关闭状态_chamber_door_closed,读状态
 振荡器（非恒温）,shaker,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 振荡器（非恒温）,shaker,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 振荡器（非恒温）,shaker,action,set_amplitude,设置振幅,amplitude:int,振幅设置,写设定值
@@ -1917,7 +1917,7 @@
 涡旋混匀仪,vortex_mixer,property,current_speed,当前速度显示,float,当前速度显示,读状态
 涡旋混匀仪,vortex_mixer,property,current_time,当前时间显示,float,当前时间显示,读状态
 涡旋混匀仪,vortex_mixer,property,current_cycle_count,当前循环次数,int,当前循环次数,读状态
-涡旋混匀仪,vortex_mixer,property,foot_switch_trigger,脚踏开关触发,bool,脚踏开关触发,读状态
+涡旋混匀仪,vortex_mixer,property,foot_switch_trigger,脚踏开关触发,bool,脚踏开关触发_foot_switch_trigger,读状态
 涡旋混匀仪,vortex_mixer,property,overload_protection,过载保护,bool,过载保护,读状态
 控温磁力搅拌器,temperature_controlled_magnetic_stirrer,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 控温磁力搅拌器,temperature_controlled_magnetic_stirrer,action,set_stir_speed,设置搅拌速度,stir_speed:float,搅拌速度设置,写设定值
@@ -1962,7 +1962,7 @@
 机械搅拌器,overhead_stirrer,property,current_time,当前时间显示,float,当前时间显示,读状态
 机械搅拌器,overhead_stirrer,property,current_height,当前高度显示,float,当前高度显示,读状态
 机械搅拌器,overhead_stirrer,property,current_torque,当前扭矩显示,float,当前扭矩显示,读状态
-机械搅拌器,overhead_stirrer,property,lifting_motor_state,升降电机状态,bool,升降电机状态,读状态
+机械搅拌器,overhead_stirrer,property,lifting_motor_state,升降电机状态,bool,升降电机状态_lifting_motor_state,读状态
 机械搅拌器,overhead_stirrer,property,overload_protection,过载保护,bool,过载保护,读状态
 热混匀仪,thermomixer,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 热混匀仪,thermomixer,action,set_heating_temperature,设置加热温度,heating_temperature:float,加热温度设置,写设定值
@@ -1982,7 +1982,7 @@
 热混匀仪,thermomixer,property,current_temperature,当前温度显示,float,当前温度显示,读状态
 热混匀仪,thermomixer,property,current_speed,当前速度显示,float,当前速度显示,读状态
 热混匀仪,thermomixer,property,current_time,当前时间显示,float,当前时间显示,读状态
-热混匀仪,thermomixer,property,door_state,门开关状态,bool,门开关状态,读状态
+热混匀仪,thermomixer,property,door_state,门开关状态,bool,门开关状态_door_state,读状态
 热混匀仪,thermomixer,property,overload_protection,过载保护,bool,过载保护,读状态
 分散机,disperser,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 分散机,disperser,action,set_dispersion_speed,设置分散转速,dispersion_speed:float,分散转速设置,写设定值
@@ -2064,7 +2064,7 @@
 超声波清洗机,ultrasonic_cleaner,property,ultrasonic_power_feedback,超声波功率反馈,float,超声波功率反馈,读状态
 超声波清洗机,ultrasonic_cleaner,property,cleaning_temperature_feedback,清洗温度反馈,float,清洗温度反馈,读状态
 超声波清洗机,ultrasonic_cleaner,property,cleaning_time_feedback,清洗时间反馈,float,清洗时间反馈,读状态
-超声波清洗机,ultrasonic_cleaner,property,liquid_level_detection,液位检测,bool,液位检测,读状态
+超声波清洗机,ultrasonic_cleaner,property,liquid_level_detection,液位检测,bool,液位检测_liquid_level_detection,读状态
 超声波清洗机,ultrasonic_cleaner,property,water_change_request,换水请求,bool,换水请求,读状态
 喷淋式清洗机,spray_washer,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 喷淋式清洗机,spray_washer,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
@@ -2197,7 +2197,7 @@
 复合型清洗机,composite_cleaner,property,main_wash_power_feedback,主清洗功率反馈,float,主清洗功率反馈,读状态
 复合型清洗机,composite_cleaner,property,aux_wash_power_feedback,辅助清洗功率反馈,float,辅助清洗功率反馈,读状态
 复合型清洗机,composite_cleaner,property,total_wash_time_feedback,总清洗时间反馈,float,总清洗时间反馈,读状态
-复合型清洗机,composite_cleaner,property,module_coordination_state,各模块协同状态,bool,各模块协同状态,读状态
+复合型清洗机,composite_cleaner,property,module_coordination_state,各模块协同状态,bool,各模块协同状态_module_coordination_state,读状态
 打粉机,pulverizer,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 打粉机,pulverizer,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 打粉机,pulverizer,action,set_speed,设置转速,speed:float,转速设置,写设定值
@@ -2413,8 +2413,8 @@
 研磨机,grinder,property,fault_code,故障代码,int,故障代码,读状态
 研磨机,grinder,property,current_speed,实际转速检测,float,实际转速检测,读状态
 研磨机,grinder,property,current_pressure,实际压力检测,float,实际压力检测,读状态
-研磨机,grinder,property,grinding_disk_rotation_state,研磨盘旋转状态,bool,研磨盘旋转状态,读状态
-研磨机,grinder,property,guard_cover_state,防护罩状态,bool,防护罩状态,读状态
+研磨机,grinder,property,grinding_disk_rotation_state,研磨盘旋转状态,bool,研磨盘旋转状态_grinding_disk_rotation_state,读状态
+研磨机,grinder,property,guard_cover_state,防护罩状态,bool,防护罩状态_guard_cover_state,读状态
 电子束刻蚀系统,electron_beam_etching_system,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 电子束刻蚀系统,electron_beam_etching_system,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 电子束刻蚀系统,electron_beam_etching_system,action,set_etching_power,设置刻蚀功率,etching_power:float,刻蚀功率设置,写设定值
@@ -2437,7 +2437,7 @@
 电子束刻蚀系统,electron_beam_etching_system,property,current_power,实际功率检测,float,实际功率检测,读状态
 电子束刻蚀系统,electron_beam_etching_system,property,current_vacuum,实际真空度检测,float,实际真空度检测,读状态
 电子束刻蚀系统,electron_beam_etching_system,property,plasma_start_state,等离子体启动,bool,等离子体启动,读状态
-电子束刻蚀系统,electron_beam_etching_system,property,shielding_door_closed_state,屏蔽门关闭状态,bool,屏蔽门关闭状态,读状态
+电子束刻蚀系统,electron_beam_etching_system,property,shielding_door_closed_state,屏蔽门关闭状态,bool,屏蔽门关闭状态_shielding_door_closed_state,读状态
 纽扣电池组装工站,coin_cell_assembly_station,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 纽扣电池组装工站,coin_cell_assembly_station,action,set_electrolyte_bottle_count,设置电解液使用瓶数,electrolyte_bottle_count:int,电解液使用瓶数设置,写设定值
 纽扣电池组装工站,coin_cell_assembly_station,action,set_anode_sheet_reels,设置负极片盘数,anode_sheet_reels:int,负极片盘数设置,写设定值
@@ -2511,7 +2511,7 @@
 软包电池组装工站,pouch_cell_assembly_station,action,stop,停止,,停止触发 / 停止完成,写触发→等完成→复位
 软包电池组装工站,pouch_cell_assembly_station,action,reset,复位,,复位触发 / 复位完成,写触发→等完成→复位
 软包电池组装工站,pouch_cell_assembly_station,property,status,设备运行状态,str,设备运行状态,读状态
-软包电池组装工站,pouch_cell_assembly_station,property,device_running_state,设备运行状态,bool,设备运行状态,读状态
+软包电池组装工站,pouch_cell_assembly_station,property,device_running_state,设备运行状态,bool,设备运行状态_device_running_state,读状态
 软包电池组装工站,pouch_cell_assembly_station,property,device_fault_state,设备故障状态,bool,设备故障状态,读状态
 软包电池组装工站,pouch_cell_assembly_station,property,packaging_process_state,封装工序状态,bool,封装工序状态,读状态
 软包电池组装工站,pouch_cell_assembly_station,property,cutting_process_state,裁切工序状态,bool,裁切工序状态,读状态
@@ -2549,7 +2549,7 @@
 模具电池组装工站,mold_cell_assembly_station,action,stop,停止,,停止触发 / 停止完成,写触发→等完成→复位
 模具电池组装工站,mold_cell_assembly_station,action,reset,复位,,复位触发 / 复位完成,写触发→等完成→复位
 模具电池组装工站,mold_cell_assembly_station,property,status,设备运行状态,str,设备运行状态,读状态
-模具电池组装工站,mold_cell_assembly_station,property,device_running_state,设备运行状态,bool,设备运行状态,读状态
+模具电池组装工站,mold_cell_assembly_station,property,device_running_state,设备运行状态,bool,设备运行状态_device_running_state,读状态
 模具电池组装工站,mold_cell_assembly_station,property,device_fault_state,设备故障状态,bool,设备故障状态,读状态
 模具电池组装工站,mold_cell_assembly_station,property,mold_closed_state,模具闭合状态,bool,模具闭合状态,读状态
 模具电池组装工站,mold_cell_assembly_station,property,injection_process_state,注塑工序状态,bool,注塑工序状态,读状态
@@ -2590,7 +2590,7 @@
 薄膜电池组装工站,thin_film_cell_assembly_station,action,stop,停止,,停止触发 / 停止完成,写触发→等完成→复位
 薄膜电池组装工站,thin_film_cell_assembly_station,action,reset,复位,,复位触发 / 复位完成,写触发→等完成→复位
 薄膜电池组装工站,thin_film_cell_assembly_station,property,status,设备运行状态,str,设备运行状态,读状态
-薄膜电池组装工站,thin_film_cell_assembly_station,property,device_running_state,设备运行状态,bool,设备运行状态,读状态
+薄膜电池组装工站,thin_film_cell_assembly_station,property,device_running_state,设备运行状态,bool,设备运行状态_device_running_state,读状态
 薄膜电池组装工站,thin_film_cell_assembly_station,property,device_fault_state,设备故障状态,bool,设备故障状态,读状态
 薄膜电池组装工站,thin_film_cell_assembly_station,property,deposition_process_state,沉积工序状态,bool,沉积工序状态,读状态
 薄膜电池组装工站,thin_film_cell_assembly_station,property,sputter_process_state,溅射工序状态,bool,溅射工序状态,读状态
@@ -2623,7 +2623,7 @@
 薄膜电池组装工站,thin_film_cell_assembly_station,property,substrate_temperature,基片温度监测,float,基片温度监测,读状态
 薄膜电池组装工站,thin_film_cell_assembly_station,property,current_rf_power,射频功率实际,float,射频功率实际,读状态
 薄膜电池组装工站,thin_film_cell_assembly_station,property,device_ready,设备就绪,bool,设备就绪,读状态
-薄膜电池组装工站,thin_film_cell_assembly_station,property,target_material_state,靶材状态,bool,靶材状态,读状态
+薄膜电池组装工站,thin_film_cell_assembly_station,property,target_material_state,靶材状态,bool,靶材状态_target_material_state,读状态
 化学气相沉积设备,cvd_system,action,initialize,初始化,,初始化触发 / 初始化完成,写触发→等完成→复位
 化学气相沉积设备,cvd_system,action,set_mode,设置运行模式,mode:str,运行模式设置,写设定值
 化学气相沉积设备,cvd_system,action,set_deposition_temperature,设置沉积温度,deposition_temperature:float,沉积温度设置,写设定值

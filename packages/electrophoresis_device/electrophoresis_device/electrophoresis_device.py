@@ -4,7 +4,7 @@
 定义「电泳仪」这一设备大类的标准动作(action)与状态属性(property)。
 同一大类下不同品牌的设备都应实现这套统一接口，使一套工作流可跨品牌控制整类设备。
 
-注意: 本文件只定义标准接口, 方法体为 pass(占位)。真实实现由各品牌驱动继承/对接。
+注意: 本文件只定义标准接口, 未实现动作会抛出 NotImplementedError。真实实现由各品牌驱动继承/对接。
 来源: 电气通讯协议标准化 device_action_spec.json
 """
 
@@ -15,7 +15,7 @@ from unilabos.registry.decorators import device, action, topic_config
 
 @device(
     id="electrophoresis_device",
-    category=["电泳仪"],
+    category=["样品处理仪器与设备", "分离设备", "电泳仪"],
     description="电泳仪标准接口：同一大类跨品牌统一的动作与参数。",
     display_name="电泳仪",
 )
@@ -36,7 +36,7 @@ class ElectrophoresisDevice:
     @action(description="初始化")
     def initialize(self) -> Dict[str, Any]:
         """初始化。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置运行模式")
     def set_mode(self, mode: str = "") -> Dict[str, Any]:
@@ -46,7 +46,7 @@ class ElectrophoresisDevice:
         Args:
             mode[运行模式]: 目标运行模式（具体取值由设备型号定义）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置电压")
     def set_voltage(self, voltage: float = 0.0) -> Dict[str, Any]:
@@ -56,7 +56,7 @@ class ElectrophoresisDevice:
         Args:
             voltage[电压]: 目标电压（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置电流")
     def set_current(self, current: float = 0.0) -> Dict[str, Any]:
@@ -66,7 +66,7 @@ class ElectrophoresisDevice:
         Args:
             current[电流]: 目标电流（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="设置功率")
     def set_power(self, power: float = 0.0) -> Dict[str, Any]:
@@ -76,12 +76,12 @@ class ElectrophoresisDevice:
         Args:
             power[功率]: 目标功率（单位依设备量程而定）。
         """
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @action(description="电泳")
     def electrophoresis(self) -> Dict[str, Any]:
         """电泳。"""
-        pass
+        raise NotImplementedError("请在设备包中实现该动作")
 
     @property
     @topic_config()

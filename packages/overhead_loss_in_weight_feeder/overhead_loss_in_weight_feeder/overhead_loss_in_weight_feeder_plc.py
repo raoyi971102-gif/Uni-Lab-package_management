@@ -20,7 +20,7 @@ from base_opcua_client import OpcUaClientWithSubscription
 
 @device(
     id="overhead_loss_in_weight_feeder_plc",
-    category=["顶置失重固体投料模块"],
+    category=["合成制备仪器与设备", "固体分配设备", "顶置失重固体投料模块"],
     description="顶置失重固体投料模块 PLC(OPC UA) 交互驱动：动作映射为节点读写。",
     display_name="顶置失重固体投料模块(PLC)",
 )
@@ -55,10 +55,14 @@ class OverheadLossInWeightFeederPLC(OpcUaClientWithSubscription):
     def initialize(self) -> Dict[str, Any]:
         """初始化：写 Initialize_Trigger 触发，等待 Initialize_Complete 完成后复位。"""
         logger.info("初始化...")
-        self.set_node_value("Initialize_Trigger", True)
-        if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
-            raise ValueError("初始化失败：动作未完成")
-        self.set_node_value("Initialize_Trigger", False)
+        try:
+            if not self.set_node_value("Initialize_Trigger", True):
+                raise ConnectionError("初始化失败：写入触发位失败")
+            if not self._wait_until_true("Initialize_Complete", description="初始化完成"):
+                raise ValueError("初始化失败：动作未完成")
+        finally:
+            if not self.set_node_value("Initialize_Trigger", False):
+                raise ConnectionError("初始化失败：触发位复位失败")
         if not self._wait_until_false("Initialize_Complete", description="初始化完成复位"):
             raise ValueError("初始化失败：完成状态复位超时")
         return {"success": True, "message": "初始化完成"}
@@ -91,10 +95,14 @@ class OverheadLossInWeightFeederPLC(OpcUaClientWithSubscription):
     def charge(self) -> Dict[str, Any]:
         """投料：写 Charge_Trigger 触发，等待 Charge_Complete 完成后复位。"""
         logger.info("投料...")
-        self.set_node_value("Charge_Trigger", True)
-        if not self._wait_until_true("Charge_Complete", description="投料完成"):
-            raise ValueError("投料失败：动作未完成")
-        self.set_node_value("Charge_Trigger", False)
+        try:
+            if not self.set_node_value("Charge_Trigger", True):
+                raise ConnectionError("投料失败：写入触发位失败")
+            if not self._wait_until_true("Charge_Complete", description="投料完成"):
+                raise ValueError("投料失败：动作未完成")
+        finally:
+            if not self.set_node_value("Charge_Trigger", False):
+                raise ConnectionError("投料失败：触发位复位失败")
         if not self._wait_until_false("Charge_Complete", description="投料完成复位"):
             raise ValueError("投料失败：完成状态复位超时")
         return {"success": True, "message": "投料完成"}
@@ -103,10 +111,14 @@ class OverheadLossInWeightFeederPLC(OpcUaClientWithSubscription):
     def replenish(self) -> Dict[str, Any]:
         """补料：写 Replenish_Trigger 触发，等待 Replenish_Complete 完成后复位。"""
         logger.info("补料...")
-        self.set_node_value("Replenish_Trigger", True)
-        if not self._wait_until_true("Replenish_Complete", description="补料完成"):
-            raise ValueError("补料失败：动作未完成")
-        self.set_node_value("Replenish_Trigger", False)
+        try:
+            if not self.set_node_value("Replenish_Trigger", True):
+                raise ConnectionError("补料失败：写入触发位失败")
+            if not self._wait_until_true("Replenish_Complete", description="补料完成"):
+                raise ValueError("补料失败：动作未完成")
+        finally:
+            if not self.set_node_value("Replenish_Trigger", False):
+                raise ConnectionError("补料失败：触发位复位失败")
         if not self._wait_until_false("Replenish_Complete", description="补料完成复位"):
             raise ValueError("补料失败：完成状态复位超时")
         return {"success": True, "message": "补料完成"}
