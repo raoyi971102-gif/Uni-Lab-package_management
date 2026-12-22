@@ -1,0 +1,2 @@
+2026-01-04T10:00:01.000+08:00 INFO trace_id=run7 refresh requested
+2026-01-04T10:00:05.000+08:00 ERROR trace_id=run7 refresh timeout

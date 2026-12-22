@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites tests="2" failures="0" skipped="0" errors="0">
+  <testsuite name="views" tests="2">
+    <testcase classname="views.TestFilters" name="test_retain_query"/>
+    <testcase classname="views.TestFilters" name="test_clear_query"/>
+  </testsuite>
+</testsuites>

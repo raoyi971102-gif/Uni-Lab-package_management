@@ -1,0 +1,7 @@
+{
+  "python_min": "3.11",
+  "paths": [
+    {"path": "../scripts", "kind": "directory"},
+    {"path": "../scripts/preflight.py", "kind": "file"}
+  ]
+}

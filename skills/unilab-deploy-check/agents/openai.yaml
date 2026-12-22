@@ -1,0 +1,3 @@
+interface:
+  display_name: "UniLab · 部署条件核查"
+  short_description: "离线核对解释器、依赖版本、环境变量与文件条件，列出部署缺口"
