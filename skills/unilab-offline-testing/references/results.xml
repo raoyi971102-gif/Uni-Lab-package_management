@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<testsuites>
+  <testsuite name="synthetic-offline-notifications" tests="2" failures="0" errors="0" skipped="1">
+    <testcase classname="tests.test_notify" name="test_one_record_per_alarm"/>
+    <testcase classname="tests.test_notify" name="test_recovery_then_alarm">
+      <skipped/>
+    </testcase>
+  </testsuite>
+</testsuites>

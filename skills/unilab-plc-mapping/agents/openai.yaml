@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab PLC 点表映射"
+  short_description: "核查点表的类型、地址、单位与逻辑字段，标注变更和待确认映射"
+  default_prompt: "用 $unilab-plc-mapping 对比两版 PLC 点表和现有映射，只列受影响字段、源行和歧义。"

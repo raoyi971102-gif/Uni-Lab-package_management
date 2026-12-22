@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab 工站架构设计"
+  short_description: "划分工站软件职责，比较技术方案并检查上线前的跨模块实例依赖"
+  default_prompt: "用 $unilab-station-design 评审工站监控和通知方案，划分设备包、平台、前端职责并核对部署图。"

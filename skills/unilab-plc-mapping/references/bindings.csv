@@ -1,0 +1,3 @@
+logical_id,variable,data_type,unit,access
+room_a.temperature,房间A.温度,REAL,°C,R
+room_a.online,房间A.在线,BOOL,,R

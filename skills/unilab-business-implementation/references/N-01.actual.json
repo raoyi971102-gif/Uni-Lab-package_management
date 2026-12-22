@@ -1,0 +1,10 @@
+{
+  "case_id": "N-01",
+  "steps": [
+    {"id": "start",     "state": {"status": "Idle"},  "effects": []},
+    {"id": "first",     "state": {"status": "Alarm"}, "effects": ["notice"]},
+    {"id": "repeat",    "state": {"status": "Alarm"}, "effects": []},
+    {"id": "recovery",  "state": {"status": "Idle"},  "effects": []},
+    {"id": "recurrent", "state": {"status": "Alarm"}, "effects": ["notice"]}
+  ]
+}

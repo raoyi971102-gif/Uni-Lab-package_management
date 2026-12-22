@@ -1,0 +1,3 @@
+序号,变量名,数据类型,单位,读写,NodeId
+1,房间A.温度,INT,0.1°C,R,ns=2;s=Demo.RoomA.Temp
+2,房间A.信号强度,INT,dBm,R,ns=2;s=Demo.RoomA.Signal

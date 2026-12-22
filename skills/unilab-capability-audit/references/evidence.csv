@@ -1,0 +1,6 @@
+vendor,model,registry_id,platform,firmware,capability,scope,source,verdict
+虚构环境仪表,M10,monitor.m,1.0,2.4,status,HARDWARE,示例记录A第4项,SUPPORT
+虚构环境仪表,M10-Pro,monitor.m,1.0,2.4,status,SIMULATION,示例记录B第3项,SUPPORT
+虚构环境仪表,M15,monitor.m15,1.0,3.0,status,HARDWARE,示例记录C第1项,SUPPORT
+虚构环境仪表,M15,monitor.m15,1.0,3.0,status,HARDWARE,示例记录D第8项,CONTRADICT
+虚构环境仪表,M16,monitor.m16,1.0,2.9,status,HARDWARE,示例记录E第5项,SUPPORT

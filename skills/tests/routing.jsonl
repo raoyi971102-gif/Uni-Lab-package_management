@@ -1,0 +1,36 @@
+{"id":"T01","request":"没有真机，帮我跑一下这个设备包的离线回归，看看 JUnit 里还有哪些需求没覆盖。","expected":[["unilab-offline-testing"]]}
+{"id":"T02","request":"帮我审一下供应商交来的 FAT 报告，附件是仿真日志和 JUnit，哪些合同项还不能签？","expected":[["unilab-fat-review"]]}
+{"id":"T03","request":"工厂验收的接口场景怎么写才好？哪些可以合并见证？","expected":[["unilab-fat-review"]]}
+{"id":"T04","request":"这份报告能验收吗？","expected":[["CLARIFY"]]}
+{"id":"T05","request":"拿这两版 PLC 点表和现有驱动对照，只列类型和地址变化及影响，先别改代码。","expected":[["unilab-plc-mapping"]]}
+{"id":"T06","request":"按这张 OPC UA 点表给新设备写包，接好注册和标准状态，补离线用例。","expected":[["unilab-device-driver-integration","unilab-offline-testing"],["unilab-device-driver-integration","unilab-plc-mapping","unilab-offline-testing"]]}
+{"id":"T07","request":"这份 SDK 能不能满足我们的盘库需求？还差哪些接口要厂家补？","expected":[["unilab-protocol-review"]]}
+{"id":"T08","request":"这台设备能不能接入 UniLab？","expected":[["CLARIFY"]]}
+{"id":"T09","request":"现有两个型号共用同一个注册 ID，能对客户说两个都做过真机验证吗？","expected":[["unilab-capability-audit"]]}
+{"id":"T10","request":"厂商的 API 文档和已验证清单都在，售前想给客户承诺这个型号支持历史查询，有什么依据？","expected":[["unilab-capability-audit"],["unilab-capability-audit","unilab-protocol-review"]]}
+{"id":"T11","request":"多工站共用通知服务合适吗？去重策略归设备包还是平台？","expected":[["unilab-station-design"]]}
+{"id":"T12","request":"已有两个包，帮我实现每台设备首次离线提醒一次、恢复后可再提醒，补测试。","expected":[["unilab-business-implementation","unilab-offline-testing"]]}
+{"id":"T13","request":"昨天换了部署图，今天告警收不到了，帮我查原因，别动代码。","expected":[["unilab-troubleshooting"]]}
+{"id":"T14","request":"现在收不到告警，帮我定位、修好并做回归。","expected":[["unilab-troubleshooting","unilab-business-implementation","unilab-offline-testing"],["unilab-troubleshooting","unilab-device-driver-integration","unilab-offline-testing"],["unilab-troubleshooting","unilab-offline-testing"]]}
+{"id":"T15","request":"两个包都能单独运行。请检查部署图和订阅配置能否接起来，还未上线。","expected":[["unilab-station-design"]]}
+{"id":"T16","request":"给接手的同事整理接口、联调说明和测试报告，附上还没验收的事项。","expected":[["unilab-delivery"]]}
+{"id":"T17","request":"帮我核查这次交付还有哪些问题。","expected":[["CLARIFY"]]}
+{"id":"T18","request":"这次只对比两份 Python 驱动和标准模板的签名，标出不兼容项。","expected":[["unilab-device-driver-integration"]]}
+{"id":"T19","request":"按技术协议把供应商答疑里有争议的项变成 FAT 复验条目。","expected":[["unilab-fat-review"],["unilab-fat-review","unilab-protocol-review"]]}
+{"id":"T20","request":"帮我改一下设备状态映射，旧接口返回码 0 现在显示成未知了。","expected":[["unilab-device-driver-integration"],["unilab-device-driver-integration","unilab-troubleshooting"]]}
+{"id":"T21","request":"JUnit 通过了，但验收矩阵里还有延期项。整理整改清单，再给前端一份交接说明。","expected":[["unilab-fat-review","unilab-delivery"]]}
+{"id":"T22","request":"帮我把这张值班名单排成 Excel，和设备无关。","expected":[["NONE"]]}
+{"id":"T23","request":"做一份设备地图覆盖率统计，别把仿真算作已交付。","expected":[["unilab-capability-audit"]]}
+{"id":"T24","request":"看看现有设备包的轮询超时日志，是测试桩慢还是驱动没收到回执？","expected":[["unilab-troubleshooting"]]}
+{"id":"T25","request":"按刚确认的需求，把库存列表和详情页的空值显示统一，保留有效的数字 0。","expected":[["unilab-business-implementation"]]}
+{"id":"T26","request":"厂商只有按页查询的文档。帮我写清需要对方补充哪些快照一致性说明。","expected":[["unilab-protocol-review"]]}
+{"id":"T27","request":"把上位机变量表和逻辑字段对起来，列出地址重复和倍率缺失的条目。","expected":[["unilab-plc-mapping"]]}
+{"id":"T28","request":"帮我按批准清单核对交接包有没有漏文件或多出旧版配置，不跑程序。","expected":[["unilab-delivery"]]}
+{"id":"T29","request":"比较在 OS 里集中实现与放在各设备包的运维成本，给出接口分工建议。","expected":[["unilab-station-design"]]}
+{"id":"T30","request":"帮我核查接口回归报告的未映射失败，别重新执行测试。","expected":[["unilab-offline-testing"]]}
+{"id":"T31","request":"我只想把这份现有的 FAT 表格翻译成英文，保留原来的判定。","expected":[["NONE"]]}
+{"id":"T32","request":"从飞书下载已有的 OPC UA 协议工作簿，不分析内容。","expected":[["NONE"]]}
+{"id":"T33","request":"用已经审过的供应商答疑写一份本地项目交接摘要，照录结论。","expected":[["unilab-delivery"]]}
+{"id":"T34","request":"先根据现有故障日志定位错误，再按确认的业务规则修复告警去重，最后跑离线回归。","expected":[["unilab-troubleshooting","unilab-business-implementation","unilab-offline-testing"]]}
+{"id":"T35","request":"按现有标准模板补驱动，运行软件回归，再把接口变化和结果给接手人整理成文档。","expected":[["unilab-device-driver-integration","unilab-offline-testing","unilab-delivery"]]}
+{"id":"T36","request":"先设计供应商工厂验收条目，再整理成一份交给接手工程师的材料。","expected":[["unilab-fat-review","unilab-delivery"]]}

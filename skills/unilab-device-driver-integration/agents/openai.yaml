@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab 设备驱动接入"
+  short_description: "编写与迁移设备驱动，核对模板签名、注册配置和包内接口兼容性"
+  default_prompt: "用 $unilab-device-driver-integration 对比这两个驱动与标准模板的动作和属性签名，标出不兼容项及其影响。"

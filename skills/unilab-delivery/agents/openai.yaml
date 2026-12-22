@@ -1,0 +1,4 @@
+interface:
+  display_name: "UniLab 工程交付与交接"
+  short_description: "按接手角色整理交付内容和限制，核查文件缺漏、多余与内容变更"
+  default_prompt: "用 $unilab-delivery 给前端同事准备接口交接说明，引用已确认的测试范围和遗留项，核查本地文件清单。"

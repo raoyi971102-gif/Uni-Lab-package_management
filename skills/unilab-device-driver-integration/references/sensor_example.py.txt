@@ -1,0 +1,23 @@
+# 只供 AST 读取。没有导入、连接参数或可执行驱动。
+class StandardSensor:
+    @property
+    def status(self) -> str: ...
+
+    @action
+    async def read_history(self, limit: int = 10) -> list[float]: ...
+
+
+class CompatibleSensor:
+    @property
+    def status(self) -> str: ...
+
+    @registry.action(description="读取本地历史")
+    async def read_history(self, limit: int = 10) -> list[float]: ...
+
+
+class ChangedSensor:
+    @property
+    def status(self) -> bool: ...
+
+    @action
+    async def read_history(self, *, limit: int = 50) -> list[float]: ...
